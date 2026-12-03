@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ClassPulse</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e3e1dc;--acc:#2f5bea;--acc2:#e8eefe;--ok:#1f8a4c;--warn:#b54708}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.55rem .9rem}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.big{padding:.85rem 1.2rem;font-size:1.05rem;font-weight:600;width:100%}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;background:#fff}
+textarea{min-height:5.5rem;resize:vertical}
+label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
+.hide{display:none!important}
+.banner{background:#fff4e5;color:var(--warn);padding:.5rem 1rem;font-size:.85rem;text-align:center;border-bottom:1px solid #f5d9b0}
+
+/* ---------- HOST ---------- */
+.host{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:1.2rem;display:flex;flex-direction:column;gap:.4rem;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.3rem}
+.brand span{color:var(--acc)}
+.codebox{background:var(--acc2);border-radius:14px;padding:1rem;text-align:center;margin:.6rem 0}
+.codebox .code{font-size:2.2rem;font-weight:800;letter-spacing:.15em}
+.codebox .url{font-size:.75rem;color:var(--mute);word-break:break-all;margin-top:.3rem}
+#qrSmall{display:flex;justify-content:center;margin:.6rem 0}
+#qrSmall img,#qrSmall canvas{width:150px;height:150px}
+.row{display:flex;gap:.5rem}
+.row>*{flex:1}
+.status{font-size:.85rem;padding:.45rem .7rem;border-radius:999px;display:inline-block;margin-top:.5rem}
+.status.open{background:#e6f6ec;color:var(--ok)}
+.status.closed{background:#f3f2ef;color:var(--mute)}
+.main{padding:1.4rem 1.6rem}
+.topbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.topbar h2{margin:0;font-size:1.25rem;flex:1;min-width:200px}
+.count{font-size:2rem;font-weight:800;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;cursor:pointer;transition:transform .1s}
+.card:hover{transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;display:block}
+.card .cap{padding:.5rem .6rem;font-size:.85rem;border-top:1px solid var(--line)}
+.card .nm{color:var(--mute);font-size:.75rem}
+.card .txt{padding:.8rem;font-size:.95rem;min-height:120px;white-space:pre-wrap;word-break:break-word}
+.card .x{position:absolute;top:6px;right:6px;padding:.15rem .45rem;font-size:.75rem;border-radius:8px;opacity:.85}
+.card.hidden{opacity:.35}
+.empty{color:var(--mute);text-align:center;padding:4rem 1rem;border:2px dashed var(--line);border-radius:16px}
+
+/* overlays */
+.overlay{position:fixed;inset:0;background:#111;color:#fff;z-index:50;display:flex;flex-direction:column}
+.overlay .bar{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;color:#bbb;font-size:.9rem}
+.overlay .bar button{background:#222;color:#eee;border-color:#333}
+.overlay .bar .sp{flex:1}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:0 2rem 1rem;min-height:0}
+.stage img{max-height:100%;max-width:100%;background:#fff;border-radius:12px}
+.stage .item{display:flex;flex-direction:column;align-items:center;height:100%;width:100%;gap:.8rem;min-height:0}
+.stage .imgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+.stage .caption{font-size:2rem;font-weight:700;text-align:center}
+.stage .who{font-size:1.1rem;color:#aaa}
+.stage .textcard{background:#fff;color:#111;border-radius:18px;padding:2.5rem 3rem;max-width:1000px;font-size:2.1rem;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+.stage .wordcard{background:#fff;color:#111;border-radius:18px;padding:2.2rem 3rem;max-width:1100px;width:100%}
+.wordcard .w{font-size:3.4rem;font-weight:800;letter-spacing:-.02em}
+.wordcard .pr{color:#777;font-style:italic;font-size:1.2rem;margin-bottom:1rem}
+.wordcard .f{margin-top:1rem;font-size:1.35rem;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.wordcard .f b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:.2rem}
+.qrbig{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;background:#fff;color:#111}
+.qrbig .code{font-size:4rem;font-weight:800;letter-spacing:.2em}
+.qrbig .url{font-size:1.4rem;color:#555}
+.qrbig .pr{font-size:1.8rem;font-weight:600;max-width:900px;text-align:center}
+#qrBig img,#qrBig canvas{width:min(55vh,55vw);height:min(55vh,55vw)}
+
+/* ---------- STUDENT ---------- */
+.stu{max-width:560px;margin:0 auto;padding:1rem 1rem 2rem}
+.stu .brand{text-align:center;margin:.3rem 0 .8rem}
+.stu .prompt{font-size:1.15rem;font-weight:700;margin:.4rem 0 .6rem;text-align:center}
+.wait{text-align:center;color:var(--mute);padding:4rem 1rem}
+.pad{position:relative;width:min(100%,calc(62vh * .75));aspect-ratio:3/4;margin:0 auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.6rem 0}
+.sw{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.tools button.t{padding:.35rem .6rem;font-size:.85rem}
+.tools button.t.on{background:var(--ink);color:#fff}
+.done{text-align:center;padding:3rem 1rem}
+.done .tick{font-size:3rem}
+</style>
+</head>
+<body>
+<div id="banner" class="banner hide"></div>
+<div id="app"></div>
+
+<script type="module">
+/* =====================================================================
+   1) PASTE YOUR FIREBASE CONFIG HERE (see setup steps).
+      Leave as null to run in DEMO mode (same browser only, for testing).
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyClZMIYM5u5mkGyQeYlYX_V4X-aPppDt0c",
+  authDomain: "classpulse-rbs.firebaseapp.com",
+  databaseURL: "https://classpulse-rbs-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "classpulse-rbs",
+  storageBucket: "classpulse-rbs.firebasestorage.app",
+  messagingSenderId: "450966129643",
+  appId: "1:450966129643:web:cbfc5616baac8c019de7ae"
+};
+/* ===================================================================== */
+
+const FB_VERSION = "10.12.2";
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+};
+const params = new URLSearchParams(location.search);
+const isHost = params.has("host");
+const joinCode = (params.get("s") || "").toUpperCase();
+
+const TYPES = {
+  spoon: { label: "Draw on the spoon", prompt: "This is not a spoon. It's a ...", draw: true, template: "spoon" },
+  blank: { label: "Draw on a blank canvas", prompt: "Sketch your idea", draw: true, template: "blank" },
+  text:  { label: "Short text answer", prompt: "In one line: what does creativity mean to you?", draw: false },
+  word:  { label: "Invent a word", prompt: "Invent a word for a feeling people struggle to name. Define it like an AI.", draw: false }
+};
+
+/* ------------------------------ STORES ------------------------------ */
+async function firebaseStore(cfg) {
+  const base = `https://www.gstatic.com/firebasejs/${FB_VERSION}`;
+  const appM = await import(`${base}/firebase-app.js`);
+  const authM = await import(`${base}/firebase-auth.js`);
+  const dbM = await import(`${base}/firebase-database.js`);
+  const app = appM.initializeApp(cfg);
+  const auth = authM.getAuth(app);
+  let user = await new Promise(r => { const un = authM.onAuthStateChanged(auth, u => { un(); r(u); }); });
+  if (!user) user = (await authM.signInAnonymously(auth)).user;
+  const db = dbM.getDatabase(app);
+  const R = p => dbM.ref(db, p);
+  return {
+    demo: false, uid: user.uid,
+    get: async p => (await dbM.get(R(p))).val(),
+    set: (p, v) => dbM.set(R(p), v),
+    update: (p, v) => dbM.update(R(p), v),
+    push: (p, v) => dbM.push(R(p), v),
+    remove: p => dbM.remove(R(p)),
+    on: (p, cb) => dbM.onValue(R(p), s => cb(s.val()))
+  };
+}
+
+function demoStore() {
+  const uid = sessionStorage.cp_uid || (sessionStorage.cp_uid = "u" + Math.random().toString(36).slice(2));
+  const load = () => { try { return JSON.parse(localStorage.cp_db || "{}"); } catch { return {}; } };
+  const subs = new Set();
+  const getAt = (t, p) => p.split("/").reduce((o, k) => (o == null ? null : (o[k] ?? null)), t);
+  const setAt = (t, p, v) => {
+    const ks = p.split("/"); let o = t;
+    for (let i = 0; i < ks.length - 1; i++) { if (typeof o[ks[i]] !== "object" || o[ks[i]] == null) o[ks[i]] = {}; o = o[ks[i]]; }
+    if (v == null) delete o[ks.at(-1)]; else o[ks.at(-1)] = v;
+  };
+  const fire = () => { const t = load(); subs.forEach(s => s.cb(getAt(t, s.p))); };
+  const bc = "BroadcastChannel" in window ? new BroadcastChannel("cp_demo") : null;
+  if (bc) bc.onmessage = fire;
+  window.addEventListener("storage", e => { if (e.key === "cp_db") fire(); });
+  const save = t => {
+    try { localStorage.cp_db = JSON.stringify(t); } catch { alert("Demo storage full. Clear responses."); return; }
+    bc && bc.postMessage(1); fire();
+  };
+  return {
+    demo: true, uid,
+    get: async p => getAt(load(), p),
+    set: async (p, v) => { const t = load(); setAt(t, p, v); save(t); },
+    update: async (p, o) => { const t = load(); for (const [k, v] of Object.entries(o)) setAt(t, p + "/" + k, v); save(t); },
+    push: async (p, v) => { const t = load(); setAt(t, p + "/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), v); save(t); },
+    remove: async p => { const t = load(); setAt(t, p, null); save(t); },
+    on: (p, cb) => { const s = { p, cb }; subs.add(s); setTimeout(() => cb(getAt(load(), p))); return () => subs.delete(s); }
+  };
+}
+
+/* ------------------------------ SPOON ------------------------------ */
+const W = 600, H = 800;
+function drawTemplate(ctx, template) {
+  if (template !== "spoon") return;
+  const cx = 300, cy = 215, rx = 105, ry = 128, hw = 12;
+  const t0 = Math.acos(hw / rx);
+  const yNeck = cy + ry * Math.sin(t0);
+  ctx.save();
+  ctx.lineWidth = 5; ctx.strokeStyle = "#222"; ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, Math.PI - t0, t0 + 2 * Math.PI);
+  ctx.quadraticCurveTo(cx + hw, yNeck + 14, cx + 10, yNeck + 30);
+  ctx.lineTo(cx + 10, 735);
+  ctx.arc(cx, 735, 10, 0, Math.PI);
+  ctx.lineTo(cx - 10, yNeck + 30);
+  ctx.quadraticCurveTo(cx - hw, yNeck + 14, cx - hw, yNeck);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* ------------------------------ HELPERS ------------------------------ */
+const newCode = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+const joinUrl = code => location.origin + location.pathname + "?s=" + code;
+const sortResp = obj => Object.entries(obj || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+function makeQR(node, text, size) {
+  node.textContent = "";
+  if (window.QRCode) new QRCode(node, { text, width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
+  else node.append(el("div", {}, text));
+}
+
+/* =============================== HOST =============================== */
+async function runHost(store) {
+  let code = localStorage.cp_host_code;
+  async function claim(c) {
+    const owner = await store.get(`sessions/${c}/owner`);
+    if (owner && owner !== store.uid) return false;
+    if (!owner) await store.set(`sessions/${c}/owner`, store.uid);
+    return true;
+  }
+  if (!code || !(await claim(code))) { code = newCode(); await claim(code); }
+  localStorage.cp_host_code = code;
+
+  let current = null, viewAct = null, responses = [], activities = {}, unsubResp = null, showNames = false;
+
+  const app = $("#app");
+  app.innerHTML = "";
+  const typeSel = el("select", {}, Object.entries(TYPES).map(([k, t]) => el("option", { value: k }, t.label)));
+  const promptIn = el("textarea", {});
+  promptIn.value = TYPES.spoon.prompt;
+  typeSel.onchange = () => { promptIn.value = TYPES[typeSel.value].prompt; };
+  const statusPill = el("div", { class: "status closed" }, "No activity running");
+  const toggleBtn = el("button", { disabled: true, onclick: async () => { if (current) await store.update(`sessions/${code}/current`, { open: !current.open }); } }, "Close responses");
+  const histSel = el("select", { onchange: () => watch(histSel.value) });
+
+  const side = el("aside", { class: "side" },
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")),
+    el("div", { class: "codebox" },
+      el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
+      el("div", { class: "code" }, code),
+      el("div", { id: "qrSmall" }),
+      el("div", { class: "url" }, joinUrl(code))),
+    el("div", { class: "row" },
+      el("button", { onclick: () => openQR() }, "Show QR big"),
+      el("button", { onclick: async () => { if (confirm("Start a new session with a new code? Students will need the new QR.")) { localStorage.removeItem("cp_host_code"); location.reload(); } } }, "New code")),
+    el("label", {}, "Activity type"), typeSel,
+    el("label", {}, "Question / prompt shown to students"), promptIn,
+    el("button", { class: "primary big", style: "margin-top:.8rem", onclick: launch }, "Launch activity ▶"),
+    statusPill, toggleBtn,
+    el("label", {}, "Past activities in this session"), histSel,
+    el("div", { style: "flex:1" }),
+    store.demo ? el("div", { style: "font-size:.8rem;color:var(--warn)" }, "DEMO mode: only works in this browser. Paste your Firebase config to use with phones.") : null
+  );
+
+  const titleH = el("h2", {}, "Launch an activity to start collecting");
+  const countEl = el("div", { class: "count" }, "0");
+  const grid = el("div", { class: "grid" });
+  const emptyEl = el("div", { class: "empty" }, "Responses will appear here live as students submit.");
+  const main = el("main", { class: "main" },
+    el("div", { class: "topbar" }, titleH,
+      el("div", {}, countEl, el("div", { style: "font-size:.75rem;color:var(--mute);text-align:center" }, "responses")),
+      el("button", { class: "primary", onclick: () => openStage(0) }, "Present one by one"),
+      el("button", { onclick: () => openStage(0, true) }, "Shuffle & present"),
+      el("button", { onclick: clearAll }, "Clear")),
+    emptyEl, grid);
+
+  app.append(el("div", { class: "host" }, side, main));
+  makeQR($("#qrSmall"), joinUrl(code), 150);
+
+  async function launch() {
+    const id = Date.now().toString(36);
+    const t = typeSel.value;
+    const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now() };
+    await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
+    await store.set(`sessions/${code}/current`, act);
+    openQR();
+  }
+  async function clearAll() {
+    if (!viewAct || !confirm("Delete all responses for this activity?")) return;
+    await store.remove(`sessions/${code}/responses/${viewAct}`);
+  }
+
+  store.on(`sessions/${code}/current`, v => {
+    current = v;
+    if (!v) return;
+    statusPill.className = "status " + (v.open ? "open" : "closed");
+    statusPill.textContent = v.open ? "● Accepting responses" : "Responses closed";
+    toggleBtn.disabled = false;
+    toggleBtn.textContent = v.open ? "Close responses" : "Reopen responses";
+    if (viewAct !== v.id) { watch(v.id); }
+  });
+  store.on(`sessions/${code}/activities`, v => {
+    activities = v || {};
+    const list = Object.entries(activities).sort((a, b) => b[1].ts - a[1].ts);
+    histSel.textContent = "";
+    for (const [id, a] of list) histSel.append(el("option", { value: id }, `${new Date(a.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${TYPES[a.type]?.label || a.type}`));
+    if (viewAct) histSel.value = viewAct;
+  });
+
+  const cards = new Map();
+  function watch(actId) {
+    if (unsubResp) unsubResp();
+    viewAct = actId; histSel.value = actId;
+    cards.clear(); grid.textContent = "";
+    const a = activities[actId] || (current && current.id === actId ? current : null);
+    titleH.textContent = a ? a.prompt : "";
+    unsubResp = store.on(`sessions/${code}/responses/${actId}`, v => { responses = sortResp(v); renderGrid(); });
+  }
+  function renderGrid() {
+    const ids = new Set(responses.map(r => r.id));
+    for (const [id, c] of cards) if (!ids.has(id)) { c.remove(); cards.delete(id); }
+    responses.forEach((r, i) => {
+      let c = cards.get(r.id);
+      if (!c) {
+        c = el("div", { class: "card", onclick: () => openStage(visible().findIndex(x => x.id === r.id)) });
+        if (r.img) c.append(el("img", { src: r.img, alt: "" }), el("div", { class: "cap" }, r.caption || "", el("div", { class: "nm" }, r.name || "Anonymous")));
+        else if (r.word != null) c.append(el("div", { class: "txt" }, el("b", {}, r.word), "\n", r.definition || ""), el("div", { class: "cap nm" }, r.name || "Anonymous"));
+        else c.append(el("div", { class: "txt" }, r.text || ""), el("div", { class: "cap nm" }, r.name || "Anonymous"));
+        const x = el("button", { class: "x", onclick: async e => { e.stopPropagation(); await store.update(`sessions/${code}/responses/${viewAct}/${r.id}`, { hidden: !cards.get(r.id).classList.contains("hidden") }); } }, "Hide");
+        c.append(x);
+        cards.set(r.id, c);
+      }
+      c.classList.toggle("hidden", !!r.hidden);
+      c.querySelector(".x").textContent = r.hidden ? "Show" : "Hide";
+      if (grid.children[i] !== c) grid.insertBefore(c, grid.children[i] || null);
+    });
+    countEl.textContent = responses.filter(r => !r.hidden).length;
+    emptyEl.classList.toggle("hide", responses.length > 0);
+  }
+  const visible = () => responses.filter(r => !r.hidden);
+
+  /* ---- big QR overlay ---- */
+  function openQR() {
+    const qr = el("div", { id: "qrBig" });
+    const ov = el("div", { class: "overlay" },
+      el("div", { class: "bar" }, el("span", {}, "Students: scan to join"), el("span", { class: "sp" }),
+        el("button", { onclick: () => { close(); openStage(0); } }, "Present responses"),
+        el("button", { onclick: () => close() }, "Close (Esc)")),
+      el("div", { class: "qrbig" },
+        current ? el("div", { class: "pr" }, current.prompt) : null,
+        qr, el("div", { class: "code" }, code), el("div", { class: "url" }, joinUrl(code).replace(/^https?:\/\//, ""))));
+    const key = e => { if (e.key === "Escape") close(); };
+    function close() { ov.remove(); document.removeEventListener("keydown", key); }
+    document.addEventListener("keydown", key);
+    document.body.append(ov);
+    makeQR(qr, joinUrl(code), 600);
+  }
+
+  /* ---- one-by-one stage ---- */
+  function openStage(start = 0, shuffle = false) {
+    let list = visible();
+    if (!list.length) { alert("No responses yet."); return; }
+    if (shuffle) list = [...list].sort(() => Math.random() - .5);
+    let i = Math.max(0, start);
+    const counter = el("span", {});
+    const nameBtn = el("button", { onclick: () => { showNames = !showNames; show(); } }, "");
+    const stage = el("div", { class: "stage" });
+    const ov = el("div", { class: "overlay" },
+      el("div", { class: "bar" }, counter, el("span", { class: "sp" }),
+        nameBtn,
+        el("button", { onclick: () => go(-1) }, "◀ Prev"),
+        el("button", { onclick: () => go(1) }, "Next ▶"),
+        el("button", { onclick: () => close() }, "Close (Esc)")),
+      stage);
+    function show() {
+      const r = list[i];
+      counter.textContent = `${i + 1} / ${list.length}`;
+      nameBtn.textContent = showNames ? "Hide names (N)" : "Show names (N)";
+      stage.textContent = "";
+      const who = showNames ? el("div", { class: "who" }, r.name || "Anonymous") : null;
+      if (r.img) stage.append(el("div", { class: "item" },
+        el("div", { class: "imgwrap" }, el("img", { src: r.img, alt: "" })),
+        r.caption ? el("div", { class: "caption" }, r.caption) : null, who));
+      else if (r.word != null) stage.append(el("div", { class: "item", style: "justify-content:center" },
+        el("div", { class: "wordcard" },
+          el("div", { class: "w" }, r.word),
+          r.pron ? el("div", { class: "pr" }, r.pron) : null,
+          el("div", { class: "f" }, el("b", {}, "Definition"), r.definition || ""),
+          r.sentence ? el("div", { class: "f" }, el("b", {}, "In a sentence"), r.sentence) : null,
+          r.business ? el("div", { class: "f" }, el("b", {}, "Business application"), r.business) : null), who));
+      else stage.append(el("div", { class: "item", style: "justify-content:center" }, el("div", { class: "textcard" }, r.text || ""), who));
+    }
+    function go(d) { i = (i + d + list.length) % list.length; show(); }
+    const key = e => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+      else if (e.key.toLowerCase() === "n") { showNames = !showNames; show(); }
+      else if (e.key === "Escape") close();
+    };
+    function close() { ov.remove(); document.removeEventListener("keydown", key); if (document.fullscreenElement) document.exitFullscreen(); }
+    document.addEventListener("keydown", key);
+    document.body.append(ov);
+    ov.requestFullscreen?.().catch(() => {});
+    show();
+  }
+}
+
+/* ============================== STUDENT ============================== */
+async function runStudent(store, code) {
+  const app = $("#app");
+  let act = null, pad = null, submittedFor = sessionStorage["cp_done_" + code] || "";
+  const exists = await store.get(`sessions/${code}/owner`);
+  if (!exists) { app.append(el("div", { class: "stu" }, el("div", { class: "wait" }, `Session ${code} not found. Check the code or rescan the QR.`))); return; }
+
+  store.on(`sessions/${code}/current`, v => {
+    const changed = !act || !v || act.id !== v.id;
+    const openChanged = act && v && act.open !== v.open;
+    act = v;
+    if (changed || openChanged) render();
+  });
+
+  function shell(...kids) {
+    app.textContent = "";
+    app.append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")), ...kids));
+  }
+  function render() {
+    if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"));
+    if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"));
+    if (submittedFor === act.id) return showDone();
+    const t = TYPES[act.type] || TYPES.text;
+    const nameIn = el("input", { placeholder: "Your name (optional)", maxlength: 40 });
+    nameIn.value = localStorage.cp_name || "";
+    const promptEl = el("div", { class: "prompt" }, act.prompt);
+    const btn = el("button", { class: "primary big", style: "margin-top:1rem" }, "Submit");
+    let collect;
+
+    if (t.draw) {
+      pad = makePad(act.template);
+      const capIn = el("input", { placeholder: act.template === "spoon" ? "It's a …" : "Title (optional)", maxlength: 80 });
+      collect = () => ({ img: pad.exportImg(), caption: capIn.value.trim() });
+      shell(promptEl, pad.node, pad.tools, el("label", {}, act.template === "spoon" ? "This is not a spoon. It's a…" : "Give it a title"), capIn, el("label", {}, "Name"), nameIn, btn);
+      collect.check = () => pad.hasInk() || "Draw something first 🙂";
+    } else if (act.type === "word") {
+      const f = { word: el("input", { maxlength: 40, placeholder: "e.g. Inboxhaust" }), pron: el("input", { maxlength: 60, placeholder: "/ˈɪn.bɒks.hɔːst/ · noun" }),
+        definition: el("textarea", { maxlength: 500 }), sentence: el("textarea", { maxlength: 300 }), business: el("textarea", { maxlength: 300 }) };
+      collect = () => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.value.trim()]));
+      collect.check = () => (f.word.value.trim() && f.definition.value.trim()) || "Word and definition are needed";
+      shell(promptEl, el("label", {}, "01 · Your new word"), f.word, el("label", {}, "Pronunciation / word type (optional)"), f.pron,
+        el("label", {}, "02 · Define it like an AI"), f.definition, el("label", {}, "03 · Use it in a sentence"), f.sentence,
+        el("label", {}, "04 · Business application"), f.business, el("label", {}, "Name"), nameIn, btn);
+    } else {
+      const ta = el("textarea", { maxlength: 500, placeholder: "Type your answer…" });
+      collect = () => ({ text: ta.value.trim() });
+      collect.check = () => ta.value.trim() || "Type an answer first";
+      shell(promptEl, ta, el("label", {}, "Name"), nameIn, btn);
+    }
+    btn.onclick = async () => {
+      const ok = collect.check(); if (ok !== true && typeof ok === "string") { alert(ok); return; }
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        localStorage.cp_name = nameIn.value.trim();
+        await store.push(`sessions/${code}/responses/${act.id}`, { ...collect(), name: nameIn.value.trim(), uid: store.uid, ts: Date.now() });
+        submittedFor = act.id; sessionStorage["cp_done_" + code] = act.id;
+        showDone();
+      } catch (e) { console.error(e); alert("Could not send. Check your connection and try again."); btn.disabled = false; btn.textContent = "Submit"; }
+    };
+  }
+  function showDone() {
+    shell(el("div", { class: "done" }, el("div", { class: "tick" }, "✅"), el("h2", {}, "Submitted!"),
+      el("p", { style: "color:var(--mute)" }, "Watch the screen. Yours might be next."),
+      el("button", { onclick: () => { submittedFor = ""; sessionStorage.removeItem("cp_done_" + code); render(); } }, "Submit another")));
+  }
+}
+
+function makePad(template) {
+  const node = el("div", { class: "pad" });
+  const bg = el("canvas", { width: W, height: H });
+  const ink = el("canvas", { width: W, height: H });
+  node.append(bg, ink);
+  const bctx = bg.getContext("2d"); bctx.fillStyle = "#fff"; bctx.fillRect(0, 0, W, H); drawTemplate(bctx, template);
+  const ictx = ink.getContext("2d");
+  const strokes = []; let cur = null;
+  let color = "#1d1d1f", size = 6, eraser = false;
+  const colors = ["#1d1d1f", "#e5484d", "#f5a524", "#30a46c", "#2f5bea", "#8e4ec6", "#a0522d"];
+  const pos = e => { const r = ink.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  function paint(ctx, s) {
+    ctx.save();
+    ctx.globalCompositeOperation = s.eraser ? "destination-out" : "source-over";
+    ctx.strokeStyle = s.color; ctx.fillStyle = s.color; ctx.lineWidth = s.size; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const p = s.pts;
+    if (p.length === 1) { ctx.beginPath(); ctx.arc(p[0][0], p[0][1], s.size / 2, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.moveTo(...p[0]); for (let i = 1; i < p.length; i++) ctx.lineTo(...p[i]); ctx.stroke(); }
+    ctx.restore();
+  }
+  const redraw = () => { ictx.clearRect(0, 0, W, H); strokes.forEach(s => paint(ictx, s)); };
+  ink.addEventListener("pointerdown", e => { e.preventDefault(); ink.setPointerCapture(e.pointerId); cur = { color, size: eraser ? size * 3 : size, eraser, pts: [pos(e)] }; paint(ictx, cur); });
+  ink.addEventListener("pointermove", e => {
+    if (!cur) return; e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of evs) {
+      const p = pos(ev); const last = cur.pts.at(-1); cur.pts.push(p);
+      ictx.save(); ictx.globalCompositeOperation = cur.eraser ? "destination-out" : "source-over";
+      ictx.strokeStyle = cur.color; ictx.lineWidth = cur.size; ictx.lineCap = "round";
+      ictx.beginPath(); ictx.moveTo(...last); ictx.lineTo(...p); ictx.stroke(); ictx.restore();
+    }
+  });
+  const end = () => { if (cur) { strokes.push(cur); cur = null; } };
+  ink.addEventListener("pointerup", end); ink.addEventListener("pointercancel", end);
+
+  const tools = el("div", { class: "tools" });
+  const sws = colors.map(c => el("button", { class: "sw" + (c === color ? " on" : ""), style: `background:${c}`, "aria-label": c, onclick: () => { color = c; eraser = false; refresh(); } }));
+  const sizes = [["S", 3], ["M", 6], ["L", 14]].map(([l, v]) => el("button", { class: "t" + (v === size ? " on" : ""), onclick: () => { size = v; refresh(); } }, l));
+  const er = el("button", { class: "t", onclick: () => { eraser = !eraser; refresh(); } }, "Eraser");
+  const undo = el("button", { class: "t", onclick: () => { strokes.pop(); redraw(); } }, "↶ Undo");
+  const clr = el("button", { class: "t", onclick: () => { if (confirm("Clear your drawing?")) { strokes.length = 0; redraw(); } } }, "Clear");
+  function refresh() {
+    sws.forEach((b, i) => b.classList.toggle("on", !eraser && colors[i] === color));
+    sizes.forEach((b, i) => b.classList.toggle("on", [3, 6, 14][i] === size));
+    er.classList.toggle("on", eraser);
+  }
+  tools.append(...sws, ...sizes, er, undo, clr);
+
+  return {
+    node, tools,
+    hasInk: () => strokes.some(s => !s.eraser),
+    exportImg() {
+      const out = el("canvas", { width: W, height: H }); const o = out.getContext("2d");
+      o.drawImage(bg, 0, 0); o.drawImage(ink, 0, 0);
+      return out.toDataURL("image/jpeg", 0.72);
+    }
+  };
+}
+
+/* ------------------------------ BOOT ------------------------------ */
+(async () => {
+  let store;
+  try {
+    store = FIREBASE_CONFIG ? await firebaseStore(FIREBASE_CONFIG) : demoStore();
+  } catch (e) {
+    console.error(e);
+    $("#app").append(el("div", { class: "wait" }, "Could not connect. Check the internet connection and the Firebase config."));
+    return;
+  }
+  if (store.demo) { const b = $("#banner"); b.textContent = "DEMO mode (no Firebase config): works only between tabs of this browser."; b.classList.remove("hide"); }
+  if (isHost) runHost(store);
+  else if (joinCode) runStudent(store, joinCode);
+  else {
+    const inp = el("input", { placeholder: "Enter join code", maxlength: 6, style: "text-transform:uppercase;text-align:center;font-size:1.4rem;letter-spacing:.2em" });
+    $("#app").append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")),
+      el("div", { class: "prompt" }, "Join your class"), inp,
+      el("button", { class: "primary big", style: "margin-top:.8rem", onclick: () => { const c = inp.value.trim().toUpperCase(); if (c) location.search = "?s=" + c; } }, "Join"),
+      el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem;margin-top:2rem" }, "Teacher? ", el("a", { href: "?host" }, "Open presenter view"))));
+  }
+})();
+</script>
+</body>
+</html>
