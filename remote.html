@@ -51,7 +51,7 @@ const stop=(t,p)=>{$("#wait").hidden=false;$("#ui").style.display="none";$("#wT"
 /* the talking points come locked from the paired laptop; keep only simple bold and italic */
 const rich=(e,h)=>{const d=new DOMParser().parseFromString(h,"text/html");const w=(a,b)=>a.childNodes.forEach(n=>{if(n.nodeType===3)b.append(n.data);else if(/^(B|STRONG|I|EM)$/.test(n.nodeName))w(n,b.appendChild(document.createElement(n.nodeName)));else if(n.nodeName==="BR")b.append(" ");else w(n,b)});w(d.body,e);return e};
 
-let rec=null,F=null,S=null,net=false,gone=false,wait=0,fs=18,popped="";
+let iv="",goneAt=0,netAt=0,kicked=0,hid=0;let rec=null,F=null,S=null,net=false,gone=false,wait=0,fs=18,popped="";
 try{rec=JSON.parse(localStorage.getItem("remote")||"null");fs=+localStorage.getItem("remote-fs")||18}catch(e){}
 const h=location.hash.slice(1).split(".");let ask=null;
 if(h.length===2&&/^RC[\w-]{24}$/.test(h[0])&&h[1].length===43){ask={code:h[0],key:h[1]};history.replaceState(null,"",location.pathname)}
@@ -63,7 +63,7 @@ const size=d=>{fs=Math.max(15,Math.min(32,fs+d));document.documentElement.style.
     const[a,u,d]=await Promise.all(["app","auth","database"].map(x=>import(SDK+x+".js")));
     const app=a.initializeApp(CFG),auth=u.getAuth(app);
     let me=await new Promise(r=>{const f=u.onAuthStateChanged(auth,x=>{f();r(x)})});if(!me)me=(await u.signInAnonymously(auth)).user;
-    const db=d.getDatabase(app);F={d,uid:me.uid,r:p=>d.ref(db,p)};
+    const db=d.getDatabase(app);F={d,db,uid:me.uid,r:p=>d.ref(db,p)};
     if(ask&&!(rec&&rec.code===ask.code)){
       const cur=(await d.get(F.r("sessions/"+ask.code+"/current"))).val();
       if(!cur||cur.id!=="p")return stop("This code has been used","On the laptop press Phone, then Pair a new phone, and scan the new code.");
@@ -71,19 +71,25 @@ const size=d=>{fs=Math.max(15,Math.min(32,fs+d));document.documentElement.style.
       await d.push(F.r("sessions/"+ask.code+"/responses/p"),{uid:F.uid,ts:Date.now(),...await lock(ask.key,{k})});
       rec={code:ask.code,key:k};stop("Pairing","Waiting for the laptop.");
     }
-    d.onValue(F.r(".info/connected"),s=>{net=s.val()===true;if(net&&S)send({c:"hello"});paintMsg()});
-    d.onValue(F.r("sessions/"+rec.code+"/current"),async s=>{const m=s.val();if(!m)return stop("Not paired any more","On the laptop press Phone, then Pair a new phone, and scan the code.");if(m.id==="p")return;gone=!!m.gone;
+    d.onValue(F.r(".info/connected"),s=>{net=s.val()===true;if(net)netAt=0;else if(!netAt){netAt=Date.now();setTimeout(()=>paintMsg(),4000)}if(net&&S)send({c:"hello"});paintMsg()});
+    d.onValue(F.r("sessions/"+rec.code+"/current"),async s=>{const m=s.val();if(!m)return stop("Not paired any more","On the laptop press Phone, then Pair a new phone, and scan the code.");if(m.id==="p")return;if(m.gone&&!gone){goneAt=Date.now();setTimeout(()=>paintMsg(),8000)}gone=!!m.gone;if(m.iv&&m.iv===iv)return paintMsg();iv=m.iv;
       if(m.d)try{const st=await open1(rec.key,m);if(S&&st.deck===S.deck&&st.v<S.v&&m.inst===S.inst)return;st.inst=m.inst;try{localStorage.setItem("remote",JSON.stringify(rec))}catch(e){}S?draw(st):(draw(st),awake())}catch(e){return stop("Another phone is paired","On the laptop press Phone, then Pair a new phone, and scan the new code.")}
       paintMsg()});
   }catch(e){stop("Could not connect","Check the internet on this phone, then reload this page.");console.warn(e)}
 })();
-async function awake(){const f=async()=>{try{await navigator.wakeLock.request("screen")}catch(e){}};f();document.addEventListener("visibilitychange",()=>{if(!document.hidden){f();if(net)send({c:"hello"})}})}
+async function awake(){const f=async()=>{try{await navigator.wakeLock.request("screen")}catch(e){}};f();document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else{f();if(Date.now()-hid>5000)kick();send({c:"hello"})}})}
 let cn=0;
-async function send(c){if(!F||!S||!net)return;cn=Math.max(cn+1,Date.now());try{await F.d.push(F.r("sessions/"+rec.code+"/responses/r"),{uid:F.uid,ts:Date.now(),...await lock(rec.key,{...c,n:cn,from:S.id})})}catch(e){console.warn(e)}}
+/* a fresh connection: a phone that slept or changed network can hold a dead one for a minute */
+function kick(){if(!F||Date.now()-kicked<6000)return;kicked=Date.now();F.d.goOffline(F.db);F.d.goOnline(F.db)}
+async function send(c,again){if(!F||!S)return;if(!again){cn=Math.max(cn+1,Date.now());c.n=cn;c.from=S.id}try{await F.d.push(F.r("sessions/"+rec.code+"/responses/r"),{uid:F.uid,ts:Date.now(),...await lock(rec.key,c)})}catch(e){console.warn(e)}}
 let pend=null;
-function press(c){if(!net||gone)return;if(wait){pend=c;return}wait=setTimeout(()=>{wait=0;pend=null;busy(false);paintMsg("The laptop did not answer. Try again, or use the laptop keys.")},4000);busy(true);send(c)}
+function press(c){if(wait){pend=c;return}busy(true);send(c);
+  wait=setTimeout(()=>{paintMsg("Slow connection. Trying again.",1);kick();send(c,true);
+    wait=setTimeout(()=>{wait=0;pend=null;busy(false);paintMsg("The laptop did not answer. Try again, or use the laptop keys.")},7000)},2500)}
 const busy=v=>{["#next","#prev"].forEach(x=>$(x).style.opacity=v?.6:1)};
-function paintMsg(t){const m=$("#msg"),x=!net?"This phone is offline. Use the laptop keys.":gone?"The laptop is offline or the slides are closed.":t||"";m.textContent=x;m.hidden=!x;m.classList.remove("soft")}
+function paintMsg(t,soft){const m=$("#msg"),n=Date.now();let x=t||"";
+  if(netAt&&n-netAt>=3900){x="This phone is offline. Use the laptop keys.";soft=0}else if(gone&&!t){soft=n-goneAt<7900;x=soft?"Reconnecting to the laptop.":"The laptop is offline or the slides are closed."}
+  m.textContent=x;m.hidden=!x;m.classList.toggle("soft",!!soft)}
 function draw(st){
   const moved=!S||S.id!==st.id;S=st;clearTimeout(wait);wait=0;busy(false);$("#wait").hidden=true;$("#ui").hidden=false;$("#ui").style.display="contents";
   const M=$("#main"),y=M.scrollTop;M.textContent="";
