@@ -87,6 +87,29 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .tools button.t.on{background:var(--ink);color:#fff}
 .done{text-align:center;padding:3rem 1rem}
 .done .tick{font-size:3rem}
+
+/* first impression, age slider, inactive member */
+.oneword{font-size:1.5rem;text-align:center;padding:.9rem}
+.eyes{display:flex;gap:12px;justify-content:center;background:#E4A583;border-radius:16px;padding:1.4rem;margin-bottom:1rem}
+.eye{width:84px;height:100px;border-radius:50%;background:#E2E8EC;position:relative;overflow:hidden;animation:eyb 4.6s infinite}
+.eye i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#23282b;animation:eyl 7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes eyl{0%,12%{transform:translate(-18px,20px)}20%,32%{transform:translate(20px,14px)}40%,52%{transform:translate(20px,-16px)}60%,70%{transform:scale(1.25)}80%,90%{transform:translate(-20px,-10px)}100%{transform:translate(-18px,20px)}}
+@keyframes eyb{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(.06)}}
+.agebox{text-align:center;padding:.5rem 0 1rem}.agenum{font-size:6.5rem;line-height:1.1;font-weight:800;color:var(--acc)}.agemsg{font-size:1.2rem;font-weight:600;min-height:3.4rem}
+.agesl{width:100%;height:44px;padding:0;border:0;background:none;accent-color:var(--acc);touch-action:pan-y}.agetk{display:flex;justify-content:space-between;color:var(--mute)}
+.agebox.young .agenum,.agebox.young .agemsg{color:var(--ok)}.agebox.old .agenum,.agebox.old .agemsg{color:#9a9aa0}
+.resq{text-align:center;font-size:2.2rem;font-weight:700;padding:.4rem 2rem 1rem}.res{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:0 3rem 2rem;overflow:auto}
+.res .cloud{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;justify-content:center;max-width:1200px;font-weight:800;line-height:1.1}
+.res .kp{display:flex;gap:4rem;text-align:center}.res .kp small{display:block;color:#bbb;font-size:1.1rem}.res .kp b{font-size:3.6rem;line-height:1.1}
+.res .bars{display:flex;gap:.7rem;align-items:flex-end}.res .bars div{width:5.4vw;text-align:center}.res .bars i{display:block;background:#6f95ff;border-radius:6px 6px 0 0;transition:height .5s}.res .bars .young i{background:#45c07a}.res .bars .old i{background:#8b8b92}.res .bars em{font-style:normal;font-weight:700;font-size:1.3rem}.res .bars span{display:block;border-top:2px solid #777;padding-top:.3rem;color:#ccc;font-size:1rem}
+.res .tally{display:grid;gap:.8rem;width:100%;max-width:1200px}.res .tally div{display:flex;align-items:center;gap:1rem;font-size:1.7rem}.res .tally span{width:22%;text-align:right;font-weight:700}.res .tally i{height:2.4rem;background:#6f95ff;border-radius:0 6px 6px 0}
+.ver{font-size:.75rem;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:.4rem}
+.qpic{width:100%;max-width:210px;display:block;margin:0 auto .8rem}
+.qz{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;padding:0 5vw 2rem}
+.qz .pic{text-align:center}.qz .pic .qpic{max-width:min(44vh,34vw)}.qz .pic .eyes{padding:3rem;max-width:560px;margin:0 auto}.qz .pic .eye{width:150px;height:178px}.qz .pic .eye i{width:54px;height:54px;margin:-27px}
+.qz .join{background:#fff;color:#111;border-radius:18px;padding:1.4rem;text-align:center}.qz .join img,.qz .join canvas{width:min(38vh,28vw);height:min(38vh,28vw)}.qz .join b{display:block;font-size:2.6rem;letter-spacing:.18em;margin-top:.5rem}
+.qzn{font-size:1.5rem;color:#ddd;text-align:center;padding-top:1rem}.qzn b{font-size:3.4rem;color:#fff;display:block;line-height:1.1}
+.overlay .bar button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
@@ -126,11 +149,27 @@ const isHost = params.has("host");
 const joinCode = (params.get("s") || "").toUpperCase();
 
 const TYPES = {
+  quiz:  { label: "Quiz: First impression + Age + Inactive member", prompt: "First impression about me. One word.\nGuess my age\nWho is the most inactive member of this class?", draw: false },
   spoon: { label: "Draw on the spoon", prompt: "This is not a spoon. It's a ...", draw: true, template: "spoon" },
   blank: { label: "Draw on a blank canvas", prompt: "Sketch your idea", draw: true, template: "blank" },
   text:  { label: "Short text answer", prompt: "In one line: what does creativity mean to you?", draw: false },
+  first: { label: "First impression (one word)", prompt: "First impression about me. One word.", draw: false },
+  age:   { label: "Guess my age (slider)", prompt: "Guess my age", draw: false },
+  quiet: { label: "Most inactive member", prompt: "Who is the most inactive member of this class?", draw: false },
   word:  { label: "Invent a word", prompt: "Invent a word for a feeling people struggle to name. Define it like an AI.", draw: false }
 };
+
+/* The quiz is three ordinary activities, one after the other. Their ids end in -q1of3, -q2of3, -q3of3. */
+const QUIZ = ["first", "age", "quiet"];
+const quizStep = id => { const m = /^(.+)-q(\d)of(\d)$/.exec(id || ""); return m ? { base: m[1], k: +m[2], n: +m[3] } : null; };
+const eyesPic = () => el("div", { class: "eyes" }, el("div", { class: "eye" }, el("i", {})), el("div", { class: "eye" }, el("i", {})));
+function picFor(type) {
+  if (type === "first") return eyesPic();
+  const d = el("div", { class: "qpic" });
+  if (type === "age") d.innerHTML = '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#F7C948"/><circle cx="68" cy="82" r="10" fill="#333"/><circle cx="132" cy="82" r="10" fill="#333"/><path d="M62 134H138" stroke="#333" stroke-width="9" stroke-linecap="round"/><text x="160" y="58" font-size="62" font-weight="800" fill="#e5484d" font-family="system-ui,sans-serif">?</text></svg>';
+  else d.innerHTML = '<svg viewBox="0 0 240 170"><path d="M62 140a56 56 0 0 1 112 0z" fill="#2f5bea"/><rect x="10" y="140" width="220" height="12" rx="3" fill="#8a5a3c"/><g fill="#e5484d" font-family="Georgia,serif" font-weight="700"><text x="150" y="66" font-size="30">z<animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite"/></text><text x="172" y="48" font-size="40">z<animate attributeName="opacity" values="0;0;1;0" dur="3s" repeatCount="indefinite"/></text><text x="198" y="30" font-size="50">Z<animate attributeName="opacity" values="0;0;0;1;0" dur="3s" repeatCount="indefinite"/></text></g></svg>';
+  return d;
+}
 
 /* ------------------------------ STORES ------------------------------ */
 async function firebaseStore(cfg) {
@@ -233,13 +272,17 @@ async function runHost(store) {
   const typeSel = el("select", {}, Object.entries(TYPES).map(([k, t]) => el("option", { value: k }, t.label)));
   const promptIn = el("textarea", {});
   promptIn.value = TYPES.spoon.prompt;
-  typeSel.onchange = () => { promptIn.value = TYPES[typeSel.value].prompt; };
+  const want = params.get("type"); // ?host&type=age opens with that activity chosen
+  if (TYPES[want]) { typeSel.value = want; promptIn.value = TYPES[want].prompt; }
+  const launchBtn = el("button", { class: "primary big", style: "margin-top:.8rem", onclick: launch }, ""), promptLab = el("label", {}, "");
+  const relabel = () => { const q = typeSel.value === "quiz"; launchBtn.textContent = q ? "Start quiz ▶" : "Launch activity ▶"; promptLab.textContent = q ? "The three questions, one on each line" : "Question / prompt shown to students"; };
+  typeSel.onchange = () => { promptIn.value = TYPES[typeSel.value].prompt; relabel(); }; relabel();
   const statusPill = el("div", { class: "status closed" }, "No activity running");
   const toggleBtn = el("button", { disabled: true, onclick: async () => { if (current) await store.update(`sessions/${code}/current`, { open: !current.open }); } }, "Close responses");
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Quiz version, 28 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -249,8 +292,8 @@ async function runHost(store) {
       el("button", { onclick: () => openQR() }, "Show QR big"),
       el("button", { onclick: async () => { if (confirm("Start a new session with a new code? Students will need the new QR.")) { localStorage.removeItem("cp_host_code"); location.reload(); } } }, "New code")),
     el("label", {}, "Activity type"), typeSel,
-    el("label", {}, "Question / prompt shown to students"), promptIn,
-    el("button", { class: "primary big", style: "margin-top:.8rem", onclick: launch }, "Launch activity ▶"),
+    promptLab, promptIn,
+    launchBtn,
     statusPill, toggleBtn,
     el("label", {}, "Past activities in this session"), histSel,
     el("div", { style: "flex:1" }),
@@ -264,7 +307,8 @@ async function runHost(store) {
   const main = el("main", { class: "main" },
     el("div", { class: "topbar" }, titleH,
       el("div", {}, countEl, el("div", { style: "font-size:.75rem;color:var(--mute);text-align:center" }, "responses")),
-      el("button", { class: "primary", onclick: () => openStage(0) }, "Present one by one"),
+      el("button", { class: "primary", onclick: () => openResults() }, "Show results"),
+      el("button", { onclick: () => openStage(0) }, "Present one by one"),
       el("button", { onclick: () => openStage(0, true) }, "Shuffle & present"),
       el("button", { onclick: clearAll }, "Clear")),
     emptyEl, grid);
@@ -275,6 +319,11 @@ async function runHost(store) {
   async function launch() {
     const id = Date.now().toString(36);
     const t = typeSel.value;
+    if (t === "quiz") {
+      const L = promptIn.value.split("\n").map(x => x.trim()).filter(Boolean);
+      localStorage.cp_quiz = JSON.stringify({ code, base: id, prompts: QUIZ.map((x, i) => L[i] || TYPES[x].prompt) });
+      openQuiz(id, 1); return;
+    }
     const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now() };
     await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
     await store.set(`sessions/${code}/current`, act);
@@ -298,7 +347,7 @@ async function runHost(store) {
     activities = v || {};
     const list = Object.entries(activities).sort((a, b) => b[1].ts - a[1].ts);
     histSel.textContent = "";
-    for (const [id, a] of list) histSel.append(el("option", { value: id }, `${new Date(a.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${TYPES[a.type]?.label || a.type}`));
+    for (const [id, a] of list) histSel.append(el("option", { value: id }, `${new Date(a.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${quizStep(id) ? "Quiz " + quizStep(id).k + ": " : ""}${TYPES[a.type]?.label || a.type}`));
     if (viewAct) histSel.value = viewAct;
   });
 
@@ -339,7 +388,7 @@ async function runHost(store) {
     const qr = el("div", { id: "qrBig" });
     const ov = el("div", { class: "overlay" },
       el("div", { class: "bar" }, el("span", {}, "Students: scan to join"), el("span", { class: "sp" }),
-        el("button", { onclick: () => { close(); openStage(0); } }, "Present responses"),
+        el("button", { onclick: () => { close(); const t = (current || {}).type; ["first", "age", "quiet"].includes(t) ? openResults() : openStage(0); } }, "Present responses"),
         el("button", { onclick: () => close() }, "Close (Esc)")),
       el("div", { class: "qrbig" },
         current ? el("div", { class: "pr" }, current.prompt) : null,
@@ -349,6 +398,88 @@ async function runHost(store) {
     document.addEventListener("keydown", key);
     document.body.append(ov);
     makeQR(qr, joinUrl(code), 600);
+  }
+
+  function drawAnswers(a, list, body) {
+      if (a.type === "age") {
+        const v = list.map(r => +r.text).filter(x => x >= 15 && x <= 75).sort((x, y) => x - y); if (!v.length) return;
+        const avg = v.reduce((x, y) => x + y, 0) / v.length, B = {}; v.forEach(x => { const b = Math.floor(x / 5) * 5; B[b] = (B[b] || 0) + 1; }); const mx = Math.max(...Object.values(B));
+        body.append(el("div", { class: "kp" }, ...[["Lowest", v[0]], ["Average", avg.toFixed(1)], ["Highest", v.at(-1)]].map(([l, x]) => el("div", {}, el("small", {}, l), el("b", {}, x)))));
+        const bars = el("div", { class: "bars" }); for (let b = 15; b <= 75; b += 5) bars.append(el("div", { class: b < 25 ? "young" : b >= 50 ? "old" : "" }, el("em", {}, B[b] || ""), el("i", { style: `height:${(B[b] || 0) / mx * 38}vh` }), el("span", {}, b === 75 ? "75" : b + "–" + (b + 4)))); body.append(bars);
+      } else {
+        const C = {}; list.forEach(r => { const k = (r.text || "").trim().toLowerCase().replace(/\s+/g, " "); if (k) C[k] = (C[k] || 0) + 1; });
+        const L = Object.entries(C).sort((x, y) => y[1] - x[1]), cap = s => s.charAt(0).toUpperCase() + s.slice(1), mx = L.length ? L[0][1] : 1;
+        if (a.type === "first") body.append(el("div", { class: "cloud" }, L.slice(0, 60).map(([w, c], i) => el("span", { style: `font-size:${(2.1 + 4.4 * c / mx).toFixed(2)}rem;color:${["#8fb4ff", "#ffd27a", "#ff9f9f", "#9be3b4", "#d9b3ff"][i % 5]}` }, cap(w)))));
+        else body.append(el("div", { class: "tally" }, L.slice(0, 8).map(([w, c]) => el("div", {}, el("span", {}, cap(w)), el("i", { style: `width:${c / mx * 55}vw` }), el("b", {}, c)))));
+      }
+  }
+
+  /* ---- quiz: students join once, the teacher moves all phones to the next question ---- */
+  let quizUp = null;
+  async function openQuiz(base, start) {
+    if (quizUp) quizUp();
+    const n = QUIZ.length, idOf = k => `${base}-q${k}of${n}`, saved = (() => { try { const q = JSON.parse(localStorage.cp_quiz || "{}"); return q.base === base ? q.prompts : null; } catch { return null; } })();
+    const promptOf = k => activities[idOf(k)]?.prompt || (saved && saved[k - 1]) || TYPES[QUIZ[k - 1]].prompt;
+    let k = 0, list = [], shown = false, off = null, last = "", busy = false;
+    const pos = el("b", { style: "color:#fff;font-size:1.1rem" }), cnt = el("span", {}), head = el("div", { class: "resq" }), body = el("div", { style: "flex:1;min-height:0;display:flex;flex-direction:column" });
+    const back = el("button", { onclick: () => step(k - 1) }, "◀ Back"), ans = el("button", { onclick: () => { shown = !shown; draw(true); } }), next = el("button", { class: "go", onclick: () => k < n ? step(k + 1) : finish() });
+    const ov = el("div", { class: "overlay" }, el("div", { class: "bar" }, pos, cnt, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, ans, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
+    const label = () => list.length + (list.length === 1 ? " answer" : " answers");
+    function draw(force) {
+      const key = shown + "|" + list.map(r => r.id + r.text).join("|"); if (!force && key === last) return; last = key;
+      cnt.textContent = label(); ans.textContent = shown ? "Hide answers" : "Show answers"; next.textContent = k < n ? "Next question ▶" : "End quiz"; back.disabled = k < 2;
+      if (shown) { const r = el("div", { class: "res" }); if (list.length) drawAnswers({ type: QUIZ[k - 1] }, list, r); else r.append(el("div", { class: "who" }, "Waiting for the first answer…")); body.replaceChildren(r); return; }
+      const c = $(".qzn", body); if (c && !force) { c.replaceChildren(el("b", {}, list.length), list.length === 1 ? "answer" : "answers"); return; }
+      const qr = el("div", {});
+      body.replaceChildren(el("div", { class: "qz" }, el("div", { class: "pic" }, picFor(QUIZ[k - 1]), el("div", { class: "qzn" }, el("b", {}, list.length), list.length === 1 ? "answer" : "answers")), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, k > 1 ? "Already joined? Look at your phone." : "Scan once. Keep the page open."))));
+      makeQR(qr, joinUrl(code), 400);
+    }
+    async function step(to) {
+      if (busy || to < 1 || to > n) return; busy = true;
+      try {
+        const id = idOf(to);
+        if (!(await store.get(`sessions/${code}/activities/${id}`))) {
+          const act = { id, type: QUIZ[to - 1], template: null, prompt: promptOf(to), open: true, ts: Date.now() };
+          await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
+          await store.set(`sessions/${code}/current`, act);
+        }
+        k = to; list = []; shown = false; if (off) off();
+        pos.textContent = `Question ${k} of ${n}`; head.textContent = promptOf(k); draw(true);
+        off = store.on(`sessions/${code}/responses/${id}`, v => { list = sortResp(v).filter(r => !r.hidden); draw(); });
+      } catch (e) { console.error(e); alert("Could not start the question. Check the internet connection and try again."); }
+      busy = false;
+    }
+    async function finish() { if (current && quizStep(current.id)?.base === base) await store.update(`sessions/${code}/current`, { open: false }); close(); }
+    const key = e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); if (!shown) { shown = true; draw(true); } else if (k < n) step(k + 1); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (shown) { shown = false; draw(true); } else step(k - 1); } };
+    function close() { if (off) off(); ov.remove(); document.removeEventListener("keydown", key); quizUp = null; }
+    quizUp = close; document.addEventListener("keydown", key); document.body.append(ov); await step(start);
+  }
+  // ?host&type=quiz&q=2 (the slide buttons): carry on with the quiz that is running, if it started in the last 3 hours
+  const wantQ = +params.get("q") || 0;
+  if (want === "quiz" && wantQ) {
+    const A = (await store.get(`sessions/${code}/activities`)) || {};
+    const run = Object.entries(A).map(([id, a]) => ({ ...quizStep(id), ts: a.ts })).filter(x => x.base && Date.now() - x.ts < 3 * 3600e3).sort((a, b) => b.ts - a.ts)[0];
+    const now = await store.get(`sessions/${code}/current`), live = now && now.open && run && quizStep(now.id)?.base === run.base; // after End quiz, the button offers a new quiz
+    if (live) { activities = A; openQuiz(run.base, Math.min(wantQ, QUIZ.length)); }
+  }
+
+  /* ---- live results for first impression, age and inactive member ---- */
+  function openResults() {
+    const a = activities[viewAct] || current, qs = quizStep(viewAct);
+    if (qs) { openQuiz(qs.base, qs.k); return; }
+    if (!a || !["first", "age", "quiet"].includes(a.type)) { openStage(0); return; }
+    const body = el("div", { class: "res" }), n = el("span", {});
+    const ov = el("div", { class: "overlay" }, el("div", { class: "bar" }, n, el("span", { class: "sp" }), el("button", { onclick: () => close() }, "Close (Esc)")), el("div", { class: "resq" }, a.prompt), body);
+    let last = "";
+    const draw = () => {
+      const list = visible(), key = list.map(r => r.id + r.text).join("|"); if (key === last && body.firstChild) return; last = key;
+      n.textContent = list.length + (list.length === 1 ? " answer" : " answers"); body.textContent = "";
+      if (!list.length) { body.append(el("div", { class: "who" }, "Waiting for the first answer…")); return; }
+      drawAnswers(a, list, body);
+    };
+    const iv = setInterval(draw, 500), key = e => { if (e.key === "Escape") close(); };
+    function close() { clearInterval(iv); ov.remove(); document.removeEventListener("keydown", key); }
+    document.addEventListener("keydown", key); document.body.append(ov); draw();
   }
 
   /* ---- one-by-one stage ---- */
@@ -416,7 +547,7 @@ async function runStudent(store, code) {
 
   function shell(...kids) {
     app.textContent = "";
-    app.append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")), ...kids));
+    app.append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")), ...kids.filter(Boolean)));
   }
   function render() {
     if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"));
@@ -439,14 +570,27 @@ async function runStudent(store, code) {
       const f = { word: el("input", { maxlength: 40, placeholder: "e.g. Inboxhaust" }), pron: el("input", { maxlength: 60, placeholder: "/ˈɪn.bɒks.hɔːst/ · noun" }),
         definition: el("textarea", { maxlength: 500 }), sentence: el("textarea", { maxlength: 300 }), business: el("textarea", { maxlength: 300 }) };
       collect = () => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.value.trim()]));
-      collect.check = () => (f.word.value.trim() && f.definition.value.trim()) || "Word and definition are needed";
+      collect.check = () => !!(f.word.value.trim() && f.definition.value.trim()) || "Word and definition are needed";
       shell(promptEl, el("label", {}, "01 · Your new word"), f.word, el("label", {}, "Pronunciation / word type (optional)"), f.pron,
         el("label", {}, "02 · Define it like an AI"), f.definition, el("label", {}, "03 · Use it in a sentence"), f.sentence,
         el("label", {}, "04 · Business application"), f.business, el("label", {}, "Name"), nameIn, btn);
+    } else if (act.type === "age") {
+      const num = el("div", { class: "agenum" }, "?"), msg = el("div", { class: "agemsg" }, "Move the slider"), sl = el("input", { type: "range", min: 15, max: 75, step: 1, value: 45, class: "agesl", "aria-label": "Guess my age" });
+      const box = el("div", { class: "agebox" }, num, msg, sl, el("div", { class: "agetk" }, el("span", {}, "15"), el("span", {}, "45"), el("span", {}, "75"))); let moved = false;
+      sl.addEventListener("input", () => { moved = true; const v = +sl.value; num.textContent = v; box.className = "agebox" + (v < 25 ? " young" : v > 50 ? " old" : "");
+        msg.textContent = v < 25 ? "I guess you are getting high internal marks." : v > 50 ? "...... Why do you hate me?" : v < 32 ? "Keep going. The other way." : v < 41 ? "Hmm. Interesting guess." : "Careful now."; });
+      collect = () => ({ text: String(sl.value) });
+      collect.check = () => moved || "Move the slider first";
+      shell(promptEl, box, el("label", {}, "Name"), nameIn, btn);
+    } else if (act.type === "first" || act.type === "quiet") {
+      const f = act.type === "first", one = el("input", { maxlength: 24, placeholder: f ? "One word" : "First name", class: "oneword", autocomplete: "off" });
+      collect = () => ({ text: one.value.trim() });
+      collect.check = () => !!one.value.trim() || (f ? "Type one word first" : "Type a name first");
+      shell(picFor(act.type), promptEl, one, f ? el("label", {}, "Name") : null, f ? nameIn : null, btn);
     } else {
       const ta = el("textarea", { maxlength: 500, placeholder: "Type your answer…" });
       collect = () => ({ text: ta.value.trim() });
-      collect.check = () => ta.value.trim() || "Type an answer first";
+      collect.check = () => !!ta.value.trim() || "Type an answer first";
       shell(promptEl, ta, el("label", {}, "Name"), nameIn, btn);
     }
     btn.onclick = async () => {
@@ -454,13 +598,15 @@ async function runStudent(store, code) {
       btn.disabled = true; btn.textContent = "Sending…";
       try {
         localStorage.cp_name = nameIn.value.trim();
-        await store.push(`sessions/${code}/responses/${act.id}`, { ...collect(), name: nameIn.value.trim(), uid: store.uid, ts: Date.now() });
+        await store.push(`sessions/${code}/responses/${act.id}`, { ...collect(), name: act.type === "quiet" ? "" : nameIn.value.trim(), uid: store.uid, ts: Date.now() });
         submittedFor = act.id; sessionStorage["cp_done_" + code] = act.id;
         showDone();
       } catch (e) { console.error(e); alert("Could not send. Check your connection and try again."); btn.disabled = false; btn.textContent = "Submit"; }
     };
   }
   function showDone() {
+    const qs = act && quizStep(act.id);
+    if (qs) { shell(el("div", { class: "done" }, el("div", { class: "tick" }, "✅"), el("h2", {}, "Submitted!"), el("p", { style: "color:var(--mute)" }, qs.k < qs.n ? `Question ${qs.k} of ${qs.n} done. Keep this page open. The next question comes by itself.` : "That was the last question. Watch the screen."))); return; }
     shell(el("div", { class: "done" }, el("div", { class: "tick" }, "✅"), el("h2", {}, "Submitted!"),
       el("p", { style: "color:var(--mute)" }, "Watch the screen. Yours might be next."),
       el("button", { onclick: () => { submittedFor = ""; sessionStorage.removeItem("cp_done_" + code); render(); } }, "Submit another")));
