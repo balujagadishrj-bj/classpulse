@@ -116,6 +116,10 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .pane .ph{font-size:clamp(1.4rem,2vw,2.2rem);font-weight:700;text-align:center;line-height:1.15}.pane .pb{flex:1;min-height:0;display:flex;flex-direction:column}
 .pane .res{padding:0}.pane .stage{padding:0}.pane .stage .textcard,.pane .stage .wordcard{padding:1.4rem 1.6rem;max-height:100%;overflow:auto}.cmp:not(.one) .agel span{font-size:clamp(.8rem,1vw,1.2rem)}.cmp:not(.one) .ageavg b{font-size:clamp(1.4rem,2vw,2rem)}
 .pane .nav{display:flex;gap:.8rem;align-items:center;justify-content:center;font-size:1.1rem}.pane .nav button{background:#222;color:#fff;border-color:#444}.overlay .bar input{width:9rem;background:#222;color:#fff;border-color:#444;text-transform:uppercase}
+.ltt{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:.2rem .3rem;z-index:3}.ltt span{font-size:4rem;line-height:1;font-weight:800;color:var(--acc)}.ltt b{font-size:2rem}.ltg{font-size:1.05rem;color:var(--ink);font-weight:600}.stu input.bad{border-color:#e5484d;color:#e5484d}
+.ltp{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,32%) 1fr;gap:3vw;align-items:center}.ltl{text-align:center;line-height:1}.ltl b{display:block;font-size:min(27vw,52vh);color:#ffd27a}.ltl b.in{animation:ltin .5s}.ltl span{font-size:min(7vw,13vh);font-weight:800}.ltl span.hot{color:#ff8a8a}@keyframes ltin{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.ltq{margin:0;padding:0 0 0 1.6em;font-size:min(3vw,5.6vh);line-height:1.2;font-weight:600;display:grid;gap:.55em}.ltq li::marker{color:#ffd27a;font-weight:800}
+.lth{color:#ffd27a;font-weight:800;font-size:1.3em;margin-right:.6em}.ltc{flex:1;min-height:0;width:100%;overflow:auto;display:flex;flex-wrap:wrap;gap:.35em;align-content:center;justify-content:center}.ltc button{font-size:inherit;font-weight:700;background:#2a2a2e;color:#ddd;border:0;border-radius:.35em;padding:.15em .5em;line-height:1.2;max-width:100%;overflow-wrap:anywhere}.ltc .u{background:#5a4510;color:#ffd27a}.ltc .x{text-decoration:line-through;opacity:.35}.ltc small{font-size:.7em}
 .vil{border-radius:22px;color:#fff;text-align:center;padding:3.2rem 1.2rem;margin:1rem 0}.vil small{display:block;font-size:1.3rem;margin-bottom:.6rem}.vil b{display:block;font-size:2.7rem;line-height:1.15}
 .wj b{font-size:clamp(6rem,13vw,13rem)!important}.qzl .wj{grid-template-columns:auto 1fr;font-size:clamp(2rem,3.4vw,3.6rem)}
 .wrows{width:100%;flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:.5rem;font-size:min(3vw,calc(46vh / var(--n)),3.4rem);max-height:calc(var(--n) * 7rem + 4rem)}.wrows>*{display:grid;grid-template-columns:minmax(0,44%) 1fr 8rem 8rem;gap:1rem;align-items:center;text-align:left;font-weight:700;line-height:1.05}
@@ -186,6 +190,13 @@ function dealParts(parts, uids) {
   WORLD.forEach((w, k) => { const miss = []; split(w.g, n).forEach((t, i) => { for (let c = t - old.filter(p => +p[k] === i).length; c > 0; c--) miss.push(i); }); shuffled(miss).slice(0, fresh.length).forEach((i, j) => { add[j] += i; }); });
   fresh.forEach((u, j) => { out[u] = add[j]; }); return out;
 }
+/* One letter: the rounds, times and questions of the Session 4 Etc slide */
+const LETTERS = "ABCDFGHLMPRST", ROUNDS = [
+  { t: "Round 1 · On your own", s: 60, g: ["A food you can order on Swiggy", "An app on your phone", "A city or a town", "Something in your bag", "A company everybody knows"] },
+  { t: "Round 2 · Team of four", team: true, s: 90, g: ["A movie", "A film star or a cricketer", "Something you buy online", "Something you can count in this room", "A reason for a late assignment", "A word people use in a bad review", "Something your phone knows about you"] },
+  { t: "Final round · Anyone", s: 60, g: ["A job", "Something people search on Google", "Something you can measure", "A brand you see on Instagram", "Something you should not post online"] }];
+const plain = x => (x || "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+const startsWith = (x, L) => { const w = plain(x), l = L.toLowerCase(); return w.startsWith(l) || w.replace(/^(the|an|a) /, "").startsWith(l); };
 const VS = ["Volume", "Velocity", "Variety", "Veracity", "Value"];
 const TYPES = {
   quiz:  { label: "Quiz: First impression + Age + Inactive member", prompt: "First impression about me. One word.\nGuess my age\nWho is the most inactive member of this class?", draw: false },
@@ -197,6 +208,7 @@ const TYPES = {
   quiet: { label: "Most inactive member", prompt: "Who is the most inactive member of this class?", draw: false },
   whatif:{ label: "The worst they can say is no. What if…", prompt: "The worst she/he can say is no... What if she/he said", draw: false },
   world: { label: "If the world were 100 people", prompt: "If the world were 100 people", draw: false },
+  letter: { label: "One letter game", prompt: "One letter. Every answer must start with it.", draw: false },
   vquiz: { label: "Which V? The fastest wins", prompt: "", draw: false, quiz: [
     { type: "pick", prompt: "The metro must spot a bag on live video, within seconds", opts: VS, a: "Velocity" },
     { type: "pick", prompt: "Twelve years of call records for 38 crore subscribers", opts: VS, a: "Volume" },
@@ -351,7 +363,7 @@ async function runHost(store) {
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "100 people + Which V, 30 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "One letter + 100 people, 30 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -399,7 +411,7 @@ async function runHost(store) {
     const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now() };
     await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
     await store.set(`sessions/${code}/current`, act);
-    if (t === "world") openWorld(act, 0); else openQR();
+    if (t === "world") openWorld(act, 0); else if (t === "letter") openLetter(act, 0); else openQR();
   }
   async function clearAll() {
     if (!viewAct || !confirm("Delete all responses for this activity?")) return;
@@ -621,6 +633,73 @@ async function runHost(store) {
     });
     if (k && live() && current.step !== k) save();
   }
+  /* ---- one letter: this page picks the letter and runs the clock, phones send all answers of a round together. Then one question
+          at a time: gold = nobody else has it. Click an answer to strike it out. ---- */
+  let letterUp = null;
+  function openLetter(act, start) {
+    if (letterUp) letterUp();
+    const S = [{}]; ROUNDS.forEach((x, i) => { S.push({ r: i + 1, play: true }); x.g.forEach((g, j) => S.push({ r: i + 1, j })); S.push({ r: i + 1, score: true }); });
+    let k = start ? S.findIndex(x => x.r === Math.min(start, ROUNDS.length) && x.play) : 0, R = { ...(act.rounds || {}) }, all = [], tick = 0; const out = new Set();
+    const live = () => !!current && current.id === act.id && current.open;
+    const running = r => live() && current.round === r && !!current.letter && !current.stop;
+    const left = r => Math.max(0, Math.ceil((R[r].at + ROUNDS[r - 1].s * 1000 - Date.now()) / 1000));
+    const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { class: "res" });
+    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), again = el("button", { onclick: () => pick() }, "New letter"), next = el("button", { class: "go", onclick: () => on(true) });
+    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, again, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
+    const sent = r => { const P = {}; if (R[r]) all.forEach(x => { if (x.q === r && x.n === R[r].n) P[x.uid] = x; }); return Object.values(P); };
+    /* same answers together: [text, how many, ids] */
+    const group = (r, j) => { const G = {}; sent(r).forEach(x => { const t = (Object.values(x.a || {})[j] || "").trim(); if (!t || !startsWith(t, R[r].letter)) return; const w = plain(t).replace(/^(the|an|a) (?=.)/, m => t.toUpperCase().startsWith(R[r].letter) && m[0].toUpperCase() === R[r].letter ? m : ""), g = G[w] = G[w] || { w, t, ids: [] }; g.ids.push(x.uid); if (t.length < g.t.length) g.t = t; }); return Object.values(G).sort((a, b) => a.ids.length - b.ids.length || a.w.localeCompare(b.w)); };
+    const cut = (r, j, w) => `${r}|${R[r].n}|${j}|${w}`;
+    function scores(r) { const P = {}; sent(r).forEach(x => { P[x.uid] = { name: x.name, n: 0 }; }); ROUNDS[r - 1].g.forEach((_, j) => group(r, j).forEach(g => { if (g.ids.length === 1 && !out.has(cut(r, j, g.w))) P[g.ids[0]].n++; })); return Object.values(P).filter(p => p.n).sort((a, b) => b.n - a.n); }
+    async function save(v) {
+      if (!live()) return; current = { ...current, ...v };
+      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, { rounds: R }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
+    }
+    function pick() {
+      const r = S[k].r; if (!live() || !r) return;
+      let used = current.used || ""; if (used.length >= LETTERS.length) used = ""; const L = shuffled([...LETTERS].filter(c => !used.includes(c)))[0];
+      k = S.findIndex(x => x.r === r && x.play); R = { ...R, [r]: { n: ((R[r] || {}).n || 0) + 1, letter: L, at: Date.now() } };
+      save({ round: r, n: R[r].n, letter: L, stop: false, used: used + L }); draw();
+    }
+    const stop = () => { if (running(S[k].r)) { save({ stop: true }); draw(); } };
+    function draw() {
+      const x = S[k], r = x.r, w = r && ROUNDS[r - 1], P = r && R[r], run = r && running(r); body.textContent = ""; back.disabled = !k;
+      again.classList.toggle("hide", !(x.play && P && !run && live()));
+      if (!r) {
+        pos.textContent = live() ? "Open" : "Closed"; head.textContent = "One letter. Every answer must start with it."; next.textContent = "Round 1 ▶"; const qr = el("div", {});
+        body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, ROUNDS.map((y, i) => el("div", {}, el("b", {}, i + 1), el("span", {}, y.t.split(" · ")[1] + ", " + y.s + " seconds")))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); return;
+      }
+      const m = sent(r).length; pos.textContent = P ? `${m} ${m === 1 ? "phone" : "phones"} sent` : "";
+      if (x.play) {
+        head.textContent = w.t; next.textContent = !P ? "Pick a letter ▶" : run ? "Stop now" : "Show answers ▶"; next.disabled = !P && !live();
+        body.append(el("div", { class: "ltp" }, el("div", { class: "ltl" }, el("b", { class: P ? "in" : "" }, P ? P.letter : "?"), el("span", {}, P ? (run ? left(r) : "Time up") : w.s + " s")), el("ol", { class: "ltq" }, w.g.map(g => el("li", {}, g))))); return;
+      }
+      next.disabled = false; next.textContent = k < S.length - 1 ? (x.score ? "Next round ▶" : "Next ▶") : live() ? "Finish" : "Done";
+      if (!P) { head.textContent = w.t; body.append(el("div", { class: "resq" }, "This round was not played")); return; }
+      if (x.score) {
+        const L = scores(r); head.textContent = "Most answers nobody else has";
+        body.append(L.length ? el("div", { class: "fast" }, L.slice(0, 5).map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, p.name || "No name"), el("small", {}, ""), el("b", {}, p.n)))) : el("div", { class: "resq" }, "No points yet")); return;
+      }
+      const G = group(r, x.j), box = el("div", { class: "ltc" }, G.map(g => { const c = cut(r, x.j, g.w); return el("button", { class: (g.ids.length === 1 ? "u" : "") + (out.has(c) ? " x" : ""), onclick: () => { out.has(c) ? out.delete(c) : out.add(c); draw(); } }, g.t, g.ids.length > 1 ? el("small", {}, " ×" + g.ids.length) : null); }));
+      head.replaceChildren(el("span", { class: "lth" }, P.letter), w.g[x.j]);
+      if (!G.length) { body.append(el("div", { class: "resq" }, "Nobody had one")); return; }
+      body.append(box); for (let f = 3.6; f > 1; f -= .15) { box.style.fontSize = f + "rem"; if (box.scrollHeight <= box.clientHeight + 1) break; }
+    }
+    function go(to) {
+      if (to < 0 || to >= S.length || to === k) return; if (S[k].r && running(S[k].r)) save({ stop: true });
+      k = to; const x = S[k]; if (x.play && !R[x.r] && live() && current.round !== x.r) save({ round: x.r, n: 0, letter: "", stop: false }); draw();
+    }
+    function on(click) { const x = S[k]; if (x.play && !R[x.r]) return pick(); if (x.r && running(x.r)) { if (click) stop(); return; } if (k < S.length - 1) go(k + 1); else if (click) finish(); }
+    async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
+    const key = e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); on(false); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (!(S[k].r && running(S[k].r))) go(k - 1); } };
+    const size = () => draw(); let off = null;
+    function close() { clearInterval(tick); off && off(); ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", size); letterUp = null; }
+    letterUp = close; document.addEventListener("keydown", key); window.addEventListener("resize", size); document.body.append(ov);
+    if (S[k].play && !R[S[k].r] && live() && current.round !== S[k].r) save({ round: S[k].r, n: 0, letter: "", stop: false });
+    draw();
+    off = store.on(`sessions/${code}/responses/${act.id}`, v => { all = sortResp(v).filter(r => !r.hidden); if (S[k].play) { const m = sent(S[k].r).length; if (R[S[k].r]) pos.textContent = `${m} ${m === 1 ? "phone" : "phones"} sent`; } else if (S[k].r) draw(); });
+    tick = setInterval(() => { const r = S[k].r; if (!S[k].play || !running(r)) return; const t = left(r), b = body.querySelector(".ltl span"); if (b) { b.textContent = t; b.classList.toggle("hot", t <= 10); } if (!t) stop(); }, 250);
+  }
   // Slide buttons. ?host&type=quiz&q=1 (or vquiz, whatif) goes back to the one that is running, or offers a new one; q=2, q=3 or
   // show=1, 2, 3... opens those results, from one started in the last 3 hours, also after it is closed.
   const wantShow = +params.get("show") || (+params.get("q") > 1 ? +params.get("q") : 0);
@@ -630,6 +709,7 @@ async function runHost(store) {
     if (run && (wantShow || (now && now.open && now.id === run.id))) {
       activities = A; current = now;
       if (want === "world") openWorld(run, wantShow || (now && now.step) || 0);
+      else if (want === "letter") openLetter(run, wantShow || (now && now.id === run.id && now.round) || 0);
       else if (stepsOf(run)) openQuiz(run, wantShow);
       else if (!wantShow) openQR();
       else { const R = await store.get(`sessions/${code}/responses/${run.id}`); watch(run.id); responses = sortResp(R); if (visible().length) openResults(); }
@@ -640,6 +720,7 @@ async function runHost(store) {
   function openResults() {
     const a = activities[viewAct] || current;
     if (a && a.type === "world") { openWorld({ ...a, id: viewAct }, 1); return; }
+    if (a && a.type === "letter") { openLetter({ ...a, id: viewAct }, 1); return; }
     if (stepsOf(a)) { openQuiz({ ...a, id: viewAct }, 1); return; }
     if (!a || !CHARTS.includes(a.type)) { openStage(0); return; }
     const body = el("div", { class: "res" }), n = el("span", {});
@@ -667,7 +748,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) if (a.type !== "world") (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      for (const [id, a] of Object.entries(A)) if (!["world", "letter"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
       return true;
     }
     async function add(v) {
@@ -725,7 +806,7 @@ async function runHost(store) {
 
   /* ---- one-by-one stage ---- */
   function openStage(start = 0, shuffle = false) {
-    if (stepsOf(activities[viewAct]) || activities[viewAct]?.type === "world") { openResults(); return; }
+    if (stepsOf(activities[viewAct]) || ["world", "letter"].includes(activities[viewAct]?.type)) { openResults(); return; }
     let list = visible();
     if (!list.length) { alert("No responses yet."); return; }
     if (shuffle) list = [...list].sort(() => Math.random() - .5);
@@ -784,7 +865,7 @@ async function runStudent(store, code) {
     const changed = !act || !v || act.id !== v.id;
     const openChanged = act && v && act.open !== v.open;
     act = v;
-    if (changed || openChanged || (v && v.type === "world")) render();
+    if (changed || openChanged || (v && ["world", "letter"].includes(v.type))) render();
   });
 
   /* In a quiz, this phone remembers how many questions it has answered, so a refresh carries on from there. */
@@ -794,10 +875,13 @@ async function runStudent(store, code) {
     app.append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")), ...kids.filter(Boolean)));
   }
   const shell = shellAll;
+  let LK = "", LT = 0, LF = null; // one letter: what this phone shows now, its clock, and how to send what is typed
   function render() {
+    if (!act || act.type !== "letter" || !act.open) { LK = ""; LF = null; clearInterval(LT); }
     if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"));
     if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"));
     if (act.type === "world") return village();
+    if (act.type === "letter") return letters();
     const steps = stepsOf(act), at = steps ? qDone() : 0, id = act.id;
     if (steps ? at >= steps.length : submittedFor === act.id) return showDone();
     if (steps && !at && steps.some(x => x.a) && !localStorage[`cp_go_${id}_${store.uid}`]) return ready(steps);
@@ -815,6 +899,32 @@ async function runStudent(store, code) {
     if (!part) return shellAll(el("div", { class: "wait" }, "Finding a place for you in the village…"));
     const w = WORLD[k - 1], i = +part[k - 1];
     shellAll(el("div", { class: "prompt" }, w.h), el("div", { class: "vil", style: `background:${WCOL[i]}` }, el("small", {}, w.you), el("b", {}, w.g[i][0])), el("p", { style: "text-align:center;font-size:1.15rem;font-weight:600" }, "✋ Raise your hand when this is called"), el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem" }, "Given at random. It is not about the real you."));
+  }
+  function letters() {
+    const id = act.id, r = act.round || 0, n = act.n || 0, L = act.letter, now = `${r}|${n}|${!!act.stop}`; if (now === LK) return;
+    if (LF) LF(true); LF = null; clearInterval(LT); LK = now;
+    const w = ROUNDS[r - 1], K = `cp_l_${id}_${store.uid}_${r}_${n}`, nameKey = w && w.team ? "cp_team" : "cp_name", lab = w && w.team ? "Team name" : "Your first name";
+    const wait = (h, p, ...more) => shellAll(el("div", { class: "done" }, el("div", { class: "tick" }, "✏️"), el("h2", {}, h), el("p", { style: "color:var(--mute)" }, p)), ...more);
+    const nameIn = el("input", { maxlength: 20, placeholder: lab, "aria-label": lab, autocomplete: "off", oninput: () => { localStorage[nameKey] = nameIn.value.trim(); } }); nameIn.value = localStorage[nameKey] || "";
+    if (!r) return wait("You're in!", "Wait for the first round.");
+    if (!L) return wait(w.t, w.team ? "Sit in fours. One phone writes for the whole team." : "Get ready. The letter comes on the big screen and here.", el("label", {}, lab), nameIn);
+    if (localStorage[K + "_s"]) return wait("Sent!", "Watch the screen.");
+    if (act.stop) return wait("Time up!", "Watch the screen.");
+    const D = JSON.parse(localStorage[K + "_d"] || "[]"), end = +localStorage[K] || (localStorage[K] = Date.now() + w.s * 1000), clock = el("b", {}, ""), uid = store.uid; let sent = false;
+    const ins = w.g.map((g, i) => { const x = el("input", { maxlength: 40, autocomplete: "off", placeholder: L + "…", "aria-label": g, oninput: () => { x.classList.toggle("bad", !!x.value.trim() && !startsWith(x.value, L)); localStorage[K + "_d"] = JSON.stringify(ins.map(y => y.value)); } }); x.value = D[i] || ""; return x; });
+    const btn = el("button", { class: "primary big", style: "margin-top:1rem", onclick: () => send(false) }, "Send");
+    async function send(auto) {
+      if (sent) return; const a = ins.map(x => x.value.trim()); if (!a.some(Boolean)) { if (!auto) alert("Write at least one answer first"); return; }
+      sent = true; btn.disabled = true; ins.forEach(x => { x.disabled = true; });
+      try {
+        await store.push(`sessions/${code}/responses/${id}`, { q: r, n, letter: L, a, text: L + ": " + a.filter(Boolean).join(", "), name: nameIn.value.trim(), uid, ts: Date.now() });
+        localStorage[K + "_s"] = 1; if (LK.startsWith(`${r}|${n}|`)) { clearInterval(LT); LF = null; wait("Sent!", "Watch the screen."); }
+      } catch (e) { console.error(e); sent = false; btn.disabled = false; if (!auto) ins.forEach(x => { x.disabled = false; }); btn.textContent = "Not sent. Press to try again"; if (LK.startsWith(`${r}|${n}|`) && !btn.isConnected) shellAll(btn); }
+    }
+    LF = send;
+    shellAll(el("div", { class: "ltt" }, el("span", {}, L), clock), ...w.g.flatMap((g, i) => [el("label", { class: "ltg" }, g), ins[i]]), el("label", {}, lab), nameIn, btn); scrollTo(0, 0);
+    const tickNow = () => { const t = Math.max(0, Math.ceil((end - Date.now()) / 1000)); clock.textContent = t + " s"; if (!t) { clearInterval(LT); if (ins.some(x => x.value.trim())) send(true); else wait("Time up!", "Watch the screen."); } };
+    LT = setInterval(tickNow, 250); tickNow();
   }
   /* Which V: a name first, because the fastest students are shown, then the clock runs */
   function ready(steps) {
