@@ -116,6 +116,11 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .pane .ph{font-size:clamp(1.4rem,2vw,2.2rem);font-weight:700;text-align:center;line-height:1.15}.pane .pb{flex:1;min-height:0;display:flex;flex-direction:column}
 .pane .res{padding:0}.pane .stage{padding:0}.pane .stage .textcard,.pane .stage .wordcard{padding:1.4rem 1.6rem;max-height:100%;overflow:auto}.cmp:not(.one) .agel span{font-size:clamp(.8rem,1vw,1.2rem)}.cmp:not(.one) .ageavg b{font-size:clamp(1.4rem,2vw,2rem)}
 .pane .nav{display:flex;gap:.8rem;align-items:center;justify-content:center;font-size:1.1rem}.pane .nav button{background:#222;color:#fff;border-color:#444}.overlay .bar input{width:9rem;background:#222;color:#fff;border-color:#444;text-transform:uppercase}
+.opts{display:grid;gap:.7rem;margin-top:1rem}.opts button{font-size:1.3rem;font-weight:700;padding:1rem;border-radius:14px;border-width:2px;transition:transform .18s}.opts button.on{background:var(--acc);color:#fff;border-color:var(--acc);opacity:1}
+.bars{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(.8rem,2.2vh,1.6rem)}.bars>div{display:grid;grid-template-columns:minmax(0,34%) 1fr 5rem;gap:1.2rem;align-items:center;font-size:clamp(1.6rem,3vw,3.2rem);font-weight:700;line-height:1.1}.bars span{text-align:right}.bars i{height:1.5em;background:#222;border-radius:8px;overflow:hidden}.bars u{display:block;height:100%;background:#6f95ff}.bars .ok{color:#7be0a0}.bars .ok u{background:#30a46c}.bars .no{color:#bbb}.bars .no u{background:#666}
+.fast{width:min(100%,1300px);flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(.5rem,1.6vh,1.2rem)}.fast>div{display:grid;grid-template-columns:5rem 1fr auto 11rem;gap:1.4rem;align-items:center;background:#222;border-radius:14px;padding:.5rem 1.4rem;font-size:clamp(1.8rem,3vw,3.2rem);line-height:1.2}.fast>div:first-child{background:#5a4510;font-size:clamp(2.4rem,4.2vw,4.6rem)}.fast em{font-style:normal;text-align:center}.fast span{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fast small{font-size:clamp(1.3rem,1.9vw,2rem);color:#ddd}.fast b{text-align:right;color:#ffd27a;font-size:clamp(1.8rem,3vw,3.2rem)}
+.enj{text-align:center;line-height:1.1}.enj b{display:block;font-size:clamp(7rem,17vw,18rem);color:#7be0a0}.enj span{font-size:clamp(2.4rem,4.5vw,5rem);font-weight:700}.enj small{display:block;margin-top:2rem;font-size:clamp(1.6rem,2.6vw,2.8rem);color:#ffd27a}
+.stage .wif{font-size:clamp(2.6rem,5vw,5rem);font-weight:800;text-align:center;line-height:1.15;max-width:88vw}.stage .wif small{display:block;font-size:.5em;font-weight:600;color:#666;margin-bottom:.7rem}
 .overlay.quiz .bar{font-size:1.15rem}
 .overlay .bar button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 </style>
@@ -156,6 +161,7 @@ const params = new URLSearchParams(location.search);
 const isHost = params.has("host");
 const joinCode = (params.get("s") || "").toUpperCase();
 
+const VS = ["Volume", "Velocity", "Variety", "Veracity", "Value"];
 const TYPES = {
   quiz:  { label: "Quiz: First impression + Age + Inactive member", prompt: "First impression about me. One word.\nGuess my age\nWho is the most inactive member of this class?", draw: false },
   spoon: { label: "Draw on the spoon", prompt: "This is not a spoon. It's a ...", draw: true, template: "spoon" },
@@ -164,6 +170,15 @@ const TYPES = {
   first: { label: "First impression (one word)", prompt: "First impression about me. One word.", draw: false },
   age:   { label: "Guess my age (slider)", prompt: "Guess my age", draw: false },
   quiet: { label: "Most inactive member", prompt: "Who is the most inactive member of this class?", draw: false },
+  whatif:{ label: "The worst they can say is no. What if…", prompt: "The worst she/he can say is no... What if she/he said", draw: false },
+  vquiz: { label: "Which V? The fastest wins", prompt: "", draw: false, quiz: [
+    { type: "pick", prompt: "The metro must spot a bag on live video, within seconds", opts: VS, a: "Velocity" },
+    { type: "pick", prompt: "Twelve years of call records for 38 crore subscribers", opts: VS, a: "Volume" },
+    { type: "pick", prompt: "One patient file has X-rays, handwriting and lab numbers", opts: VS, a: "Variety" },
+    { type: "pick", prompt: "Half the survey says “asdf”", opts: VS, a: "Veracity" },
+    { type: "pick", prompt: "A shop has ten years of data and nobody uses it", opts: VS, a: "Value" },
+    { type: "pick", prompt: "Which superpower would you choose?", opts: ["Read minds", "Stop time", "Become invisible", "See the future"] },
+    { type: "enjoy", prompt: "Are you enjoying the class?" }] },
   word:  { label: "Invent a word", prompt: "Invent a word for a feeling people struggle to name. Define it like an AI.", draw: false }
 };
 
@@ -171,7 +186,20 @@ const TYPES = {
    answer carries q = 1, 2 or 3. The database rules accept answers only under the id of the current activity,
    so the questions must not be split into separate activities. */
 const QUIZ = ["first", "age", "quiet"];
-const stepsOf = a => a && a.type === "quiz" && a.steps ? Object.values(a.steps) : null;
+TYPES.quiz.quiz = QUIZ.map(t => ({ type: t, prompt: TYPES[t].prompt }));
+TYPES.vquiz.prompt = TYPES.vquiz.quiz.map(x => x.prompt).join("\n");
+const stepsOf = a => a && a.steps ? Object.values(a.steps) : null;
+const CHARTS = ["first", "age", "quiet", "pick", "enjoy", "fast"]; // shown as one picture, not one by one
+/* what the teacher steps through: every question, and in Which V also the fastest students, after the last V question */
+const screensOf = steps => { const L = steps.map((s, i) => ({ ...s, q: i + 1 })), v = L.filter(x => x.a).length; if (v) L.splice(v, 0, { type: "fast", prompt: "Who was the fastest?", q: 0, steps }); return L; };
+const secs = ms => (ms / 1000).toFixed(1) + " s";
+/* most right answers first, then the least thinking time; only students who answered every V question */
+function ranking(steps, all) {
+  const P = {}, key = steps.map((x, i) => x.a ? i + 1 : 0).filter(Boolean);
+  for (const r of all) if (key.includes(r.q)) { const p = P[r.uid] = P[r.uid] || { name: "", done: {}, ok: 0, ms: 0 }; if (p.done[r.q]) continue; p.done[r.q] = 1; p.name = r.name || p.name; p.ok += r.text === steps[r.q - 1].a ? 1 : 0; p.ms += +r.ms || 0; }
+  return Object.values(P).filter(p => Object.keys(p.done).length === key.length).sort((a, b) => b.ok - a.ok || a.ms - b.ms);
+}
+const shuffled = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const eyesPic = () => el("div", { class: "eyes" }, el("div", { class: "eye" }, el("i", {})), el("div", { class: "eye" }, el("i", {})));
 function picFor(type) {
   if (type === "first") return eyesPic();
@@ -290,14 +318,14 @@ async function runHost(store) {
   const want = params.get("type"); // ?host&type=age opens with that activity chosen
   if (TYPES[want]) { typeSel.value = want; promptIn.value = TYPES[want].prompt; }
   const launchBtn = el("button", { class: "primary big", style: "margin-top:.8rem", onclick: launch }, ""), promptLab = el("label", {}, "");
-  const relabel = () => { const q = typeSel.value === "quiz"; launchBtn.textContent = q ? "Start quiz ▶" : "Launch activity ▶"; promptLab.textContent = q ? "The three questions, one on each line" : "Question / prompt shown to students"; };
+  const relabel = () => { const q = !!TYPES[typeSel.value].quiz; launchBtn.textContent = q ? "Start quiz ▶" : "Launch activity ▶"; promptLab.textContent = q ? "The questions, one on each line" : "Question / prompt shown to students"; };
   typeSel.onchange = () => { promptIn.value = TYPES[typeSel.value].prompt; relabel(); }; relabel();
   const statusPill = el("div", { class: "status closed" }, "No activity running");
   const toggleBtn = el("button", { disabled: true, onclick: async () => { if (current) await store.update(`sessions/${code}/current`, { open: !current.open }); } }, "Close responses");
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Old and new answers, 29 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "What if + Which V, 30 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -335,9 +363,9 @@ async function runHost(store) {
   async function launch() {
     const id = Date.now().toString(36);
     const t = typeSel.value;
-    if (t === "quiz") {
+    if (TYPES[t].quiz) {
       const L = promptIn.value.split("\n").map(x => x.trim()).filter(Boolean);
-      const act = { id, type: t, template: null, prompt: "Quiz: " + QUIZ.length + " questions", steps: QUIZ.map((x, i) => ({ type: x, prompt: L[i] || TYPES[x].prompt })), open: true, ts: Date.now() };
+      const act = { id, type: t, template: null, prompt: (t === "quiz" ? "Quiz: " : "Which V? ") + TYPES[t].quiz.length + " questions", steps: TYPES[t].quiz.map((x, i) => ({ ...x, prompt: L[i] || x.prompt })), open: true, ts: Date.now() };
       await store.set(`sessions/${code}/activities/${id}`, { type: t, prompt: act.prompt, steps: act.steps, ts: act.ts });
       await store.set(`sessions/${code}/current`, act);
       openQuiz(act, 0); return;
@@ -406,7 +434,7 @@ async function runHost(store) {
     const qr = el("div", { id: "qrBig" });
     const ov = el("div", { class: "overlay" },
       el("div", { class: "bar" }, el("span", {}, "Students: scan to join"), el("span", { class: "sp" }),
-        el("button", { onclick: () => { close(); const t = (current || {}).type; ["quiz", "first", "age", "quiet"].includes(t) ? openResults() : openStage(0); } }, "Present responses"),
+        el("button", { onclick: () => { close(); const t = (current || {}).type; TYPES[t]?.quiz || CHARTS.includes(t) ? openResults() : openStage(0); } }, "Present responses"),
         el("button", { onclick: () => close() }, "Close (Esc)")),
       el("div", { class: "qrbig" },
         current ? el("div", { class: "pr" }, current.prompt) : null,
@@ -420,10 +448,26 @@ async function runHost(store) {
 
   /* draws into a box that is already on the page, because the word cloud measures it */
   function drawAnswers(a, list, body) {
+    if (a.type === "pick") return drawBars(a, list, body);
+    if (a.type === "fast") return drawFast(a, list, body);
+    if (a.type === "enjoy") return drawEnjoy(list, body);
     if (a.type === "age") return drawAges(list.map(r => +r.text).filter(x => x >= 15 && x <= 75), body);
     const C = {};
     list.forEach(r => { const k = (r.text || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, "") || (r.text || "").trim(); if (k) C[k] = (C[k] || 0) + 1; });
     drawCloud(Object.entries(C).sort((x, y) => y[1] - x[1]).slice(0, 80), body);
+  }
+  function drawBars(a, list, body) {
+    const n = Object.values(a.opts).map(o => [o, list.filter(r => r.text === o).length]), mx = Math.max(1, ...n.map(x => x[1]));
+    body.append(el("div", { class: "bars" }, n.map(([o, c]) => el("div", { class: a.a ? (o === a.a ? "ok" : "no") : "" }, el("span", {}, (o === a.a ? "✓ " : "") + o), el("i", {}, el("u", { style: `width:${c / mx * 100}%` })), el("b", {}, c)))));
+  }
+  function drawFast(a, list, body) {
+    const L = ranking(a.steps, list), n = a.steps.filter(x => x.a).length;
+    if (!L.length) { body.append(el("div", { class: "resq" }, "Nobody has finished yet")); return; }
+    body.append(el("div", { class: "fast" }, L.slice(0, 5).map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, p.name || "No name"), el("small", {}, `${p.ok} of ${n} right`), el("b", {}, secs(p.ms))))));
+  }
+  function drawEnjoy(list, body) {
+    const t = list.filter(r => r.tries > 0).length;
+    body.append(el("div", { class: "enj" }, el("b", {}, "100%"), el("span", {}, "said Yes 😇"), t ? el("small", {}, `${t} ${t === 1 ? "person" : "people"} tried to press No. We saw that.`) : null));
   }
   function drawAges(v, body) {
     if (!v.length) return;
@@ -466,31 +510,31 @@ async function runHost(store) {
   let quizUp = null;
   function openQuiz(act, start) {
     if (quizUp) quizUp();
-    const steps = stepsOf(act), n = steps.length;
+    const steps = stepsOf(act), scr = screensOf(steps), n = scr.length, fastQ = n > steps.length;
     let k = Math.max(0, Math.min(start, n)), all = [], last = null;
     const live = () => !!current && current.id === act.id && current.open;
     const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { style: "flex:1;min-height:0;display:flex;flex-direction:column" });
     const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), next = el("button", { class: "go", onclick: () => k < n ? go(k + 1) : finish() });
     const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
-    const of = q => all.filter(r => r.q === q);
+    const of = k => scr[k - 1].type === "fast" ? all : all.filter(r => r.q === scr[k - 1].q), people = () => new Set(all.map(r => r.uid)).size, done = () => all.filter(r => r.q === steps.length).length;
     function draw(force) {
       const list = k ? of(k) : [];
-      pos.textContent = k ? `Question ${k} of ${n} · ${list.length} ${list.length === 1 ? "answer" : "answers"}` : live() ? "Quiz is open" : "Quiz is closed";
+      pos.textContent = k ? scr[k - 1].type === "fast" ? "The fastest" : `Question ${scr[k - 1].q} of ${steps.length} · ${list.length} ${list.length === 1 ? "answer" : "answers"}` : live() ? "Quiz is open" : "Quiz is closed";
       back.disabled = !k; next.textContent = !k ? "Show results ▶" : k < n ? "Next result ▶" : live() ? "End quiz" : "Done";
       const key = k + "|" + (k ? list.map(r => r.id + r.text).join("|") : ""); if (!force && key === last && k) return;
       const fresh = force || key !== last; last = key;
       if (k) {
-        head.textContent = steps[k - 1].prompt;
+        head.textContent = scr[k - 1].prompt;
         const r = el("div", { class: "res" }); body.replaceChildren(r);
-        if (list.length) drawAnswers(steps[k - 1], list, r); else r.append(el("div", { class: "resq" }, "No answers yet")); return;
+        if (list.length) drawAnswers(scr[k - 1], list, r); else r.append(el("div", { class: "resq" }, "No answers yet")); return;
       }
       if (fresh) {
-        head.textContent = live() ? "Scan and answer all " + n + " questions" : "This quiz is closed";
+        head.textContent = live() ? (fastQ ? "Which V? The fastest right answers win" : "Scan and answer all " + n + " questions") : "This quiz is closed";
         const qr = el("div", {});
-        body.replaceChildren(el("div", { class: "qz" }, el("div", { class: "qzl" }, steps.map(s => el("div", {}, el("b", {}, 0), el("span", {}, s.prompt)))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Go at your own pace"))));
+        body.replaceChildren(el("div", { class: "qz" }, el("div", { class: "qzl" }, (fastQ ? ["playing", "finished"] : steps.map(s => s.prompt)).map(s => el("div", {}, el("b", {}, 0), el("span", {}, s)))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, fastQ ? "Your time starts when you press Start" : "Go at your own pace"))));
         makeQR(qr, joinUrl(code), 500);
       }
-      body.querySelectorAll(".qzl b").forEach((b, i) => { b.textContent = of(i + 1).length; });
+      body.querySelectorAll(".qzl b").forEach((b, i) => { b.textContent = fastQ ? (i ? done() : people()) : of(i + 1).length; });
     }
     function go(to) { if (to < 0 || to > n) return; k = to; draw(true); }
     async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
@@ -502,20 +546,25 @@ async function runHost(store) {
     off = store.on(`sessions/${code}/responses/${act.id}`, v => { all = sortResp(v).filter(r => !r.hidden); draw(); });
     let was = live(); offCur = store.on(`sessions/${code}/current`, v => { current = v; if (live() !== was) { was = live(); draw(true); } });
   }
-  // Slide buttons. ?host&type=quiz&q=1 goes back to the quiz that is running (or offers a new one); q=2, q=3 or show=1, 2, 3
-  // opens that question's results, from a quiz started in the last 3 hours, also after End quiz.
+  // Slide buttons. ?host&type=quiz&q=1 (or vquiz, whatif) goes back to the one that is running, or offers a new one; q=2, q=3 or
+  // show=1, 2, 3... opens those results, from one started in the last 3 hours, also after it is closed.
   const wantShow = +params.get("show") || (+params.get("q") > 1 ? +params.get("q") : 0);
-  if (want === "quiz" && (wantShow || params.has("q"))) {
+  if (TYPES[want] && (wantShow || params.has("q"))) {
     const A = (await store.get(`sessions/${code}/activities`)) || {}, now = await store.get(`sessions/${code}/current`);
-    const run = Object.entries(A).map(([id, a]) => ({ id, ...a })).filter(a => stepsOf(a) && Date.now() - a.ts < 3 * 3600e3).sort((a, b) => b.ts - a.ts)[0];
-    if (run && (wantShow || (now && now.open && now.id === run.id))) { activities = A; current = now; openQuiz(run, wantShow); }
+    const run = Object.entries(A).map(([id, a]) => ({ id, ...a })).filter(a => a.type === want && Date.now() - a.ts < 3 * 3600e3).sort((a, b) => b.ts - a.ts)[0];
+    if (run && (wantShow || (now && now.open && now.id === run.id))) {
+      activities = A; current = now;
+      if (stepsOf(run)) openQuiz(run, wantShow);
+      else if (!wantShow) openQR();
+      else { const R = await store.get(`sessions/${code}/responses/${run.id}`); watch(run.id); responses = sortResp(R); if (visible().length) openResults(); }
+    }
   }
 
   /* ---- live results for first impression, age and inactive member ---- */
   function openResults() {
     const a = activities[viewAct] || current;
     if (stepsOf(a)) { openQuiz({ ...a, id: viewAct }, 1); return; }
-    if (!a || !["first", "age", "quiet"].includes(a.type)) { openStage(0); return; }
+    if (!a || !CHARTS.includes(a.type)) { openStage(0); return; }
     const body = el("div", { class: "res" }), n = el("span", {});
     const ov = el("div", { class: "overlay" }, el("div", { class: "bar" }, n, el("span", { class: "sp" }), el("button", { onclick: () => close() }, "Close (Esc)")), el("div", { class: "resq" }, a.prompt), body);
     let last = "";
@@ -541,7 +590,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { c, id, q: stepsOf(a) ? i + 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      for (const [id, a] of Object.entries(A)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
       return true;
     }
     async function add(v) {
@@ -558,13 +607,13 @@ async function runHost(store) {
     function makePane(name) {
       const sel = el("select", { "aria-label": name + " answers", onchange: () => pick(sel.value) }), head = el("div", { class: "ph" }), body = el("div", { class: "pb" }), nav = el("div", { class: "nav" });
       const node = el("div", { class: "pane" }, sel, head, body, nav); let off = null, list = [], i = 0, last = null, cur = null;
-      function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.type} · ${x.c}`))); if (cur) sel.value = cur; }
+      function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.prompt} · ${x.c}`))); if (cur) sel.value = cur; }
       function pick(k) {
         const x = items.get(k); if (!x) return; off && off(); cur = k; sel.value = k; i = 0; last = null; list = []; head.textContent = x.prompt || ""; body.replaceChildren(el("div", { class: "wait" }, "Loading…")); nav.textContent = "";
         off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (!x.q || r.q === x.q)); draw(); });
       }
       function draw(force) {
-        const x = items.get(cur); if (!x) return; const cloud = ["first", "age", "quiet"].includes(x.type);
+        const x = items.get(cur); if (!x) return; const cloud = CHARTS.includes(x.type);
         i = Math.max(0, Math.min(i, list.length - 1));
         const key = cloud ? list.map(r => r.id + r.text).join("|") : list.length + "|" + (list[i] || {}).id; if (!force && key === last) return; last = key;
         nav.replaceChildren(el("span", {}, list.length + (list.length === 1 ? " answer" : " answers")));
@@ -577,7 +626,7 @@ async function runHost(store) {
       }
       function step(d) { if (list.length) { i = (i + d + list.length) % list.length; draw(); } }
       offs.push(() => off && off());
-      return { node, fill, pick, draw, step, stepper: () => { const x = items.get(cur); return !!x && !["first", "age", "quiet"].includes(x.type); } };
+      return { node, fill, pick, draw, step, stepper: () => { const x = items.get(cur); return !!x && !CHARTS.includes(x.type); } };
     }
     const panes = [makePane("Old"), makePane("New")]; wrap.append(...panes.map(p => p.node));
     function solo(k) { wrap.classList.toggle("one", k >= 0); panes.forEach((p, j) => p.node.classList.toggle("off", k >= 0 && j !== k)); oneBtn.textContent = k >= 0 ? "Show both" : "Show left one only"; panes.forEach(p => p.draw(true)); }
@@ -630,7 +679,7 @@ async function runHost(store) {
           el("div", { class: "f" }, el("b", {}, "Definition"), r.definition || ""),
           r.sentence ? el("div", { class: "f" }, el("b", {}, "In a sentence"), r.sentence) : null,
           r.business ? el("div", { class: "f" }, el("b", {}, "Business application"), r.business) : null), who));
-      else stage.append(el("div", { class: "item", style: "justify-content:center" }, el("div", { class: "textcard" }, r.text || ""), who));
+      else stage.append(el("div", { class: "item", style: "justify-content:center" }, activities[viewAct]?.type === "whatif" ? el("div", { class: "textcard wif" }, el("small", {}, "What if she/he said"), r.text || "") : el("div", { class: "textcard" }, r.text || ""), who));
     }
     function go(d) { i = (i + d + list.length) % list.length; show(); }
     const key = e => {
@@ -673,10 +722,38 @@ async function runStudent(store, code) {
     if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"));
     const steps = stepsOf(act), at = steps ? qDone() : 0, id = act.id;
     if (steps ? at >= steps.length : submittedFor === act.id) return showDone();
+    if (steps && !at && steps.some(x => x.a) && !localStorage[`cp_go_${id}_${store.uid}`]) return ready(steps);
     if (steps) return ask({ ...steps[at], id }, at + 1, steps.length);
     ask(act, 0, 0);
   }
+  /* Which V: a name first, because the fastest students are shown, then the clock runs */
+  function ready(steps) {
+    const id = act.id, nm = el("input", { placeholder: "Your first name", maxlength: 20, class: "oneword", autocomplete: "off" }); nm.value = localStorage.cp_name || "";
+    shellAll(el("div", { class: "done", style: "padding:1.5rem 0" }, el("div", { class: "tick" }, "⚡"), el("h2", {}, "Which V?"), el("p", { style: "color:var(--mute)" }, `${steps.length} quick questions. The fastest right answers win.`)), nm,
+      el("button", { class: "primary big", style: "margin-top:1rem", onclick: () => { if (!nm.value.trim()) { alert("Type your name first"); return; } localStorage.cp_name = nm.value.trim(); localStorage[`cp_go_${id}_${store.uid}`] = 1; render(); } }, "Start ▶"));
+  }
+  /* one tap answers. The options are in a different order on every phone. Only thinking time counts, not the time to send. */
+  function tap(act, q, n) {
+    const K = `cp_s_${act.id}_${store.uid}_${q}`, t0 = +localStorage[K] || (localStorage[K] = Date.now()), box = el("div", { class: "opts" }); let busy = false, tries = 0;
+    shellAll(el("div", { class: "qof" }, `Question ${q} of ${n}`), el("div", { class: "qdots" }, Array.from({ length: n }, (_, i) => el("i", { class: i < q ? "on" : "" }))), el("div", { class: "prompt" }, act.prompt), box); scrollTo(0, 0);
+    async function send(text, b) {
+      if (busy) return; busy = true; const ms = Date.now() - t0; b.classList.add("on"); box.querySelectorAll("button").forEach(x => { x.disabled = true; });
+      try {
+        await store.push(`sessions/${code}/responses/${act.id}`, { text, q, ms, ...(tries ? { tries } : {}), name: localStorage.cp_name || "", uid: store.uid, ts: Date.now() });
+        if (act.a) { const S = `cp_v_${act.id}_${store.uid}`, v = JSON.parse(localStorage[S] || "[0,0,0]"); localStorage[S] = JSON.stringify([v[0] + (text === act.a ? 1 : 0), v[1] + 1, v[2] + ms]); }
+        localStorage[`cp_q_${act.id}_${store.uid}`] = q; render();
+      } catch (e) { console.error(e); alert("Could not send. Check your connection and try again."); busy = false; b.classList.remove("on"); box.querySelectorAll("button").forEach(x => { x.disabled = false; }); }
+    }
+    if (act.type === "pick") { shuffled(Object.values(act.opts)).forEach(o => { const b = el("button", { onclick: () => send(o, b) }, o); box.append(b); }); return; }
+    // the joke question: No runs away twice, then turns into Yes
+    const say = el("div", { class: "agemsg", style: "text-align:center" }, ""), yes = el("button", { onclick: () => send("Yes", yes) }, "Yes 😀"), no = el("button", { onclick: () => {
+      if (tries >= 3) { send("Yes", no); return; }
+      tries++; say.textContent = ["Oops, you missed. Try again.", "So close! Once more.", "There. That's better 😇"][tries - 1];
+      if (tries < 3) { no.style.transform = tries === 1 ? "translateX(19%) scale(.6)" : "translateX(-28%) scale(.4) rotate(-8deg)"; } else { no.style.transform = ""; no.textContent = "Yes 😀"; } } }, "No");
+    box.append(yes, no, say);
+  }
   function ask(act, q, n) {
+    if (act.type === "pick" || act.type === "enjoy") return tap(act, q, n);
     const t = TYPES[act.type] || TYPES.text;
     const shell = (...kids) => { shellAll(...(q ? [el("div", { class: "qof" }, `Question ${q} of ${n}`), el("div", { class: "qdots" }, Array.from({ length: n }, (_, i) => el("i", { class: i < q ? "on" : "" })))] : []), ...kids); if (q) scrollTo(0, 0); };
     const nameIn = el("input", { placeholder: "Your name (optional)", maxlength: 40 });
@@ -712,6 +789,11 @@ async function runStudent(store, code) {
       collect = () => ({ text: one.value.trim() });
       collect.check = () => !!one.value.trim() || (f ? "Type one word first" : "Type a name first");
       shell(picFor(act.type), promptEl, one, f ? el("label", {}, "Name") : null, f ? nameIn : null, btn);
+    } else if (act.type === "whatif") {
+      const ta = el("textarea", { maxlength: 120, placeholder: "…", "aria-label": "What if she/he said", style: "font-size:1.35rem" });
+      collect = () => ({ text: ta.value.trim() });
+      collect.check = () => !!ta.value.trim() || "Finish the line first";
+      shell(promptEl, ta, el("label", {}, "Name (optional)"), nameIn, btn);
     } else {
       const ta = el("textarea", { maxlength: 500, placeholder: "Type your answer…" });
       collect = () => ({ text: ta.value.trim() });
@@ -731,7 +813,8 @@ async function runStudent(store, code) {
     };
   }
   function showDone() {
-    if (stepsOf(act)) { shell(el("div", { class: "done" }, el("div", { class: "tick" }, "✅"), el("h2", {}, "All done!"), el("p", { style: "color:var(--mute)" }, "Watch the screen for the results."))); return; }
+    const v = JSON.parse(localStorage[`cp_v_${act.id}_${store.uid}`] || "null");
+    if (stepsOf(act)) { shell(el("div", { class: "done" }, el("div", { class: "tick" }, "✅"), el("h2", {}, "All done!"), v ? el("p", { style: "font-size:1.3rem;font-weight:700" }, `${v[0]} of ${v[1]} right in ${secs(v[2])}`) : null, el("p", { style: "color:var(--mute)" }, "Watch the screen for the results."))); return; }
     shell(el("div", { class: "done" }, el("div", { class: "tick" }, "✅"), el("h2", {}, "Submitted!"),
       el("p", { style: "color:var(--mute)" }, "Watch the screen. Yours might be next."),
       el("button", { onclick: () => { submittedFor = ""; sessionStorage.removeItem("cp_done_" + code); render(); } }, "Submit another")));
