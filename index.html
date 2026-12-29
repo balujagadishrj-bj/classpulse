@@ -111,6 +111,11 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .qz .join{background:#fff;color:#111;border-radius:18px;padding:1.4rem;text-align:center;font-size:1.3rem}.qz .join img,.qz .join canvas{width:min(50vh,34vw);height:min(50vh,34vw)}.qz .join b{display:block;font-size:3.4rem;letter-spacing:.18em;margin-top:.4rem}
 .qzl{display:grid;gap:1.6rem}.qzl div{display:grid;grid-template-columns:7rem 1fr;gap:1.4rem;align-items:center;font-size:clamp(1.5rem,2.3vw,2.3rem);line-height:1.2}.qzl b{font-size:clamp(3.4rem,5.4vw,5.4rem);line-height:1;text-align:right;color:#fff}.qzl span{color:#ddd}
 .qdots{display:flex;gap:.4rem;justify-content:center;margin:0 0 .8rem}.qdots i{width:2.6rem;height:.45rem;border-radius:9px;background:var(--line)}.qdots i.on{background:var(--acc)}.qof{text-align:center;color:var(--mute);margin-bottom:.4rem}
+.cmp{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#444}.cmp.one{grid-template-columns:1fr}.cmp.one .pane.off{display:none}
+.pane{background:#111;min-width:0;min-height:0;display:flex;flex-direction:column;padding:.7rem 1rem 1rem;gap:.5rem}.pane select{background:#222;color:#fff;border-color:#444;font-size:1.05rem}
+.pane .ph{font-size:clamp(1.4rem,2vw,2.2rem);font-weight:700;text-align:center;line-height:1.15}.pane .pb{flex:1;min-height:0;display:flex;flex-direction:column}
+.pane .res{padding:0}.pane .stage{padding:0}.pane .stage .textcard,.pane .stage .wordcard{padding:1.4rem 1.6rem;max-height:100%;overflow:auto}.cmp:not(.one) .agel span{font-size:clamp(.8rem,1vw,1.2rem)}.cmp:not(.one) .ageavg b{font-size:clamp(1.4rem,2vw,2rem)}
+.pane .nav{display:flex;gap:.8rem;align-items:center;justify-content:center;font-size:1.1rem}.pane .nav button{background:#222;color:#fff;border-color:#444}.overlay .bar input{width:9rem;background:#222;color:#fff;border-color:#444;text-transform:uppercase}
 .overlay.quiz .bar{font-size:1.15rem}
 .overlay .bar button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
 </style>
@@ -250,6 +255,7 @@ function drawTemplate(ctx, template) {
 
 /* ------------------------------ HELPERS ------------------------------ */
 const newCode = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+const when = ts => new Date(ts).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const joinUrl = code => location.origin + location.pathname + "?s=" + code;
 const sortResp = obj => Object.entries(obj || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 function makeQR(node, text, size) {
@@ -267,8 +273,12 @@ async function runHost(store) {
     if (!owner) await store.set(`sessions/${c}/owner`, store.uid);
     return true;
   }
+  /* every code used in this browser is remembered, so New code no longer loses the old answers */
+  const codes = () => { try { return JSON.parse(localStorage.cp_host_codes || "[]"); } catch { return []; } };
+  const remember = c => { localStorage.cp_host_codes = JSON.stringify([c, ...codes().filter(x => x !== c)].slice(0, 40)); };
+  if (code) remember(code);
   if (!code || !(await claim(code))) { code = newCode(); await claim(code); }
-  localStorage.cp_host_code = code;
+  localStorage.cp_host_code = code; remember(code);
 
   let current = null, viewAct = null, responses = [], activities = {}, unsubResp = null, showNames = false;
 
@@ -287,7 +297,7 @@ async function runHost(store) {
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Self-paced quiz, 28 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Old and new answers, 29 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -301,6 +311,7 @@ async function runHost(store) {
     launchBtn,
     statusPill, toggleBtn,
     el("label", {}, "Past activities in this session"), histSel,
+    el("button", { class: "primary", style: "margin-top:.6rem", onclick: () => openCompare() }, "Old and new answers"),
     el("div", { style: "flex:1" }),
     store.demo ? el("div", { style: "font-size:.8rem;color:var(--warn)" }, "DEMO mode: only works in this browser. Paste your Firebase config to use with phones.") : null
   );
@@ -354,7 +365,7 @@ async function runHost(store) {
     activities = v || {};
     const list = Object.entries(activities).sort((a, b) => b[1].ts - a[1].ts);
     histSel.textContent = "";
-    for (const [id, a] of list) histSel.append(el("option", { value: id }, `${new Date(a.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${TYPES[a.type]?.label || a.type}`));
+    for (const [id, a] of list) histSel.append(el("option", { value: id }, `${when(a.ts)} · ${TYPES[a.type]?.label || a.type}`));
     if (viewAct) histSel.value = viewAct;
   });
 
@@ -519,6 +530,72 @@ async function runHost(store) {
     function close() { clearInterval(iv); window.removeEventListener("resize", size); ov.remove(); document.removeEventListener("keydown", key); }
     document.addEventListener("keydown", key); document.body.append(ov); draw();
   }
+
+  /* ---- old and new answers side by side. This screen only reads: it never writes to the database, so any code can be opened. ---- */
+  async function openCompare(extra) {
+    const items = new Map(), msg = el("span", { style: "color:#ffd27a" }), inp = el("input", { placeholder: "Old join code", maxlength: 6, "aria-label": "Old join code" });
+    const wrap = el("div", { class: "cmp" }), offs = [];
+    const oneBtn = el("button", { onclick: () => solo(wrap.classList.contains("one") ? -1 : 0) }, "");
+    const ov = el("div", { class: "overlay" }, el("div", { class: "bar" }, inp, el("button", { onclick: () => add(inp.value) }, "Open code"), msg, el("span", { class: "sp" }), oneBtn, el("button", { onclick: () => close() }, "Close (Esc)")), wrap);
+    const loading = new Set();
+    async function load(c) {
+      if (loading.has(c)) return true;
+      const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
+      for (const [id, a] of Object.entries(A)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { c, id, q: stepsOf(a) ? i + 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      return true;
+    }
+    async function add(v) {
+      const c = (v || "").trim().toUpperCase(); if (!c) return;
+      if (!/^[A-Z0-9]+$/.test(c)) { msg.textContent = "A code has only letters and numbers"; return; }
+      msg.textContent = "Opening…";
+      try { if (!(await load(c))) { msg.textContent = `No activities found for ${c}`; return; } } catch (e) { console.error(e); msg.textContent = "Could not open it. Check the connection."; return; }
+      if (!ov.isConnected) return;
+      remember(c); if (c !== code) remember(code);
+      msg.textContent = ""; inp.value = ""; panes.forEach(p => p.fill());
+      const first = sorted().find(([, x]) => x.c === c); if (first) panes[0].pick(first[0]);
+    }
+    const sorted = () => [...items].sort((a, b) => b[1].ts - a[1].ts || a[1].q - b[1].q);
+    function makePane(name) {
+      const sel = el("select", { "aria-label": name + " answers", onchange: () => pick(sel.value) }), head = el("div", { class: "ph" }), body = el("div", { class: "pb" }), nav = el("div", { class: "nav" });
+      const node = el("div", { class: "pane" }, sel, head, body, nav); let off = null, list = [], i = 0, last = null, cur = null;
+      function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.type} · ${x.c}`))); if (cur) sel.value = cur; }
+      function pick(k) {
+        const x = items.get(k); if (!x) return; off && off(); cur = k; sel.value = k; i = 0; last = null; list = []; head.textContent = x.prompt || ""; body.replaceChildren(el("div", { class: "wait" }, "Loading…")); nav.textContent = "";
+        off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (!x.q || r.q === x.q)); draw(); });
+      }
+      function draw(force) {
+        const x = items.get(cur); if (!x) return; const cloud = ["first", "age", "quiet"].includes(x.type);
+        i = Math.max(0, Math.min(i, list.length - 1));
+        const key = cloud ? list.map(r => r.id + r.text).join("|") : list.length + "|" + (list[i] || {}).id; if (!force && key === last) return; last = key;
+        nav.replaceChildren(el("span", {}, list.length + (list.length === 1 ? " answer" : " answers")));
+        if (!list.length) { body.replaceChildren(el("div", { class: "wait" }, "No answers here")); return; }
+        if (cloud) { const r = el("div", { class: "res" }); body.replaceChildren(r); drawAnswers(x, list, r); return; }
+        const r = list[i];
+        nav.replaceChildren(el("button", { onclick: () => step(-1) }, "◀ Prev"), el("span", {}, `${i + 1} / ${list.length}`), el("button", { onclick: () => step(1) }, "Next ▶"));
+        body.replaceChildren(el("div", { class: "stage" }, r.img ? el("div", { class: "item" }, el("div", { class: "imgwrap" }, el("img", { src: r.img, alt: "" })), r.caption ? el("div", { class: "caption" }, r.caption) : null)
+          : r.word != null ? el("div", { class: "wordcard" }, el("div", { class: "w" }, r.word), el("div", { class: "f" }, r.definition || "")) : el("div", { class: "textcard" }, r.text || "")));
+      }
+      function step(d) { if (list.length) { i = (i + d + list.length) % list.length; draw(); } }
+      offs.push(() => off && off());
+      return { node, fill, pick, draw, step, stepper: () => { const x = items.get(cur); return !!x && !["first", "age", "quiet"].includes(x.type); } };
+    }
+    const panes = [makePane("Old"), makePane("New")]; wrap.append(...panes.map(p => p.node));
+    function solo(k) { wrap.classList.toggle("one", k >= 0); panes.forEach((p, j) => p.node.classList.toggle("off", k >= 0 && j !== k)); oneBtn.textContent = k >= 0 ? "Show both" : "Show left one only"; panes.forEach(p => p.draw(true)); }
+    const size = () => panes.forEach(p => p.draw(true));
+    const key = e => { if (e.key === "Escape") return close(); if (e.target === inp) { if (e.key === "Enter") add(inp.value); return; } if (e.target.tagName === "SELECT") return;
+      const d = ["ArrowRight", "PageDown"].includes(e.key) ? 1 : ["ArrowLeft", "PageUp"].includes(e.key) ? -1 : 0; if (d) { e.preventDefault(); (panes.find(p => p.stepper()) || panes[0]).step(d); } };
+    function close() { offs.forEach(f => f()); ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", size); }
+    document.addEventListener("keydown", key); window.addEventListener("resize", size); document.body.append(ov); solo(-1);
+    msg.textContent = "Loading…";
+    await Promise.all([...new Set([code, ...codes()])].map(c => load(c).catch(e => console.error(c, e))));
+    if (!ov.isConnected) return;
+    msg.textContent = items.size ? "" : "No answers yet. Type an old join code.";
+    panes.forEach(p => p.fill());
+    const L = sorted(), now = L.find(([, x]) => x.c === code && x.id === viewAct) || L[0];
+    if (now) { const old = L.find(([k, x]) => x.id !== now[1].id && x.type === now[1].type && x.ts <= now[1].ts) || L.find(([, x]) => x.id !== now[1].id) || now; panes[0].pick(old[0]); panes[1].pick(now[0]); }
+    if (extra) await add(extra);
+  }
+  if (params.has("old")) openCompare(params.get("old")); // ?host&old or ?host&old=CODE opens it straight from a slide
 
   /* ---- one-by-one stage ---- */
   function openStage(start = 0, shuffle = false) {
