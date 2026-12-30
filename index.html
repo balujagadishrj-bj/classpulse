@@ -67,11 +67,12 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .wordcard .pr{color:#777;font-style:italic;font-size:1.2rem;margin-bottom:1rem}
 .wordcard .f{margin-top:1rem;font-size:1.35rem;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .wordcard .f b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:.2rem}
-.qrbig{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;background:#fff;color:#111}
+.qrbig{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:#fff;color:#111}
 .qrbig .code{font-size:4rem;font-weight:800;letter-spacing:.2em}
+.typein{display:flex;flex-direction:column;align-items:center;gap:.1rem;font-size:1.3rem;color:#444}.typein strong{color:#111;font-size:clamp(1.4rem,1.85vw,2.4rem);white-space:nowrap;line-height:1.2}.qrbig .typein strong{font-size:clamp(2rem,3vw,3.4rem)}.join .typein{margin:.2rem 0;font-size:1.2rem}
 .qrbig .url{font-size:1.4rem;color:#555}
 .qrbig .pr{font-size:1.8rem;font-weight:600;max-width:900px;text-align:center}
-#qrBig img,#qrBig canvas{width:min(55vh,55vw);height:min(55vh,55vw)}
+#qrBig img,#qrBig canvas{width:min(42vh,55vw);height:min(42vh,55vw)}
 
 /* ---------- STUDENT ---------- */
 .stu{max-width:560px;margin:0 auto;padding:1rem 1rem 2rem}
@@ -108,7 +109,7 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .ver{font-size:.75rem;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:.4rem}
 .qpic{width:100%;max-width:210px;display:block;margin:0 auto .8rem}
 .qz{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;padding:0 4vw 2rem}
-.qz .join{background:#fff;color:#111;border-radius:18px;padding:1.4rem;text-align:center;font-size:1.3rem}.qz .join img,.qz .join canvas{width:min(50vh,34vw);height:min(50vh,34vw)}.qz .join b{display:block;font-size:3.4rem;letter-spacing:.18em;margin-top:.4rem}
+.qz .join{background:#fff;color:#111;border-radius:18px;padding:1rem 1.2rem;text-align:center;font-size:1.2rem}.qz .join img,.qz .join canvas{width:min(39vh,34vw);height:min(39vh,34vw);margin:0 auto}.qz .join b{display:block;font-size:3.4rem;letter-spacing:.18em;line-height:1.15;margin-top:.2rem}
 .qzl{display:grid;gap:1.6rem}.qzl div{display:grid;grid-template-columns:7rem 1fr;gap:1.4rem;align-items:center;font-size:clamp(1.5rem,2.3vw,2.3rem);line-height:1.2}.qzl b{font-size:clamp(3.4rem,5.4vw,5.4rem);line-height:1;text-align:right;color:#fff}.qzl span{color:#ddd}
 .qdots{display:flex;gap:.4rem;justify-content:center;margin:0 0 .8rem}.qdots i{width:2.6rem;height:.45rem;border-radius:9px;background:var(--line)}.qdots i.on{background:var(--acc)}.qof{text-align:center;color:var(--mute);margin-bottom:.4rem}
 .cmp{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#444}.cmp.one{grid-template-columns:1fr}.cmp.one .pane.off{display:none}
@@ -410,6 +411,9 @@ function drawTemplate(ctx, template) {
 const newCode = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
 const when = ts => new Date(ts).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const joinUrl = code => location.origin + location.pathname + "?s=" + code;
+/* for computers: what students type by hand. A short link saved on the host page (it must lead to joinUrl) replaces the plain address. */
+const shortLink = code => localStorage["cp_short_" + code] || "";
+const typeIn = code => el("div", { class: "typein" }, el("span", {}, "On a computer, type"), el("strong", {}, shortLink(code) || (location.host + location.pathname).replace(/\/(index\.html)?$/, "")), shortLink(code) ? null : el("span", {}, "then enter " + code));
 const sortResp = obj => Object.entries(obj || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 function makeQR(node, text, size) {
   node.textContent = "";
@@ -467,7 +471,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Classes, 30 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Lab address, 30 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -476,6 +480,7 @@ async function runHost(store) {
     el("div", { class: "row" },
       el("button", { onclick: () => openQR() }, "Show QR big"),
       el("button", { onclick: async () => { if (confirm("Start a new session with a new code? Students will need the new QR.")) { localStorage.removeItem("cp_host_code"); location.reload(); } } }, "New code")),
+    el("button", { style: "width:100%;margin-top:.4rem", onclick: e => { const v = prompt("Short address for computers. It must open " + joinUrl(code) + "\nLeave empty to show the normal address.", shortLink(code)); if (v === null) return; localStorage["cp_short_" + code] = v.trim().replace(/^https?:\/\//i, ""); e.target.textContent = shortLink(code) || "Set short address"; } }, shortLink(code) || "Set short address"),
     el("label", {}, "Class"), clsSel,
     el("label", {}, "Activity type"), typeSel,
     promptLab, promptIn,
@@ -588,12 +593,12 @@ async function runHost(store) {
   function openQR() {
     const qr = el("div", { id: "qrBig" });
     const ov = el("div", { class: "overlay" },
-      el("div", { class: "bar" }, el("span", {}, "Students: scan to join"), el("span", { class: "sp" }),
+      el("div", { class: "bar" }, el("span", {}, "Students: scan or type to join"), el("span", { class: "sp" }),
         el("button", { onclick: () => { close(); const t = (mine(current) ? current : {}).type; TYPES[t]?.quiz || CHARTS.includes(t) ? openResults() : openStage(0); } }, "Present responses"),
         el("button", { onclick: () => close() }, "Close (Esc)")),
       el("div", { class: "qrbig" },
         mine(current) ? el("div", { class: "pr" }, current.prompt) : null,
-        qr, el("div", { class: "code" }, code), el("div", { class: "url" }, joinUrl(code).replace(/^https?:\/\//, ""))));
+        qr, el("div", { class: "code" }, code), typeIn(code)));
     const key = e => { if (e.key === "Escape") close(); };
     function close() { ov.remove(); document.removeEventListener("keydown", key); }
     document.addEventListener("keydown", key);
@@ -686,7 +691,7 @@ async function runHost(store) {
       if (fresh) {
         head.textContent = live() ? (fastQ ? "Which V? The fastest right answers win" : "Scan and answer all " + n + " questions") : "This quiz is closed";
         const qr = el("div", {});
-        body.replaceChildren(el("div", { class: "qz" }, el("div", { class: "qzl" }, (fastQ ? ["playing", "finished"] : steps.map(s => s.prompt)).map(s => el("div", {}, el("b", {}, 0), el("span", {}, s)))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, fastQ ? "Your time starts when you press Start" : "Go at your own pace"))));
+        body.replaceChildren(el("div", { class: "qz" }, el("div", { class: "qzl" }, (fastQ ? ["playing", "finished"] : steps.map(s => s.prompt)).map(s => el("div", {}, el("b", {}, 0), el("span", {}, s)))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, fastQ ? "Your time starts when you press Start" : "Go at your own pace"))));
         makeQR(qr, joinUrl(code), 500);
       }
       body.querySelectorAll(".qzl b").forEach((b, i) => { b.textContent = fastQ ? (i ? done() : people()) : of(i + 1).length; });
@@ -723,7 +728,7 @@ async function runHost(store) {
       back.disabled = !k; all.classList.toggle("hide", !k);
       if (!k) {
         pos.textContent = live() ? "Open" : "Closed"; next.textContent = "Start ▶"; head.textContent = "If the world were 100 people";
-        if (!body.querySelector(".qz")) { const qr = el("div", {}); body.replaceChildren(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan and press Join")))); makeQR(qr, joinUrl(code), 500); }
+        if (!body.querySelector(".qz")) { const qr = el("div", {}); body.replaceChildren(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan and press Join")))); makeQR(qr, joinUrl(code), 500); }
         body.querySelector(".qzl b").textContent = uids.length; return;
       }
       const w = WORLD[k - 1], n = people(), c = w.g.map((x, i) => Object.values(parts).filter(p => +p[k - 1] === i).length), done = shown.size === w.g.length;
@@ -784,7 +789,7 @@ async function runHost(store) {
       again.classList.toggle("hide", !(x.play && P && !run && live()));
       if (!r) {
         pos.textContent = live() ? "Open" : "Closed"; head.textContent = "One letter. Every answer must start with it."; next.textContent = "Round 1 ▶"; const qr = el("div", {});
-        body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, ROUNDS.map((y, i) => el("div", {}, el("b", {}, i + 1), el("span", {}, y.t.split(" · ")[1] + ", " + y.s + " seconds")))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); return;
+        body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, ROUNDS.map((y, i) => el("div", {}, el("b", {}, i + 1), el("span", {}, y.t.split(" · ")[1] + ", " + y.s + " seconds")))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); return;
       }
       const m = sent(r).length; pos.textContent = P ? `${m} ${m === 1 ? "phone" : "phones"} sent` : "";
       if (x.play) {
@@ -861,7 +866,7 @@ async function runHost(store) {
     function draw() {
       unzoom(); const x = S[k], b = x.r && BETS[x.r - 1]; body.textContent = ""; back.disabled = !k; head.textContent = b ? b.h : x.end ? "" : "Would you bet on a number?";
       next.textContent = !k ? "Round 1 ▶" : x.ask ? (b.draw ? "Show the drawings ▶" : "Plot it ▶") : x.wall ? "Plot it ▶" : x.end ? (live() ? "Finish" : "Done") : k < S.length - 2 ? "Next round ▶" : "Next ▶";
-      if (!k) { const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
+      if (!k) { const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
       else if (x.ask) body.append(clue(x.r), el("div", { class: "wnote" }, isDone(x.r) ? "" : b.draw ? "Draw it on your phone" : "Bet on your phone"));
       else if (x.wall) { head.textContent = "This is what you think it looks like"; wall(); }
       else if (x.plot) {
@@ -1035,7 +1040,7 @@ async function runHost(store) {
     function draw() {
       unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
       next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶" }[more.v] : more.end ? "Result ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
-      if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
+      if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
       else if (x.ready) { head.textContent = `${CAT_S} seconds. Finger ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, "🐱") : null, el("b", { style: "font-size:min(8vw,15vh)" }, x.r === 1 ? "Draw a cat" : thing(x.r)))); }
       else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
       count();
@@ -1224,7 +1229,7 @@ async function runStudent(store, code) {
   const app = $("#app");
   let act = null, pad = null, submittedFor = sessionStorage["cp_done_" + code] || "";
   const exists = await store.get(`sessions/${code}/owner`);
-  if (!exists) { app.append(el("div", { class: "stu" }, el("div", { class: "wait" }, `Session ${code} not found. Check the code or rescan the QR.`))); return; }
+  if (!exists) { app.append(el("div", { class: "stu" }, el("div", { class: "wait" }, `Session ${code} not found. Check the code or rescan the QR.`), el("button", { class: "primary big", onclick: () => { location.search = ""; } }, "Type the code again"))); return; }
 
   store.on(`sessions/${code}/current`, v => {
     const changed = !act || !v || act.id !== v.id;
@@ -1558,10 +1563,11 @@ function makePad(template) {
   if (isHost) runHost(store);
   else if (joinCode) runStudent(store, joinCode);
   else {
-    const inp = el("input", { placeholder: "Enter join code", maxlength: 6, style: "text-transform:uppercase;text-align:center;font-size:1.4rem;letter-spacing:.2em" });
+    const inp = el("input", { placeholder: "Enter join code", maxlength: 6, style: "text-transform:uppercase;text-align:center;font-size:1.4rem;letter-spacing:.2em", onkeydown: e => { if (e.key === "Enter") goJoin(); } });
+    const goJoin = () => { const c = inp.value.trim().toUpperCase(); if (c) location.search = "?s=" + c; };
     $("#app").append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")),
       el("div", { class: "prompt" }, "Join your class"), inp,
-      el("button", { class: "primary big", style: "margin-top:.8rem", onclick: () => { const c = inp.value.trim().toUpperCase(); if (c) location.search = "?s=" + c; } }, "Join"),
+      el("button", { class: "primary big", style: "margin-top:.8rem", onclick: goJoin }, "Join"),
       el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem;margin-top:2rem" }, "Teacher? ", el("a", { href: "?host" }, "Open presenter view"))));
   }
 })();
