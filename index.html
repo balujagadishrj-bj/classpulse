@@ -433,6 +433,10 @@ async function runHost(store) {
   if (!code || !(await claim(code))) { code = newCode(); await claim(code); }
   localStorage.cp_host_code = code; remember(code);
 
+  /* one join code, many classes: every activity carries the name of the class it was launched for. "" = answers from before classes were added */
+  let cls = localStorage.cp_class || "";
+  const savedCls = () => { try { return JSON.parse(localStorage.cp_classes || "null") || ["VDT Group 1", "IBA Batch D"]; } catch { return []; } };
+  const mine = a => !!a && (a.cls || "") === cls, tag = () => (cls ? { cls } : {}), clsName = c => c || "Earlier answers (no class)";
   let current = null, viewAct = null, responses = [], activities = {}, unsubResp = null, showNames = false;
 
   const app = $("#app");
@@ -443,14 +447,27 @@ async function runHost(store) {
   const want = params.get("type"); // ?host&type=age opens with that activity chosen
   if (TYPES[want]) { typeSel.value = want; promptIn.value = TYPES[want].prompt; }
   const launchBtn = el("button", { class: "primary big", style: "margin-top:.8rem", onclick: launch }, ""), promptLab = el("label", {}, "");
-  const relabel = () => { const q = !!TYPES[typeSel.value].quiz; launchBtn.textContent = q ? "Start quiz ▶" : "Launch activity ▶"; promptLab.textContent = q ? "The questions, one on each line" : "Question / prompt shown to students"; };
+  const relabel = () => { const q = !!TYPES[typeSel.value].quiz; launchBtn.replaceChildren(q ? "Start quiz ▶" : "Launch activity ▶", el("small", { style: "display:block;font-size:.8rem;font-weight:500;margin-top:.15rem" }, cls ? "for " + cls : "choose the class first")); promptLab.textContent = q ? "The questions, one on each line" : "Question / prompt shown to students"; };
   typeSel.onchange = () => { promptIn.value = TYPES[typeSel.value].prompt; relabel(); }; relabel();
   const statusPill = el("div", { class: "status closed" }, "No activity running");
   const toggleBtn = el("button", { disabled: true, onclick: async () => { if (current) await store.update(`sessions/${code}/current`, { open: !current.open }); } }, "Close responses");
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
+  const clsSel = el("select", { "aria-label": "Class", onchange: () => {
+    if (clsSel.value !== "+new") return setClass(clsSel.value);
+    const n = (prompt("Name of the new class, for example VDT Group 2") || "").trim().slice(0, 40); if (!n) { fillClasses(); return; }
+    const same = allClasses().find(c => c.toLowerCase() === n.toLowerCase()); if (!same) localStorage.cp_classes = JSON.stringify([...savedCls(), n]); setClass(same || n);
+  } });
+  const allClasses = () => [...new Set([...savedCls(), ...Object.values(activities).map(a => a.cls), cls].filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  function fillClasses() { clsSel.replaceChildren(...["", ...allClasses()].map(c => el("option", { value: "=" + c }, clsName(c))), el("option", { value: "+new" }, "+ Add a class…")); clsSel.value = "=" + cls; }
+  async function setClass(v) {
+    const next = v.replace(/^=/, ""); if (next === cls) { fillClasses(); return; }
+    /* an activity still open for the other class is closed first, so new phones cannot add answers to it */
+    if (current && current.open && (current.cls || "") !== next) { try { await store.update(`sessions/${code}/current`, { open: false }); current = { ...current, open: false }; } catch (e) { console.error(e); alert("Could not switch the class. Check the internet."); fillClasses(); return; } }
+    cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
+  }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Best cat, 30 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Classes, 30 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -459,11 +476,12 @@ async function runHost(store) {
     el("div", { class: "row" },
       el("button", { onclick: () => openQR() }, "Show QR big"),
       el("button", { onclick: async () => { if (confirm("Start a new session with a new code? Students will need the new QR.")) { localStorage.removeItem("cp_host_code"); location.reload(); } } }, "New code")),
+    el("label", {}, "Class"), clsSel,
     el("label", {}, "Activity type"), typeSel,
     promptLab, promptIn,
     launchBtn,
     statusPill, toggleBtn,
-    el("label", {}, "Past activities in this session"), histSel,
+    el("label", {}, "Past activities in this class"), histSel,
     el("button", { class: "primary", style: "margin-top:.6rem", onclick: () => openCompare() }, "Old and new answers"),
     el("div", { style: "flex:1" }),
     store.demo ? el("div", { style: "font-size:.8rem;color:var(--warn)" }, "DEMO mode: only works in this browser. Paste your Firebase config to use with phones.") : null
@@ -486,17 +504,18 @@ async function runHost(store) {
   makeQR($("#qrSmall"), joinUrl(code), 150);
 
   async function launch() {
+    if (!cls) { alert("Choose the class first, so that these answers are kept separate from the earlier ones."); clsSel.focus(); return; }
     const id = Date.now().toString(36);
     const t = typeSel.value;
     if (TYPES[t].quiz) {
       const L = promptIn.value.split("\n").map(x => x.trim()).filter(Boolean);
-      const act = { id, type: t, template: null, prompt: (t === "quiz" ? "Quiz: " : "Which V? ") + TYPES[t].quiz.length + " questions", steps: TYPES[t].quiz.map((x, i) => ({ ...x, prompt: L[i] || x.prompt })), open: true, ts: Date.now() };
-      await store.set(`sessions/${code}/activities/${id}`, { type: t, prompt: act.prompt, steps: act.steps, ts: act.ts });
+      const act = { id, type: t, template: null, prompt: (t === "quiz" ? "Quiz: " : "Which V? ") + TYPES[t].quiz.length + " questions", steps: TYPES[t].quiz.map((x, i) => ({ ...x, prompt: L[i] || x.prompt })), open: true, ts: Date.now(), ...tag() };
+      await store.set(`sessions/${code}/activities/${id}`, { type: t, prompt: act.prompt, steps: act.steps, ts: act.ts, ...tag() });
       await store.set(`sessions/${code}/current`, act);
       openQuiz(act, 0); return;
     }
-    const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now() };
-    await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
+    const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now(), ...tag() };
+    await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts, ...tag() });
     await store.set(`sessions/${code}/current`, act);
     if (t === "world") openWorld(act, 0); else if (t === "letter") openLetter(act, 0); else if (t === "plotit") openPlot(act, 0); else if (GAMES[t]) openGame(act, 0); else openQR();
   }
@@ -505,21 +524,32 @@ async function runHost(store) {
     await store.remove(`sessions/${code}/responses/${viewAct}`);
   }
 
+  function status() {
+    const v = mine(current) ? current : null;
+    statusPill.className = "status " + (v && v.open ? "open" : "closed");
+    statusPill.textContent = !v ? "No activity running" : v.open ? "● Accepting responses" : "Responses closed";
+    toggleBtn.disabled = !v; toggleBtn.textContent = !v || v.open ? "Close responses" : "Reopen responses";
+  }
+  function fillHistory() {
+    const list = Object.entries(activities).filter(([, a]) => mine(a)).sort((a, b) => b[1].ts - a[1].ts);
+    histSel.replaceChildren(...(list.length ? list.map(([id, a]) => el("option", { value: id }, `${when(a.ts)} · ${TYPES[a.type]?.label || a.type}`)) : [el("option", { value: "" }, "Nothing yet")]));
+    if (list.some(([id]) => id === viewAct)) histSel.value = viewAct;
+    return list;
+  }
+  function showLatest() {
+    const top = mine(current) && activities[current.id] ? current.id : (fillHistory()[0] || [])[0];
+    if (top) { watch(top); return; }
+    if (unsubResp) unsubResp(); unsubResp = null; viewAct = null; responses = []; renderGrid(); titleH.textContent = "Launch an activity to start collecting";
+  }
+  fillClasses(); fillHistory();
+  window.addEventListener("storage", e => { if (e.key === "cp_class" && (e.newValue || "") !== cls) setClass("=" + (e.newValue || "")); }); // another ClassPulse tab changed the class
   store.on(`sessions/${code}/current`, v => {
-    current = v;
-    if (!v) return;
-    statusPill.className = "status " + (v.open ? "open" : "closed");
-    statusPill.textContent = v.open ? "● Accepting responses" : "Responses closed";
-    toggleBtn.disabled = false;
-    toggleBtn.textContent = v.open ? "Close responses" : "Reopen responses";
-    if (viewAct !== v.id) { watch(v.id); }
+    current = v; status();
+    if (mine(v) && viewAct !== v.id) watch(v.id);
   });
   store.on(`sessions/${code}/activities`, v => {
-    activities = v || {};
-    const list = Object.entries(activities).sort((a, b) => b[1].ts - a[1].ts);
-    histSel.textContent = "";
-    for (const [id, a] of list) histSel.append(el("option", { value: id }, `${when(a.ts)} · ${TYPES[a.type]?.label || a.type}`));
-    if (viewAct) histSel.value = viewAct;
+    activities = v || {}; fillClasses(); fillHistory();
+    if (!viewAct) showLatest();
   });
 
   const cards = new Map();
@@ -527,7 +557,7 @@ async function runHost(store) {
     if (unsubResp) unsubResp();
     viewAct = actId; histSel.value = actId;
     cards.clear(); grid.textContent = "";
-    const a = activities[actId] || (current && current.id === actId ? current : null);
+    if (!actId) return; const a = activities[actId] || (current && current.id === actId ? current : null);
     titleH.textContent = a ? a.prompt : "";
     unsubResp = store.on(`sessions/${code}/responses/${actId}`, v => { responses = sortResp(v); renderGrid(); });
   }
@@ -559,10 +589,10 @@ async function runHost(store) {
     const qr = el("div", { id: "qrBig" });
     const ov = el("div", { class: "overlay" },
       el("div", { class: "bar" }, el("span", {}, "Students: scan to join"), el("span", { class: "sp" }),
-        el("button", { onclick: () => { close(); const t = (current || {}).type; TYPES[t]?.quiz || CHARTS.includes(t) ? openResults() : openStage(0); } }, "Present responses"),
+        el("button", { onclick: () => { close(); const t = (mine(current) ? current : {}).type; TYPES[t]?.quiz || CHARTS.includes(t) ? openResults() : openStage(0); } }, "Present responses"),
         el("button", { onclick: () => close() }, "Close (Esc)")),
       el("div", { class: "qrbig" },
-        current ? el("div", { class: "pr" }, current.prompt) : null,
+        mine(current) ? el("div", { class: "pr" }, current.prompt) : null,
         qr, el("div", { class: "code" }, code), el("div", { class: "url" }, joinUrl(code).replace(/^https?:\/\//, ""))));
     const key = e => { if (e.key === "Escape") close(); };
     function close() { ov.remove(); document.removeEventListener("keydown", key); }
@@ -1036,7 +1066,7 @@ async function runHost(store) {
   const wantShow = +params.get("show") || (+params.get("q") > 1 ? +params.get("q") : 0);
   if (TYPES[want] && (wantShow || params.has("q"))) {
     const A = (await store.get(`sessions/${code}/activities`)) || {}, now = await store.get(`sessions/${code}/current`);
-    const run = Object.entries(A).map(([id, a]) => ({ id, ...a })).filter(a => a.type === want && Date.now() - a.ts < 3 * 3600e3).sort((a, b) => b.ts - a.ts)[0];
+    const run = Object.entries(A).map(([id, a]) => ({ id, ...a })).filter(a => a.type === want && mine(a) && Date.now() - a.ts < 3 * 3600e3).sort((a, b) => b.ts - a.ts)[0];
     if (run && (wantShow || (now && now.open && now.id === run.id))) {
       activities = A; current = now;
       if (want === "world") openWorld(run, wantShow || (now && now.step) || 0);
@@ -1051,7 +1081,7 @@ async function runHost(store) {
 
   /* ---- live results for first impression, age and inactive member ---- */
   function openResults() {
-    const a = activities[viewAct] || current;
+    const a = activities[viewAct] || (mine(current) ? current : null);
     if (a && a.type === "world") { openWorld({ ...a, id: viewAct }, 1); return; }
     if (a && a.type === "plotit") { openPlot({ ...a, id: viewAct }, 1); return; }
     if (a && GAMES[a.type]) { openGame({ ...a, id: viewAct }, 1); return; }
@@ -1083,7 +1113,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, type: s.type, prompt: s.prompt, ts: a.ts, cls: a.cls || "" }));
       return true;
     }
     async function add(v) {
@@ -1100,7 +1130,7 @@ async function runHost(store) {
     function makePane(name) {
       const sel = el("select", { "aria-label": name + " answers", onchange: () => pick(sel.value) }), head = el("div", { class: "ph" }), body = el("div", { class: "pb" }), nav = el("div", { class: "nav" });
       const node = el("div", { class: "pane" }, sel, head, body, nav); let off = null, list = [], i = 0, last = null, cur = null;
-      function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.prompt} · ${x.c}`))); if (cur) sel.value = cur; }
+      function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.prompt} · ${x.cls || x.c}`))); if (cur) sel.value = cur; }
       function pick(k) {
         const x = items.get(k); if (!x) return; off && off(); cur = k; sel.value = k; i = 0; last = null; list = []; head.textContent = x.prompt || ""; body.replaceChildren(el("div", { class: "wait" }, "Loading…")); nav.textContent = "";
         off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (x.type !== "cat" || r.img) && (!x.q || r.q === x.q)); draw(); });
