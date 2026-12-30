@@ -443,7 +443,7 @@ async function runHost(store) {
   app.innerHTML = "";
   const typeSel = el("select", {}, Object.entries(TYPES).map(([k, t]) => el("option", { value: k }, t.label)));
   const promptIn = el("textarea", {});
-  promptIn.value = TYPES.spoon.prompt;
+  promptIn.value = TYPES[typeSel.value].prompt;
   const want = params.get("type"); // ?host&type=age opens with that activity chosen
   if (TYPES[want]) { typeSel.value = want; promptIn.value = TYPES[want].prompt; }
   const launchBtn = el("button", { class: "primary big", style: "margin-top:.8rem", onclick: launch }, ""), promptLab = el("label", {}, "");
