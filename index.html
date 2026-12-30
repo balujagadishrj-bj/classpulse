@@ -120,6 +120,13 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .ltp{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,32%) 1fr;gap:3vw;align-items:center}.ltl{text-align:center;line-height:1}.ltl b{display:block;font-size:min(27vw,52vh);color:#ffd27a}.ltl b.in{animation:ltin .5s}.ltl span{font-size:min(7vw,13vh);font-weight:800}.ltl span.hot{color:#ff8a8a}@keyframes ltin{from{transform:scale(.2) rotate(-20deg);opacity:0}}
 .ltq{margin:0;padding:0 0 0 1.6em;font-size:min(3vw,5.6vh);line-height:1.2;font-weight:600;display:grid;gap:.55em}.ltq li::marker{color:#ffd27a;font-weight:800}
 .lth{color:#ffd27a;font-weight:800;font-size:1.3em;margin-right:.6em}.ltc{flex:1;min-height:0;width:100%;overflow:auto;display:flex;flex-wrap:wrap;gap:.35em;align-content:center;justify-content:center}.ltc button{font-size:inherit;font-weight:700;background:#2a2a2e;color:#ddd;border:0;border-radius:.35em;padding:.15em .5em;line-height:1.2;max-width:100%;overflow-wrap:anywhere}.ltc .u{background:#5a4510;color:#ffd27a}.ltc .x{text-decoration:line-through;opacity:.35}.ltc small{font-size:.7em}
+.prs{flex:1;display:flex;gap:4vw;align-items:center;justify-content:center;width:100%}.prs>div{background:#222;border-radius:24px;padding:min(4vh,2.4rem) 4vw;text-align:center;line-height:1.1}.prs b{display:block;font-size:min(6vw,10vh)}.prs em{display:block;font-style:normal;color:#ffd27a;font-size:min(4vw,7vh)}.prs strong{display:block;font-size:min(9vw,16vh)}.prs span{font-size:min(2.4vw,4.4vh);color:#ddd}
+.ptb{border-collapse:collapse;font-size:min(3.2vw,6vh);margin:auto;text-align:center}.ptb th{color:#ffd27a;font-weight:700}.ptb td,.ptb th{padding:.28em 1em;border-bottom:1px solid #444}.pst{margin:auto;display:grid;gap:min(1.6vh,1rem);font-size:min(3.4vw,6.4vh)}.pst div{display:flex;justify-content:space-between;gap:3em;border-bottom:1px solid #444}.pst b{color:#ffd27a}
+.ppl{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.5vw}.ppl.solo{grid-template-columns:1fr}.ppl>*{min-height:0;min-width:0}.psv{min-height:0;min-width:0;height:100%}.psv svg{width:100%;height:100%;display:block}.phs{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;min-height:0}.phs.four{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.pop{animation:pop .4s both}@keyframes pop{from{opacity:0}}.grow{transform-box:fill-box;transform-origin:bottom;animation:grw .9s both}@keyframes grw{from{transform:scaleY(0)}}.wnote.slow{animation:pop .6s 7s both}
+.pvt{display:flex;flex-direction:column;justify-content:center;gap:min(2vh,1.1rem);font-size:min(2.1vw,4vh);line-height:1.15;font-weight:600}.pvt>div{display:grid;grid-template-columns:1fr 1.8em;gap:.15em .6em;color:#bbb}.pvt span{grid-column:1/3}.pvt i{height:.9em;background:#222;border-radius:6px;overflow:hidden;align-self:center}.pvt u{display:block;height:100%;background:#777}.pvt .ok{color:#7be0a0}.pvt .ok u{background:#30a46c}.pvt p{margin:.4em 0 0;color:#fff}.pvt p b{font-size:2em;color:#ff9f9f}
+.pwl{flex:1;min-height:0;width:100%;display:grid;gap:8px;justify-content:center;align-content:center}.pwl button{padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff}.pwl img{width:100%;aspect-ratio:3/4;display:block}.pzm{position:absolute;inset:0;background:#000d;display:flex;gap:3vw;align-items:center;justify-content:center;font-size:min(4vw,7vh)}.pzm img{height:88%;border-radius:14px;background:#fff}.pzm button{display:block;font-size:1rem;margin-top:1rem}
+.pen{margin:auto;text-align:center;max-width:88vw}.pen b{display:block;font-size:min(7vw,14vh);line-height:1.08}.pen span{display:block;margin-top:5vh;font-size:min(3vw,5.6vh);color:#ffd27a;font-weight:600}
 .vil{border-radius:22px;color:#fff;text-align:center;padding:3.2rem 1.2rem;margin:1rem 0}.vil small{display:block;font-size:1.3rem;margin-bottom:.6rem}.vil b{display:block;font-size:2.7rem;line-height:1.15}
 .wj b{font-size:clamp(6rem,13vw,13rem)!important}.qzl .wj{grid-template-columns:auto 1fr;font-size:clamp(2rem,3.4vw,3.6rem)}
 .wrows{width:100%;flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:.5rem;font-size:min(3vw,calc(46vh / var(--n)),3.4rem);max-height:calc(var(--n) * 7rem + 4rem)}.wrows>*{display:grid;grid-template-columns:minmax(0,44%) 1fr 8rem 8rem;gap:1rem;align-items:center;text-align:left;font-weight:700;line-height:1.05}
@@ -197,6 +204,14 @@ const LETTERS = "ABCDFGHLMPRST", ROUNDS = [
   { t: "Final round · Anyone", s: 60, g: ["A job", "Something people search on Google", "Something you can measure", "A brand you see on Instagram", "Something you should not post online"] }];
 const plain = x => (x || "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 const startsWith = (x, L) => { const w = plain(x), l = L.toLowerCase(); return w.startsWith(l) || w.replace(/^(the|an|a) /, "").startsWith(l); };
+/* Plot it first: three bets on a summary number, then a drawing. ok = the options that were not fooled by the number */
+const ANS = [[[10,8.04],[8,6.95],[13,7.58],[9,8.81],[11,8.33],[14,9.96],[6,7.24],[4,4.26],[12,10.84],[7,4.82],[5,5.68]],[[10,9.14],[8,8.14],[13,8.74],[9,8.77],[11,9.26],[14,8.1],[6,6.13],[4,3.1],[12,9.13],[7,7.26],[5,4.74]],[[10,7.46],[8,6.77],[13,12.74],[9,7.11],[11,7.81],[14,8.84],[6,6.08],[4,5.39],[12,8.15],[7,6.42],[5,5.73]],[[8,6.58],[8,5.76],[8,7.71],[8,8.84],[8,8.47],[8,7.04],[8,5.25],[19,12.5],[8,5.56],[8,7.91],[8,6.89]]];
+const DINO = [[55.38,97.18],[51.54,96.03],[46.15,94.49],[42.82,91.41],[40.77,88.33],[38.72,84.87],[35.64,79.87],[33.08,77.56],[28.97,74.49],[26.15,71.41],[23.08,66.41],[22.31,61.79],[22.31,57.18],[23.33,52.95],[25.9,51.03],[29.49,51.03],[32.82,51.03],[35.38,51.41],[40.26,51.41],[44.1,52.95],[46.67,54.1],[50,55.26],[53.08,55.64],[56.67,56.03],[59.23,57.95],[61.28,62.18],[61.54,66.41],[61.79,69.1],[57.44,55.26],[54.87,49.87],[52.56,46.03],[48.21,38.33],[49.49,42.18],[51.03,44.1],[45.38,36.41],[42.82,32.56],[38.72,31.41],[35.13,30.26],[32.56,32.18],[30,36.79],[33.59,41.41],[36.67,45.64],[38.21,49.1],[29.74,36.03],[29.74,32.18],[30,29.1],[32.05,26.79],[35.9,25.26],[41.03,25.26],[44.1,25.64],[47.18,28.72],[49.49,31.41],[51.54,34.87],[53.59,37.56],[55.13,40.64],[56.67,42.18],[59.23,44.49],[62.31,46.03],[64.87,46.79],[67.95,47.95],[70.51,53.72],[71.54,60.64],[71.54,64.49],[69.49,69.49],[46.92,79.87],[48.21,84.1],[50,85.26],[53.08,85.26],[55.38,86.03],[56.67,86.03],[56.15,82.95],[53.85,80.64],[51.28,78.72],[50,78.72],[47.95,77.56],[29.74,59.87],[29.74,62.18],[31.28,62.56],[57.95,99.49],[61.79,99.1],[64.87,97.56],[68.46,94.1],[70.77,91.03],[72.05,86.41],[73.85,83.33],[75.13,79.1],[76.67,75.26],[77.69,71.41],[79.74,66.79],[81.79,60.26],[83.33,55.26],[85.13,51.41],[86.41,47.56],[87.95,46.03],[89.49,42.56],[93.33,39.87],[95.38,36.79],[98.21,33.72],[56.67,40.64],[59.23,38.33],[60.77,33.72],[63.08,29.1],[64.1,25.26],[64.36,24.1],[74.36,22.95],[71.28,22.95],[67.95,22.18],[65.9,20.26],[63.08,19.1],[61.28,19.1],[58.72,18.33],[55.13,18.33],[52.31,18.33],[49.74,17.56],[47.44,16.03],[44.87,13.72],[48.72,14.87],[51.28,14.87],[54.1,14.87],[56.15,14.1],[52.05,12.56],[48.72,11.03],[47.18,9.87],[46.15,6.03],[50.51,9.49],[53.85,10.26],[57.44,10.26],[60,10.64],[64.1,10.64],[66.92,10.64],[71.28,10.64],[74.36,10.64],[78.21,10.64],[67.95,8.72],[68.46,5.26],[68.21,2.95],[37.69,25.77],[39.49,25.38],[91.28,41.54],[50,95.77],[47.95,95],[44.1,92.69]];
+const BETS = [
+  { h: "Both have 3.0 stars. Where is your birthday dinner?", opts: ["Restaurant A", "Restaurant B", "Any. They are the same"], ok: [0, 1], end: "A is always okay. B is the best night of your life, or food poisoning." },
+  { h: "Average salary: ₹1,00,000 a month. You join tomorrow. What will you get?", opts: ["About ₹1,00,000", "More than ₹1,00,000", "Much less"], ok: [2], end: "Nine people get ₹30,000. The boss gets ₹7,30,000." },
+  { h: "Four datasets, the same statistics. How many different stories?", opts: ["1. They are the same", "2", "3", "4"], ok: [3], end: "A line, a curve, one odd point, and one point doing all the work." },
+  { h: "142 dots. Draw what you think they look like.", draw: true, end: "It was a dinosaur all along." }];
 const VS = ["Volume", "Velocity", "Variety", "Veracity", "Value"];
 const TYPES = {
   quiz:  { label: "Quiz: First impression + Age + Inactive member", prompt: "First impression about me. One word.\nGuess my age\nWho is the most inactive member of this class?", draw: false },
@@ -209,6 +224,7 @@ const TYPES = {
   whatif:{ label: "The worst they can say is no. What if…", prompt: "The worst she/he can say is no... What if she/he said", draw: false },
   world: { label: "If the world were 100 people", prompt: "If the world were 100 people", draw: false },
   letter: { label: "One letter game", prompt: "One letter. Every answer must start with it.", draw: false },
+  plotit: { label: "Plot it first: bets and the mystery dots", prompt: "Never trust a summary you have not plotted", draw: false },
   vquiz: { label: "Which V? The fastest wins", prompt: "", draw: false, quiz: [
     { type: "pick", prompt: "The metro must spot a bag on live video, within seconds", opts: VS, a: "Velocity" },
     { type: "pick", prompt: "Twelve years of call records for 38 crore subscribers", opts: VS, a: "Volume" },
@@ -302,6 +318,7 @@ function demoStore() {
 /* ------------------------------ SPOON ------------------------------ */
 const W = 600, H = 800;
 function drawTemplate(ctx, template) {
+  if (template === "axes") { ctx.save(); ctx.strokeStyle = "#999"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(40, 30); ctx.lineTo(40, 760); ctx.lineTo(575, 760); ctx.stroke(); ctx.restore(); return; }
   if (template !== "spoon") return;
   const cx = 300, cy = 215, rx = 105, ry = 128, hw = 12;
   const t0 = Math.acos(hw / rx);
@@ -363,7 +380,7 @@ async function runHost(store) {
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "One letter + 100 people, 30 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Plot it, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -411,7 +428,7 @@ async function runHost(store) {
     const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now() };
     await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
     await store.set(`sessions/${code}/current`, act);
-    if (t === "world") openWorld(act, 0); else if (t === "letter") openLetter(act, 0); else openQR();
+    if (t === "world") openWorld(act, 0); else if (t === "letter") openLetter(act, 0); else if (t === "plotit") openPlot(act, 0); else openQR();
   }
   async function clearAll() {
     if (!viewAct || !confirm("Delete all responses for this activity?")) return;
@@ -700,6 +717,76 @@ async function runHost(store) {
     off = store.on(`sessions/${code}/responses/${act.id}`, v => { all = sortResp(v).filter(r => !r.hidden); if (S[k].play) { const m = sent(S[k].r).length; if (R[S[k].r]) pos.textContent = `${m} ${m === 1 ? "phone" : "phones"} sent`; } else if (S[k].r) draw(); });
     tick = setInterval(() => { const r = S[k].r; if (!S[k].play || !running(r)) return; const t = left(r), b = body.querySelector(".ltl span"); if (b) { b.textContent = t; b.classList.toggle("hot", t <= 10); } if (!t) stop(); }, 250);
   }
+  /* ---- plot it first. Each round: the number and the bets, then the plot. The last round is a drawing: numbers, all drawings, then the dots. ---- */
+  let plotUp = null;
+  function openPlot(act, start) {
+    if (plotUp) plotUp();
+    const S = [{}]; BETS.forEach((b, i) => { S.push({ r: i + 1, ask: true }); if (b.draw) S.push({ r: i + 1, wall: true }); S.push({ r: i + 1, plot: true }); }); S.push({ end: true });
+    let all = [], done = String((current && current.id === act.id && current.done) || act.done || ""), big = null;
+    const live = () => !!current && current.id === act.id && current.open, isDone = r => done.includes(String(r));
+    const at = r => S.findIndex(x => x.r === r && (isDone(r) ? x.plot : x.ask)); let k = start ? at(Math.min(start, BETS.length)) : 0;
+    const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { class: "res" });
+    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), next = el("button", { class: "go", onclick: () => on(true) });
+    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
+    const of = r => { const P = {}; all.forEach(x => { if (x.q === r && !(r && BETS[r - 1].draw && !x.img)) P[x.uid] = x; }); return Object.values(P); };
+    const people = () => new Set(all.map(x => x.uid)).size, good = (r, x) => BETS[r - 1].ok.includes(BETS[r - 1].opts.indexOf(x.text));
+    async function save(v) {
+      if (!live()) return; current = { ...current, ...v };
+      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, { done }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
+    }
+    const star = n => "★".repeat(n) + "☆".repeat(5 - n), svg = (w, h, x) => { const d = el("div", { class: "psv" }); d.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${x}</svg>`; return d; };
+    const dots = (P, x0, x1, y0, y1, w, h, rad, gap, line) => { const X = v => 20 + (v - x0) / (x1 - x0) * (w - 40), Y = v => h - 20 - (v - y0) / (y1 - y0) * (h - 40); return `<path d="M14 8V${h - 12}H${w - 8}" fill="none" stroke="#777" stroke-width="3"/>` + (line ? `<path d="M${X(x0)} ${Y(3 + .5 * x0)}L${X(x1)} ${Y(3 + .5 * x1)}" stroke="#ffd27a" stroke-width="3" stroke-dasharray="8 7"/>` : "") + P.map((p, i) => `<circle class="pop" style="animation-delay:${i * gap}ms" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${rad}" fill="#8fb4ff"/>`).join(""); };
+    const stats = L => el("div", { class: "pst" }, L.map(([a, b]) => el("div", {}, el("span", {}, a), el("b", {}, b))));
+    function clue(r) {
+      if (r === 1) return el("div", { class: "prs" }, ["A", "B"].map(x => el("div", {}, el("b", {}, x), el("em", {}, star(3)), el("strong", {}, "3.0"), el("span", {}, "100 reviews"))));
+      if (r === 2) return el("div", { class: "prs" }, el("div", {}, el("span", {}, "10 people work here"), el("strong", {}, "₹1,00,000"), el("span", {}, "average salary, a month")));
+      if (r === 3) return el("table", { class: "ptb" }, el("tr", {}, ["Set", "Mean x", "Mean y", "SD x", "SD y", "r"].map(x => el("th", {}, x))), ["I", "II", "III", "IV"].map(x => el("tr", {}, [x, "9.00", "7.50", "3.32", "2.03", "0.82"].map(y => el("td", {}, y)))));
+      return stats([["Average x", "54.26"], ["Average y", "47.83"], ["Spread of x (SD)", "16.77"], ["Spread of y (SD)", "26.94"], ["Correlation", "−0.06"]]);
+    }
+    function picture(r) {
+      if (r === 1) return el("div", { class: "phs" }, [[0, 0, 100, 0, 0], [50, 0, 0, 0, 50]].map((n, j) => svg(460, 330, `<text x="230" y="34" fill="#fff" font-size="34" font-weight="800" text-anchor="middle">Restaurant ${"AB"[j]}</text>` + n.map((c, i) => `<rect class="grow" x="${22 + i * 86}" y="${280 - c * 2}" width="70" height="${c * 2}" rx="6" fill="${j ? "#ffd27a" : "#8fb4ff"}"/><text x="${57 + i * 86}" y="318" fill="#ddd" font-size="30" text-anchor="middle">${i + 1}★</text>` + (c ? `<text x="${57 + i * 86}" y="${268 - c * 2}" fill="#fff" font-size="30" font-weight="700" text-anchor="middle">${c}</text>` : "")).join(""))));
+      if (r === 2) { const X = v => 40 + v / 8 * 820; return svg(940, 330, `<path d="M30 270H880" stroke="#777" stroke-width="3"/>` + [0, 2, 4, 6, 8].map(v => `<text x="${X(v)}" y="310" fill="#ddd" font-size="28" text-anchor="middle">${v ? "₹" + v + " lakh" : "0"}</text>`).join("") + [...Array(9)].map((_, i) => `<circle class="pop" style="animation-delay:${i * 180}ms" cx="${X(.3) + (i % 3 - 1) * 28}" cy="${252 - Math.floor(i / 3) * 30}" r="13" fill="#8fb4ff"/>`).join("") + `<g class="pop" style="animation-delay:2200ms"><circle cx="${X(7.3)}" cy="252" r="16" fill="#ff9f9f"/><text x="${X(7.3)}" y="218" fill="#ff9f9f" font-size="34" font-weight="800" text-anchor="middle">The boss</text></g><path d="M${X(1)} 270V90" stroke="#ffd27a" stroke-width="4" stroke-dasharray="9 7"/><text x="${X(1) + 14}" y="108" fill="#ffd27a" font-size="32" font-weight="700">Average ₹1 lakh. Nobody gets it.</text>`); }
+      if (r === 3) return el("div", { class: "phs four" }, ANS.map((P, j) => svg(420, 230, dots(P, 2, 20, 2, 14, 420, 230, 8, 90, true) + `<text x="34" y="40" fill="#fff" font-size="32" font-weight="800">${["I", "II", "III", "IV"][j]}</text>`)));
+      return svg(640, 640, dots(shuffled(DINO), 15, 105, 0, 102, 640, 640, 7, 45));
+    }
+    function wall() {
+      const L = of(BETS.length), w = el("div", { class: "pwl" }); if (!L.length) { body.append(el("div", { class: "resq" }, "No drawings yet")); return; }
+      body.append(w); const W = w.clientWidth, H = w.clientHeight; let c = 1; while (c < L.length && (Math.min(W / c, 1e4) - 8) * 4 / 3 * Math.ceil(L.length / c) + 8 * Math.ceil(L.length / c) > H) c++;
+      w.style.gridTemplateColumns = `repeat(${c}, ${Math.min(W / c - 8, (H - 8) * .75)}px)`;
+      w.append(...L.map(x => el("button", { "aria-label": "Drawing by " + (x.name || "no name"), onclick: () => zoom(x) }, el("img", { src: x.img, alt: "" }))));
+    }
+    function zoom(x) { unzoom(); big = el("div", { class: "pzm", onclick: () => unzoom() }, el("img", { src: x.img, alt: "" }), el("div", {}, el("b", {}, x.name || "No name"), el("button", { onclick: e => { e.stopPropagation(); unzoom(); store.update(`sessions/${code}/responses/${act.id}/${x.id}`, { hidden: true }); } }, "Hide this one"))); ov.append(big); }
+    function unzoom() { if (!big) return false; big.remove(); big = null; return true; }
+    function count() { const x = S[k]; if (!k) { const b = body.querySelector(".qzl b"); if (b) b.textContent = people(); } pos.textContent = !k ? (live() ? "Open" : "Closed") : x.ask ? `${of(x.r).length} of ${people()} ${BETS[x.r - 1].draw ? "drawings in" : "bets in"}` : ""; }
+    function draw() {
+      unzoom(); const x = S[k], b = x.r && BETS[x.r - 1]; body.textContent = ""; back.disabled = !k; head.textContent = b ? b.h : x.end ? "" : "Would you bet on a number?";
+      next.textContent = !k ? "Round 1 ▶" : x.ask ? (b.draw ? "Show the drawings ▶" : "Plot it ▶") : x.wall ? "Plot it ▶" : x.end ? (live() ? "Finish" : "Done") : k < S.length - 2 ? "Next round ▶" : "Next ▶";
+      if (!k) { const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
+      else if (x.ask) body.append(clue(x.r), el("div", { class: "wnote" }, isDone(x.r) ? "" : b.draw ? "Draw it on your phone" : "Bet on your phone"));
+      else if (x.wall) { head.textContent = "This is what you think it looks like"; wall(); }
+      else if (x.plot) {
+        const L = b.draw ? null : of(x.r), n = L && L.length, f = L && L.filter(y => !good(x.r, y)).length, pic = picture(x.r); if (b.draw) head.textContent = "And this is what it looks like";
+        body.append(el("div", { class: "ppl" + (b.draw ? " solo" : "") }, pic, L ? el("div", { class: "pvt" }, b.opts.map((o, i) => { const c = L.filter(y => y.text === o).length; return el("div", { class: b.ok.includes(i) ? "ok" : "" }, el("span", {}, o), el("i", {}, el("u", { style: `width:${n ? c / n * 100 : 0}%` })), el("b", {}, c)); }), n ? el("p", {}, el("b", {}, f), ` of ${n} believed the number`) : null) : null), el("div", { class: "wnote" + (b.draw ? " slow" : "") }, b.end));
+      } else {
+        const R = BETS.map((y, i) => i + 1).filter(i => !BETS[i - 1].draw), P = {}; R.forEach(i => of(i).forEach(y => { (P[y.uid] = P[y.uid] || []).push(good(i, y)); })); const F = Object.values(P).filter(a => a.length === R.length), c = F.filter(a => a.every(Boolean)).length;
+        body.append(el("div", { class: "pen" }, el("b", {}, "Never trust a summary you have not plotted."), F.length ? el("span", {}, c ? `${c} of ${F.length} did not get fooled even once.` : `All ${F.length} of us got fooled at least once.`) : null));
+      }
+      count();
+    }
+    function go(to) {
+      if (to < 0 || to >= S.length || to === k) return; k = to; const x = S[k];
+      if (x.r && !x.ask && !isDone(x.r) && (x.plot || x.wall)) done += x.r;
+      save({ step: x.r || (x.end ? BETS.length : 0), stop: x.end ? true : !!x.r && isDone(x.r), shown: x.end || !!x.plot, done }); draw();
+    }
+    function on(click) { if (unzoom()) return; if (k < S.length - 1) go(k + 1); else if (click) finish(); }
+    async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
+    const key = e => { if (e.key === "Escape") { if (!unzoom()) close(); } else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); on(false); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (!unzoom()) go(k - 1); } };
+    const size = () => { if (S[k].wall) draw(); }; let off = null;
+    function close() { off && off(); ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", size); plotUp = null; }
+    plotUp = close; document.addEventListener("keydown", key); window.addEventListener("resize", size); document.body.append(ov); draw();
+    if (S[k].r && live() && current.step !== S[k].r) save({ step: S[k].r, stop: isDone(S[k].r), shown: !!S[k].plot, done });
+    off = store.on(`sessions/${code}/responses/${act.id}`, v => { all = sortResp(v).filter(r => !r.hidden); if (S[k].wall && !big) draw(); else count(); });
+  }
   // Slide buttons. ?host&type=quiz&q=1 (or vquiz, whatif) goes back to the one that is running, or offers a new one; q=2, q=3 or
   // show=1, 2, 3... opens those results, from one started in the last 3 hours, also after it is closed.
   const wantShow = +params.get("show") || (+params.get("q") > 1 ? +params.get("q") : 0);
@@ -709,6 +796,7 @@ async function runHost(store) {
     if (run && (wantShow || (now && now.open && now.id === run.id))) {
       activities = A; current = now;
       if (want === "world") openWorld(run, wantShow || (now && now.step) || 0);
+      else if (want === "plotit") openPlot(run, wantShow || (now && now.id === run.id && now.step) || 0);
       else if (want === "letter") openLetter(run, wantShow || (now && now.id === run.id && now.round) || 0);
       else if (stepsOf(run)) openQuiz(run, wantShow);
       else if (!wantShow) openQR();
@@ -720,6 +808,7 @@ async function runHost(store) {
   function openResults() {
     const a = activities[viewAct] || current;
     if (a && a.type === "world") { openWorld({ ...a, id: viewAct }, 1); return; }
+    if (a && a.type === "plotit") { openPlot({ ...a, id: viewAct }, 1); return; }
     if (a && a.type === "letter") { openLetter({ ...a, id: viewAct }, 1); return; }
     if (stepsOf(a)) { openQuiz({ ...a, id: viewAct }, 1); return; }
     if (!a || !CHARTS.includes(a.type)) { openStage(0); return; }
@@ -748,7 +837,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) if (!["world", "letter"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      for (const [id, a] of Object.entries(A)) if (!["world", "letter"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
       return true;
     }
     async function add(v) {
@@ -806,7 +895,7 @@ async function runHost(store) {
 
   /* ---- one-by-one stage ---- */
   function openStage(start = 0, shuffle = false) {
-    if (stepsOf(activities[viewAct]) || ["world", "letter"].includes(activities[viewAct]?.type)) { openResults(); return; }
+    if (stepsOf(activities[viewAct]) || ["world", "letter", "plotit"].includes(activities[viewAct]?.type)) { openResults(); return; }
     let list = visible();
     if (!list.length) { alert("No responses yet."); return; }
     if (shuffle) list = [...list].sort(() => Math.random() - .5);
@@ -865,7 +954,7 @@ async function runStudent(store, code) {
     const changed = !act || !v || act.id !== v.id;
     const openChanged = act && v && act.open !== v.open;
     act = v;
-    if (changed || openChanged || (v && ["world", "letter"].includes(v.type))) render();
+    if (changed || openChanged || (v && ["world", "letter", "plotit"].includes(v.type))) render();
   });
 
   /* In a quiz, this phone remembers how many questions it has answered, so a refresh carries on from there. */
@@ -875,13 +964,16 @@ async function runStudent(store, code) {
     app.append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")), ...kids.filter(Boolean)));
   }
   const shell = shellAll;
+  let PK = "", PF = null; // plot it first: what this phone shows now, so that an update never wipes a half-finished drawing
   let LK = "", LT = 0, LF = null; // one letter: what this phone shows now, its clock, and how to send what is typed
   function render() {
     if (!act || act.type !== "letter" || !act.open) { LK = ""; LF = null; clearInterval(LT); }
+    if (!act || act.type !== "plotit" || !act.open) PK = "";
     if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"));
     if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"));
     if (act.type === "world") return village();
     if (act.type === "letter") return letters();
+    if (act.type === "plotit") return plots();
     const steps = stepsOf(act), at = steps ? qDone() : 0, id = act.id;
     if (steps ? at >= steps.length : submittedFor === act.id) return showDone();
     if (steps && !at && steps.some(x => x.a) && !localStorage[`cp_go_${id}_${store.uid}`]) return ready(steps);
@@ -899,6 +991,33 @@ async function runStudent(store, code) {
     if (!part) return shellAll(el("div", { class: "wait" }, "Finding a place for you in the village…"));
     const w = WORLD[k - 1], i = +part[k - 1];
     shellAll(el("div", { class: "prompt" }, w.h), el("div", { class: "vil", style: `background:${WCOL[i]}` }, el("small", {}, w.you), el("b", {}, w.g[i][0])), el("p", { style: "text-align:center;font-size:1.15rem;font-weight:600" }, "✋ Raise your hand when this is called"), el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem" }, "Given at random. It is not about the real you."));
+  }
+  function plots() {
+    const id = act.id, r = act.step || 0, J = `cp_p_${id}_${store.uid}`, mine = localStorage[J + "_" + r], now = [r, !!act.stop, !!act.shown, localStorage[J] || "", mine || ""].join("|"); if (now === PK) return; PK = now;
+    if (PF) { const f = PF; PF = null; if (act.stop) f(); } // time is up: a drawing on the pad goes in as it is
+    const face = (t, h, p, ...more) => shellAll(el("div", { class: "done" }, el("div", { class: "tick" }, t), el("h2", {}, h), p ? el("p", { style: "color:var(--mute);font-size:1.1rem" }, p) : null), ...more);
+    const push = v => store.push(`sessions/${code}/responses/${id}`, { ...v, name: localStorage.cp_name || "", uid: store.uid, ts: Date.now() });
+    if (!localStorage[J]) {
+      const nm = el("input", { placeholder: "Your first name", "aria-label": "Your first name", maxlength: 20, class: "oneword", autocomplete: "off" }); nm.value = localStorage.cp_name || "";
+      const b = el("button", { class: "primary big", style: "margin-top:1rem", onclick: async () => { if (!nm.value.trim()) { alert("Type your name first"); return; } b.disabled = true; localStorage.cp_name = nm.value.trim(); try { await push({ q: 0, text: "Joined" }); localStorage[J] = 1; plots(); } catch (e) { console.error(e); b.disabled = false; alert("Could not join. Check your connection and try again."); } } }, "Join");
+      return face("🎲", "Would you bet on a number?", "Three bets and one drawing.", nm, b);
+    }
+    if (!r) return face("🎲", "You're in!", "Wait for the first bet.");
+    const b = BETS[r - 1];
+    if (act.stop) {
+      if (b.draw) return face("🦖", act.shown ? "Never trust a summary you have not plotted" : "Look at the big screen", "");
+      if (!mine) return face("👀", "Look at the big screen", "You did not bet this time.");
+      return b.ok.includes(b.opts.indexOf(mine)) ? face("😎", "Not fooled!", `You said: ${mine}`) : face("😅", "The number fooled you", `You said: ${mine}`);
+    }
+    if (mine) return face("🤞", b.draw ? "Drawing sent!" : "Your bet is in", b.draw ? "Wait for the big screen." : `You said: ${mine}`);
+    const send = async (v, keep, btn, box) => { box.forEach(x => { x.disabled = true; }); btn.classList.add("on"); try { await push({ q: r, ...v }); localStorage[J + "_" + r] = keep; plots(); } catch (e) { console.error(e); box.forEach(x => { x.disabled = false; }); btn.classList.remove("on"); alert("Could not send. Check your connection and try again."); } };
+    if (b.draw) {
+      const pad = makePad("axes"), go = el("button", { class: "primary big", style: "margin-top:.6rem", onclick: () => { if (!pad.hasInk()) { alert("Draw something first 🙂"); return; } send({ img: pad.exportImg(), caption: "" }, "1", go, [go]); } }, "Send");
+      PF = () => { if (!mine && !go.disabled && pad.hasInk()) push({ q: r, img: pad.exportImg(), caption: "" }).then(() => { localStorage[J + "_" + r] = "1"; }).catch(e => console.error(e)); };
+      return shellAll(el("div", { class: "prompt" }, b.h), pad.node, pad.tools, go);
+    }
+    const box = el("div", { class: "opts" }); b.opts.forEach(o => { const x = el("button", { onclick: () => send({ text: o }, o, x, [...box.children]) }, o); box.append(x); });
+    shellAll(el("div", { class: "qof" }, `Bet ${r} of ${BETS.length - 1}`), el("div", { class: "prompt" }, b.h), box);
   }
   function letters() {
     const id = act.id, r = act.round || 0, n = act.n || 0, L = act.letter, now = `${r}|${n}|${!!act.stop}`; if (now === LK) return;
