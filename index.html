@@ -148,6 +148,8 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .gsd{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;text-align:center}.gsd>div:first-child b{display:block;font-size:min(20vw,38vh);line-height:1;color:#7be0a0}.gsd>div>span{font-size:min(4vw,7vh);font-weight:700}.gsd>div>small{display:block;margin-top:1.2rem;font-size:min(2.4vw,4.4vh);color:#ffd27a}.gcol{height:min(100%,56vh);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.6rem}.gcol>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;font-size:min(2.4vw,4.4vh)}.gcol i{width:80%;background:#7be0a0;border-radius:6px 6px 0 0}.gcol em{font-style:normal;font-weight:800}.gsd .gcol div span{font-size:1em;color:#ddd}.gcol p{grid-column:1/-1;margin:0;font-size:min(2vw,3.7vh);color:#ddd}
 .gbtn{display:block;width:min(74vw,300px);height:min(74vw,300px);border-radius:50%;margin:2rem auto;font-size:3rem;font-weight:800;background:var(--ok);color:#fff;border:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}.gbtn.run{background:#e5484d}.gbtn:disabled{font-size:1.8rem}.gline{touch-action:none;background:#fff;border:1px solid var(--line);border-radius:12px;user-select:none;-webkit-user-select:none}.gline svg{display:block;width:100%;pointer-events:none}.opts.two{grid-template-columns:1fr 1fr}.opts.two button{font-size:1rem;padding:.8rem .3rem}
 .wnote{text-align:center}
+.fcat{position:relative}.fcat>button:first-child{width:100%;display:block;border:5px solid transparent;border-radius:12px;background:#fff;padding:0;overflow:hidden}.fcat.on>button:first-child{border-color:#ffb700}.fcat.on:after{content:"⭐";position:absolute;left:4px;top:2px;font-size:1.5rem}.fcat img{width:100%;aspect-ratio:3/4;display:block}.pwl .mag{position:absolute;right:6px;bottom:6px;font-size:.85rem;background:#fffc;padding:.15rem .3rem;opacity:0}.fcat:hover .mag,.mag:focus{opacity:1}
+.fin{flex:1;min-height:0;width:100%;display:flex;gap:1.6vw;justify-content:center;align-items:center}.fin figure{margin:0;text-align:center;flex:0 1 min(24vw,42vh);min-width:0;font-size:min(2.4vw,5vh);font-weight:800;line-height:1.15}.fin button{padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;width:100%;display:block}.fin img{width:100%;aspect-ratio:3/4;display:block}.fin figcaption{margin-top:.3em;overflow-wrap:anywhere}.fin figcaption b{display:block;color:#bbb;font-weight:600}.fin .won{flex-basis:min(28vw,46vh)}.fin .won button{outline:8px solid #ffb700}.fin .won b{color:#ffd27a}.opts.vote button{font-size:2.6rem;padding:1.4rem}
 </style>
 </head>
 <body>
@@ -244,10 +246,12 @@ const GAMES = {
   line:   { h: "Finish the line", tick: "✏️", p: "You see half a chart. Draw the rest.", name: true, rounds: 4, word: "lines", start: "Chart 1 ▶" },
   ten:    { h: "Stop at 10 seconds", tick: "⏱️", p: "No clock, no phone tricks. Just you.", name: true, rounds: 2, word: "stopped", start: "Round 1 ▶" },
   lonely: { h: "The lowest lonely number", tick: "🍫", p: "The lowest number that nobody else picks wins a chocolate.", name: true, rounds: 3, word: "numbers", start: "Round 1 ▶" },
-  cat:    { h: "Draw a cat in 20 seconds", tick: "🐱", p: "Can a machine tell that it is a cat?", name: true, rounds: 1, word: "cats", start: "Get ready ▶" },
+  cat:    { h: "Draw a cat in 15 seconds", tick: "🐱", p: "The class picks the best one.", name: true, rounds: 6, word: "drawings", start: "Get ready ▶" },
   alone:  { h: "Last one standing", tick: "🧍", p: "Easy questions. No names.", name: false, rounds: 6, word: "answers", start: "Question 1 ▶" } };
 const LIVE = ["world", "letter", "plotit", ...Object.keys(GAMES)]; // the teacher's page moves these phones on
-const CAT_S = 20, lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
+const CAT_S = 15, lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
+/* after the cat: a random one of these, the same for everybody */
+const FUNNY = ["A banana giving a presentation", "A cat doing an MBA", "A dog in a job interview", "An elephant in a lift", "A mosquito that got promoted", "A chicken late for class", "A fish riding a bicycle", "A ghost scared of exams", "A potato at the gym", "A snake wearing shoes", "An auto-rickshaw in space", "Your face on Monday morning", "The hostel food monster", "Your teacher before coffee", "A crow stealing your lunch", "Big Data as a monster", "A cow taking a selfie", "A porotta with superpowers", "Your phone at 1% battery", "A lion at the dentist"];
 const lineMiss = (L, v) => { let s = 0; for (let i = L.show; i < L.x.length; i++) s += Math.abs(v[i - L.show] - L.v[i]); return s / (L.x.length - L.show); };
 /* one chart for the phone and the big screen. more(X, Y) draws on top of the part everybody knows */
 function lineSvg(L, W, H, f, dark, more) {
@@ -289,7 +293,7 @@ const TYPES = {
   line:  { label: "Finish the line: draw the rest of a chart", prompt: "Finish the line", draw: false },
   ten:   { label: "Stop at 10 seconds", prompt: "Stop at 10 seconds", draw: false },
   lonely: { label: "Lowest lonely number", prompt: "The lowest lonely number", draw: false },
-  cat:   { label: "Draw a cat in 20 seconds", prompt: "Draw a cat in 20 seconds", draw: false },
+  cat:   { label: "Draw a cat in 15 seconds, then funnier things", prompt: "Draw a cat in 15 seconds", draw: false },
   alone: { label: "Last one standing", prompt: "Last one standing", draw: false },
   vquiz: { label: "Which V? The fastest wins", prompt: "", draw: false, quiz: [
     { type: "pick", prompt: "The metro must spot a bag on live video, within seconds", opts: VS, a: "Velocity" },
@@ -446,7 +450,7 @@ async function runHost(store) {
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Five new games, 30 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Best cat, 30 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -858,25 +862,31 @@ async function runHost(store) {
   let gameUp = null;
   function openGame(act, start) {
     if (gameUp) gameUp();
-    const T = act.type, G = GAMES[T], VIEWS = { line: ["all", "real"], ten: ["spread", "best"], lonely: ["grid", "win"], cat: ["wall", "google", "mean", "twin"], alone: ["stand"] }[T], S = [{}];
-    for (let r = 1; r <= G.rounds; r++) { if (T === "cat") S.push({ r, ready: true }); S.push({ r, ask: true }); VIEWS.forEach(v => S.push({ r, v })); }
+    const T = act.type, G = GAMES[T], VIEWS = { line: ["all", "real"], ten: ["spread", "best"], lonely: ["grid", "win"], cat: ["wall", "vote", "best"], alone: ["stand"] }[T], S = [{}];
+    for (let r = 1; r <= G.rounds; r++) { if (T === "cat") S.push({ r, ready: true }); S.push({ r, ask: true }); VIEWS.forEach(v => S.push({ r, v })); if (T === "cat" && r === 1) ["google", "mean", "twin"].forEach(v => S.push({ r, v })); }
     if (T === "line" || T === "alone") S.push({ end: true });
     let all = [], done = String((current && current.id === act.id && current.done) || act.done || ""), big = null, goAt = 0, tick = 0, closed = false, job = 0;
+    const kept = (current && current.id === act.id && current) || act, fin = Object.fromEntries(Object.entries(kept.fin || {}).map(([r, L]) => [r.slice(1), Object.values(L)])); // the finalists of each round
+    let order = kept.order || shuffled(FUNNY.map((_, i) => i)).join(); const thing = r => r === 1 ? "A cat" : FUNNY[order.split(",")[r - 2]];
     const live = () => !!current && current.id === act.id && current.open, isDone = r => done.includes(String(r));
     const at = r => S.findIndex(x => x.r === r && (isDone(r) ? x.v : !x.v)); let k = start ? at(Math.min(start, G.rounds)) : 0;
     const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { class: "res" });
-    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), next = el("button", { class: "go", onclick: () => on(true) });
-    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
+    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), other = el("button", { onclick: () => { const L = order.split(","); L.push(L.splice(S[k].r - 2, 1)[0]); order = L.join(); draw(); } }, "🎲 Something else"), next = el("button", { class: "go", onclick: () => on(true) });
+    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, other, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
     const of = r => { const P = {}; all.forEach(x => { if (x.q === r) P[x.uid] = x; }); return Object.values(P); };
     const people = () => new Set(all.map(x => x.uid)).size, nm = x => x.name || "No name", plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
     const svg = x => { const d = el("div", { class: "psv", style: "flex:1;width:100%" }); d.innerHTML = x; return d; }, note = t => el("div", { class: "wnote" }, t || ""), none = t => body.append(el("div", { class: "resq" }, t));
     const left = () => Math.max(0, Math.ceil((goAt + CAT_S * 1000 - Date.now()) / 1000)), running = () => !!goAt && S[k].ask && left() > 0;
     async function save(v) {
       if (!live()) return; current = { ...current, ...v };
-      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, { done }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
+      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, T === "cat" ? { done, order, fin: finOut() } : { done }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
     }
+    const finOut = () => Object.fromEntries(Object.entries(fin).filter(([, L]) => L.length).map(([r, L]) => ["r" + r, L]));
     const podium = (L, big, small) => el("div", { class: "fast" }, L.slice(0, 5).map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, nm(p)), el("small", {}, small ? small(p) : ""), el("b", {}, big(p)))));
 
+    function finalists(r) { // chosen on the wall; fewer than two chosen: four at random are added
+      const L = of(r).filter(x => x.img), F = (fin[r] || []).map(id => L.find(x => x.id === id)).filter(Boolean); if (F.length < 2 && live() && S[k].v === "vote" && !of(100 + r).length) F.push(...shuffled(L.filter(x => !F.includes(x))).slice(0, 4 - F.length)); fin[r] = F.map(x => x.id); return F;
+    }
     /* the lowest number picked once; tells the phones too */
     function lonely(r) { const C = {}; of(r).forEach(x => { (C[+x.text] = C[+x.text] || []).push(x); }); const n = Object.keys(C).map(Number).filter(i => C[i].length === 1).sort((a, b) => a - b)[0]; return { C, n, who: n ? C[n][0] : null }; }
     /* everybody who has answered all questions so far; same = how many have exactly the same answers; out = the question at which a phone became the only one */
@@ -889,6 +899,7 @@ async function runHost(store) {
     function tell(x) { // what the phones need to know about a finished round
       if (T === "lonely" && x.v) { const { C, n, who } = lonely(x.r); return { low: n || 0, win: who ? who.uid : "", cnt: Object.fromEntries(Object.entries(C).map(([i, L]) => ["n" + i, L.length])) }; }
       if (T === "alone" && (x.v || x.end)) { const s = standing(x.end ? G.rounds : x.r); return { out: s.out, same: s.same }; }
+      if (T === "cat") return { thing: x.r ? thing(x.r) : "", order, fin: finOut(), n: x.v === "vote" ? finalists(x.r).length : 0 };
       return {};
     }
     const V = {
@@ -917,6 +928,10 @@ async function runHost(store) {
         body.append(svg(`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${s}</svg>`), el("div", { class: "gst" }, el("span", {}, plural(n, "student", "students")), el("span", { style: "color:#ffd27a" }, "Average"), el("span", {}, "Spread (SD)"), P.length ? st("Round " + (r - 1), P) : null, st("Round " + r, A)));
       },
       best(r) {
+        if (T === "cat") {
+          const F = finalists(r), N = F.map((_, i) => of(100 + r).filter(x => x.text === "ABCDEF"[i]).length), mx = Math.max(0, ...N), W = F.filter((_, i) => mx && N[i] === mx); head.textContent = !F.length ? thing(r) : !mx ? "Nobody voted" : W.length > 1 ? "🏆 It is a tie!" : `🏆 ${nm(W[0])}`; if (!F.length) return none("No drawings yet");
+          return body.append(el("div", { class: "fin" }, F.map((x, i) => el("figure", { class: mx && N[i] === mx ? "won" : "" }, el("button", { onclick: () => zoom(x) }, el("img", { src: x.img, alt: "" })), el("figcaption", {}, nm(x), el("b", {}, plural(N[i], "vote", "votes")))))));
+        }
         const L = of(r).map(x => ({ ...x, off: Math.abs(x.ms - 10000) })).sort((a, b) => a.off - b.off); head.textContent = "Closest to 10 seconds"; if (!L.length) return none("Nobody has stopped yet");
         const far = L.at(-1); body.append(podium(L, p => (p.ms / 1000).toFixed(2) + " s"), note(L.length > 5 ? `And one of us stopped at ${(far.ms / 1000).toFixed(1)} s.` : ""));
       },
@@ -928,7 +943,15 @@ async function runHost(store) {
         const { C, n, who } = lonely(r); head.textContent = "The lowest lonely number"; if (!n) return none("Nobody. Every number had company.");
         const lost = Object.keys(C).map(Number).filter(i => i < n).sort((a, b) => a - b); body.append(el("div", { class: "enj" }, el("b", { style: "color:#ffd27a" }, n), el("span", {}, "🍫 " + nm(who)), el("small", { style: "color:#ddd" }, lost.length ? `Lower but not lonely: ${lost.slice(0, 8).join(", ")}${lost.length > 8 ? " …" : ""}` : "")));
       },
-      wall(r) { head.textContent = "Our cats"; const L = of(r).filter(x => x.img); if (!L.length) return none("No cats yet"); tiles(L.map(x => ({ n: el("img", { src: x.img, alt: "" }), f: () => zoom(x) })), 4 / 3); body.append(note("What do they all have in common?")); },
+      wall(r) {
+        head.textContent = thing(r); const L = of(r).filter(x => x.img); if (!L.length) return none("No drawings yet"); fin[r] = (fin[r] || []).filter(id => L.some(x => x.id === id));
+        const T = L.map(x => { const n = el("div", { class: "fcat" + (fin[r].includes(x.id) ? " on" : "") }, el("button", { "aria-label": "Finalist: " + nm(x), onclick: () => { const F = fin[r], i = F.indexOf(x.id); if (i >= 0) F.splice(i, 1); else if (F.length < 6) F.push(x.id); n.classList.toggle("on", F.includes(x.id)); say(); } }, el("img", { src: x.img, alt: "" })), el("button", { class: "mag", "aria-label": "Bigger", onclick: () => zoom(x) }, "🔍")); return { n }; });
+        const say = () => { msg.textContent = fin[r].length ? `${plural(fin[r].length, "finalist", "finalists")} chosen${fin[r].length === 1 ? ". One more, please" : fin[r].length === 6 ? ". That is the limit" : ""}` : "Click the finalists, 2 to 6. Or press Vote for a random four."; }, msg = note(""); tiles(T, 4 / 3); body.append(msg); say();
+      },
+      vote(r) {
+        const F = finalists(r); head.textContent = "Vote on your phone"; if (!F.length) return none("No drawings yet");
+        body.append(el("div", { class: "fin" }, F.map((x, i) => el("figure", {}, el("button", { onclick: () => zoom(x) }, el("img", { src: x.img, alt: "" })), el("figcaption", {}, "ABCDEF"[i])))), el("div", { class: "wnote gvt" }, ""));
+      },
       google() { head.textContent = "Cats by strangers from all over the world"; tiles(CATS().slice(0, 60).map(c => ({ n: catPic(c) })), 1); body.append(note("The same ears, the same whiskers."), credit()); },
       async mean(r) {
         head.textContent = "All our cats on top of each other"; const j = ++job, L = of(r).filter(x => x.img); const ours = (await Promise.all(L.map(x => imgPts(x.img).catch(() => [])))).filter(p => p.length); if (j !== job || closed) return;
@@ -968,6 +991,7 @@ async function runHost(store) {
     function count() {
       const x = S[k], c = x.r ? of(x.r).length : 0; if (!k) { const b = body.querySelector(".qzl b"); if (b) b.textContent = people(); }
       const of_ = T === "alone" && x.r > 1 ? standing(x.r - 1).hist.at(-1)[1] : people(), b = body.querySelector(".gin"); if (b) b.textContent = `${c} of ${of_}`;
+      const vt = body.querySelector(".gvt"); if (vt) vt.textContent = `${of(100 + x.r).length} of ${people()} voted`;
       pos.textContent = !k ? (live() ? "Open" : "Closed") : x.end ? "" : x.ask ? `${c} of ${of_} ${T === "ten" ? "have stopped" : G.word + " in"}` : G.rounds > 1 ? `${T === "alone" ? "Question" : T === "line" ? "Chart" : "Round"} ${x.r} of ${G.rounds}` : "";
     }
     function asking(x) {
@@ -976,13 +1000,13 @@ async function runHost(store) {
       else if (T === "ten") { head.textContent = x.r === 1 ? "Stop at exactly 10 seconds" : "Once more. Now you know your mistake."; box(el("b", {}, "10.00"), sub("Press Start. Close your eyes. Press Stop."), n); }
       else if (T === "lonely") { head.textContent = "Pick a number from 1 to 100"; box(el("b", {}, "🍫"), sub("The lowest number that nobody else picks wins."), n); }
       else if (T === "alone") { const q = ALONE[x.r - 1]; head.textContent = x.r === 1 ? "Everybody, stand up" : "Still standing? Answer on your phone"; box(el("b", { style: "font-size:min(6vw,11vh)" }, q.h), n); }
-      else { head.textContent = "Draw a cat"; box(el("b", { class: "gclk" }, goAt ? left() : CAT_S), n); }
+      else { head.textContent = "Draw: " + thing(x.r); box(el("b", { class: "gclk" }, goAt ? left() : CAT_S), n); }
     }
     function draw() {
       unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
-      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the cats ▶", alone: "Who sits down? ▶" }[T] : more.v ? { real: "What really happened ▶", best: "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The best cat ▶" }[more.v] : more.end ? "Result ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : "Play again ▶";
+      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶" }[more.v] : more.end ? "Result ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
       if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
-      else if (x.ready) { head.textContent = "Draw a cat"; body.append(el("div", { class: "gask" }, el("b", {}, "🐱"), el("span", {}, `${CAT_S} seconds. Finger ready?`))); }
+      else if (x.ready) { head.textContent = `${CAT_S} seconds. Finger ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, "🐱") : null, el("b", { style: "font-size:min(8vw,15vh)" }, x.r === 1 ? "Draw a cat" : thing(x.r)))); }
       else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
       count();
     }
@@ -991,19 +1015,19 @@ async function runHost(store) {
     }
     function go(to) {
       if (to < 0 || to >= S.length || to === k) return; const from = S[k]; k = to; const x = S[k];
-      if (x.v && !isDone(x.r)) done += x.r; goAt = T === "cat" && x.ask && from.ready && !isDone(x.r) ? Date.now() : 0; push(); draw();
+      if (x.v && !isDone(x.r)) done += x.r; if (x.v === "vote") finalists(x.r); goAt = T === "cat" && x.ask && from.ready && !isDone(x.r) ? Date.now() : 0; push(); draw();
     }
     function on(click) { if (unzoom()) return; if (running() && !click) return; if (k < S.length - 1) go(k + 1); else if (click) finish(); }
     async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
     const key = e => { if (e.key === "Escape") { if (!unzoom()) close(); } else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); on(false); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (!unzoom()) go(k - 1); } };
-    const size = () => { if (S[k].v && T === "cat") draw(); }; let off = null, late = 0;
+    const size = () => { if (["wall", "google"].includes(S[k].v)) draw(); }; let off = null, late = 0;
     function close() { closed = true; clearInterval(tick); clearTimeout(late); off && off(); ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", size); gameUp = null; }
     gameUp = close; document.addEventListener("keydown", key); window.addEventListener("resize", size); document.body.append(ov); draw();
     if (S[k].r && live() && (current.step !== S[k].r || current.stop !== isDone(S[k].r))) push();
     let seen = "";
     off = store.on(`sessions/${code}/responses/${act.id}`, v => {
       if (closed) return; all = sortResp(v).filter(r => !r.hidden); count(); const x = S[k]; if (!x.v && !x.end) { seen = ""; return; }
-      const now = all.map(r => r.id).join(); if (now === seen || big) return; seen = now; clearTimeout(late); late = setTimeout(() => { if (!closed && S[k] === x) { draw(); if (T === "lonely" || T === "alone") push(); } }, 300); // an answer that was still on its way
+      const now = all.filter(r => T !== "cat" || r.img || x.v === "best").map(r => r.id).join(); if (now === seen || big || S[k].v === "vote") return; seen = now; clearTimeout(late); late = setTimeout(() => { if (!closed && S[k] === x) { draw(); if (T === "lonely" || T === "alone") push(); } }, 300); // an answer that was still on its way
     });
     tick = setInterval(() => { const b = body.querySelector(".gclk"); if (b && goAt) { const t = left(); b.textContent = t || "Time's up"; b.classList.toggle("hot", t <= 5); } }, 200);
   }
@@ -1059,7 +1083,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : a.type === "cat" ? 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
       return true;
     }
     async function add(v) {
@@ -1079,7 +1103,7 @@ async function runHost(store) {
       function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.prompt} · ${x.c}`))); if (cur) sel.value = cur; }
       function pick(k) {
         const x = items.get(k); if (!x) return; off && off(); cur = k; sel.value = k; i = 0; last = null; list = []; head.textContent = x.prompt || ""; body.replaceChildren(el("div", { class: "wait" }, "Loading…")); nav.textContent = "";
-        off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (!x.q || r.q === x.q)); draw(); });
+        off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (x.type !== "cat" || r.img) && (!x.q || r.q === x.q)); draw(); });
       }
       function draw(force) {
         const x = items.get(cur); if (!x) return; const cloud = CHARTS.includes(x.type);
@@ -1220,7 +1244,7 @@ async function runStudent(store, code) {
   let GK = "", GF = null, GT = 0; // what this phone shows now, how to send a half-finished cat, and the clock
   function games() {
     const T = act.type, G = GAMES[T], id = act.id, r = act.step || 0, J = `cp_g_${id}_${store.uid}`, K = J + "_" + r, mine = localStorage[K], u = store.uid;
-    const out = act.out && act.out[u], same = act.same && act.same[u], now = [id, r, !!act.ready, !!act.stop, act.stop ? act.view : "", localStorage[J] || "", mine || "", out, same, act.stop && T === "lonely" ? act.win + "|" + act.low : ""].join("~"); if (now === GK) return; GK = now;
+    const out = act.out && act.out[u], same = act.same && act.same[u], now = [id, r, !!act.ready, !!act.stop, act.stop ? act.view : "", localStorage[J] || "", mine || "", out, same, act.stop && T === "lonely" ? act.win + "|" + act.low : "", T === "cat" ? act.thing + "|" + act.n : "", localStorage[K + "_v"] || ""].join("~"); if (now === GK) return; GK = now;
     clearInterval(GT); if (GF) { const f = GF; GF = null; f(); }
     const face = (t, h, p, ...more) => shellAll(el("div", { class: "done" }, el("div", { class: "tick" }, t), el("h2", {}, h), p ? el("p", { style: "color:var(--mute);font-size:1.15rem" }, p) : null), ...more);
     const push = v => store.push(`sessions/${code}/responses/${id}`, { ...v, name: G.name ? localStorage.cp_name || "" : "", uid: u, ts: Date.now() });
@@ -1235,14 +1259,19 @@ async function runStudent(store, code) {
     if (act.stop) {
       if (act.view === "end") return face(G.tick, T === "alone" ? (out ? "You can be found" : same ? "You are hidden in the crowd" : "Look at the big screen") : "Look at the big screen", T === "alone" && out ? `${out} ${out === 1 ? "answer was" : "answers were"} enough, without your name.` : "");
       if (T === "alone") return out ? face("🪑", "Sit down", out === r ? "Nobody else here has your answers. You are the only one." : `You were the only one after question ${out}.`) : !same ? face("👀", "Look at the big screen", "You missed a question, so you are watching this time.") : face("🧍", "Stay standing", same === 2 ? "One other person here has all your answers." : `${same - 1} others here have all your answers.`);
+      if (T === "cat" && act.view === "vote") {
+        const V = K + "_v"; if (localStorage[V]) return face("🗳️", `You voted for ${localStorage[V]}`, "Wait for the winner.");
+        const box = el("div", { class: "opts two vote" }); [..."ABCDEF"].slice(0, act.n || 0).forEach(o => { const b = el("button", { onclick: async () => { const B = [...box.children]; B.forEach(x => { x.disabled = true; }); try { await push({ q: 100 + r, text: o }); localStorage[V] = o; games(); } catch (e) { B.forEach(x => { x.disabled = false; }); fail(e); } } }, o); box.append(b); });
+        return shellAll(el("div", { class: "prompt" }, "Which one is the best?"), el("div", { class: "qof" }, "Look at the big screen"), box);
+      }
       if (!mine) return face("👀", "Look at the big screen", "You did not play this round.");
       if (T === "line") { if (act.view !== "real") return face("👀", "Look at the big screen", "Can you find your line?"); const L = LINES[r - 1], v = JSON.parse(mine), d = el("div", {}); d.innerHTML = lineSvg(L, 360, 380, 16, false, (X, Y) => [[v, "#2f5bea"], [L.v.slice(L.show), "#1f8a4c"]].map(([a, c]) => `<path d="M${X(L.show - 1)} ${Y(L.v[L.show - 1])}${a.map((y, i) => `L${X(L.show + i)} ${Y(y)}`).join("")}" fill="none" stroke="${c}" stroke-width="4"/>`).join("")).s; const m = lineMiss(L, v); return shellAll(el("div", { class: "prompt" }, L.h), d, el("p", { style: "text-align:center;font-size:1.15rem;font-weight:700" }, el("span", { style: "color:#2f5bea" }, "Your line"), " and ", el("span", { style: "color:#1f8a4c" }, "the real one")), el("p", { style: "text-align:center;font-size:1.15rem" }, `On average you were ${m.toFixed(1)} ${L.u} off.`)); }
       if (T === "ten") return face("⏱️", (mine / 1000).toFixed(2) + " s", Math.abs(mine - 10000) < 5 ? "Perfect!" : `${(Math.abs(mine - 10000) / 1000).toFixed(2)} seconds too ${mine < 10000 ? "early" : "late"}`);
       if (T === "lonely") { if (act.view !== "win") return face("🤞", mine, "Look at the big screen"); const c = (act.cnt && act.cnt["n" + mine]) || 1; return act.win === u ? face("🍫", "You win!", `Nobody else picked ${mine}, and it is the lowest.`) : c > 1 ? face("👯", `${c} of you picked ${mine}`, "Not lonely at all.") : face("🥲", `${mine} was lonely`, `But ${act.low} was lower.`); }
-      return face("🐱", "Look at the big screen", "Find your cat.");
+      return face("👀", "Look at the big screen", "Find your drawing.");
     }
-    if (act.ready) return face("🐱", "Get ready to draw a cat", "The clock starts for everybody together.");
-    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your cat is in", alone: "Answer sent" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : "Wait for the big screen.");
+    if (act.ready) return face("✏️", "Get ready to draw", "The clock starts for everybody together.");
+    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your drawing is in", alone: "Answer sent" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : "Wait for the big screen.");
     if (T === "alone" && out) return face("🪑", "You are sitting down", "Now watch who is left.");
     if (T === "alone") { const q = ALONE[r - 1], box = el("div", { class: "opts" + (q.o.length > 5 ? " two" : "") }); q.o.forEach(o => { const b = el("button", { onclick: async () => { b.classList.add("on"); if (!(await send({ text: o }, o, [...box.children]))) b.classList.remove("on"); } }, o); box.append(b); }); shellAll(el("div", { class: "qof" }, `Question ${r} of ${G.rounds}`), el("div", { class: "prompt" }, q.h), box); return scrollTo(0, 0); }
     if (T === "lonely") {
@@ -1270,12 +1299,12 @@ async function runStudent(store, code) {
     /* cat: the clock runs, then whatever is on the pad goes in by itself */
     const end = +localStorage[K + "_t"] || (localStorage[K + "_t"] = Date.now() + CAT_S * 1000), pad = makePad("blank"), clock = el("b", {}, ""), b = el("button", { class: "primary big", style: "margin-top:.6rem", onclick: () => { if (!pad.hasInk()) { alert("Draw something first 🙂"); return; } give(false); } }, "Send"); let sent = false;
     async function give(auto) {
-      if (sent) return; if (!pad.hasInk()) { if (auto) face("⏰", "Time's up", "No cat this time."); return; }
+      if (sent) return; if (!pad.hasInk()) { if (auto) face("⏰", "Time's up", "No drawing this time."); return; }
       sent = true; clearInterval(GT); b.disabled = true; b.textContent = "Sending…"; pad.node.style.pointerEvents = "none";
       try { await push({ q: r, img: pad.exportImg(), caption: "" }); localStorage[K] = "1"; GF = null; if (act && act.id === id) games(); } catch (e) { console.error(e); sent = false; b.disabled = false; b.textContent = "Not sent. Press to try again"; }
     }
     GF = () => { if (!sent && pad.hasInk()) give(true); };
-    shellAll(el("div", { class: "ltt" }, el("div", { class: "prompt", style: "margin:0" }, "Draw a cat"), clock), pad.node, pad.tools, b); scrollTo(0, 0);
+    shellAll(el("div", { class: "ltt" }, el("div", { class: "prompt", style: "margin:0;text-align:left" }, act.thing || "A cat"), clock), pad.node, pad.tools, b); scrollTo(0, 0);
     const tickNow = () => { const t = Math.max(0, Math.ceil((end - Date.now()) / 1000)); clock.textContent = t + " s"; if (!t) { clearInterval(GT); give(true); } }; GT = setInterval(tickNow, 200); tickNow();
   }
   function plots() {
