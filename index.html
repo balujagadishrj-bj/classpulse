@@ -139,6 +139,15 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .stage .wif{font-size:clamp(2.6rem,5vw,5rem);font-weight:800;text-align:center;line-height:1.15;max-width:88vw}.stage .wif small{display:block;font-size:.5em;font-weight:600;color:#666;margin-bottom:.7rem}
 .overlay.quiz .bar{font-size:1.15rem}
 .overlay .bar button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.gkey{display:flex;gap:3vw;justify-content:center;font-size:min(2.6vw,4.8vh);font-weight:700}.gsrc{font-size:min(1.6vw,2.9vh);color:#aaa}.ltrue{stroke-dasharray:1;animation:ltr 2.5s ease-in-out both}@keyframes ltr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.gask{margin:auto;text-align:center;line-height:1.1;display:grid;gap:min(4vh,2rem)}.gask b{font-size:min(13vw,28vh);color:#ffd27a}.gask b.hot{color:#ff8a8a}.gask span{font-size:min(3.4vw,6.4vh);font-weight:600}.gask strong{font-size:min(3.4vw,6.4vh);color:#8fb4ff}
+.gst{display:grid;grid-template-columns:auto auto auto;gap:.1em 2.2em;font-size:min(2.6vw,4.8vh);text-align:center;color:#ddd}.gst b{color:#fff}
+.lgr{flex:1;min-height:0;width:min(100%,1100px);display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,minmax(0,1fr));gap:4px}.lgr div{background:#1d1d1f;color:#666;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:.35em;font-weight:700;font-size:min(2.2vw,4.2vh);line-height:1}.lgr small{font-size:.8em}.lgr .one{animation:lg1 .4s both}.lgr .many{animation:lgm .4s both}@keyframes lg1{to{background:#ffd27a;color:#111}}@keyframes lgm{to{background:#5a2626;color:#ff9f9f}}
+.gcat{background:#fff;border-radius:8px;overflow:hidden;aspect-ratio:1}.gcat svg{width:100%;height:100%;display:block;fill:none;stroke:#1d1d1f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cat2,.cat3{flex:1;min-height:0;width:100%;display:flex;gap:5vw;justify-content:center;align-items:center}.cat3{flex-wrap:wrap;gap:2vh 4vw}.cat2 figure,.cat3 figure{margin:0;text-align:center;font-weight:700;font-size:min(2.5vw,4.6vh)}.cat2 canvas{width:min(40vw,52vh);height:min(40vw,52vh);image-rendering:pixelated;border-radius:14px;border:1px solid #444;display:block;margin:0 auto .3em}.pair{display:flex;gap:8px;justify-content:center}.pair button{padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff}.pair img,.pair .gcat{height:min(23vh,15vw);aspect-ratio:3/4;display:block;object-fit:contain}.pair .gcat{aspect-ratio:1}
+.gsd{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;text-align:center}.gsd>div:first-child b{display:block;font-size:min(20vw,38vh);line-height:1;color:#7be0a0}.gsd>div>span{font-size:min(4vw,7vh);font-weight:700}.gsd>div>small{display:block;margin-top:1.2rem;font-size:min(2.4vw,4.4vh);color:#ffd27a}.gcol{height:min(100%,56vh);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.6rem}.gcol>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;font-size:min(2.4vw,4.4vh)}.gcol i{width:80%;background:#7be0a0;border-radius:6px 6px 0 0}.gcol em{font-style:normal;font-weight:800}.gsd .gcol div span{font-size:1em;color:#ddd}.gcol p{grid-column:1/-1;margin:0;font-size:min(2vw,3.7vh);color:#ddd}
+.gbtn{display:block;width:min(74vw,300px);height:min(74vw,300px);border-radius:50%;margin:2rem auto;font-size:3rem;font-weight:800;background:var(--ok);color:#fff;border:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}.gbtn.run{background:#e5484d}.gbtn:disabled{font-size:1.8rem}.gline{touch-action:none;background:#fff;border:1px solid var(--line);border-radius:12px;user-select:none;-webkit-user-select:none}.gline svg{display:block;width:100%;pointer-events:none}.opts.two{grid-template-columns:1fr 1fr}.opts.two button{font-size:1rem;padding:.8rem .3rem}
+.wnote{text-align:center}
 </style>
 </head>
 <body>
@@ -212,6 +221,58 @@ const BETS = [
   { h: "Average salary: ₹1,00,000 a month. You join tomorrow. What will you get?", opts: ["About ₹1,00,000", "More than ₹1,00,000", "Much less"], ok: [2], end: "Nine people get ₹30,000. The boss gets ₹7,30,000." },
   { h: "Four datasets, the same statistics. How many different stories?", opts: ["1. They are the same", "2", "3", "4"], ok: [3], end: "A line, a curve, one odd point, and one point doing all the work." },
   { h: "142 dots. Draw what you think they look like.", draw: true, end: "It was a dinosaur all along." }];
+/* The five games of 30 Dec 2026. Finish the line: v = the real figures, show = how many points the students see before they draw.
+   Air: DGCA by calendar year. Data: Nokia MBiT Index. Children: UN World Population Prospects. Hundreds: ESPNcricinfo, all three formats. */
+const LINES = [
+  { h: "Passengers on flights inside India, a year", u: "crore", max: 25, tick: 5, d: 1, show: 6, x: ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], v: [6.7, 8.1, 10, 11.7, 13.9, 14.4, 6.3, 8.4, 12.3, 15.2, 16.1, 16.7], end: "Did you remember 2020?", src: "DGCA" },
+  { h: "Mobile data one Indian uses in a month", u: "GB", max: 50, tick: 10, d: 1, show: 3, x: ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"], v: [.8, 2.8, 5.7, 9.7, 11.2, 13.5, 17, 19.5, 24.1, 27.5], end: "From less than 1 GB to 27.5 GB in nine years.", src: "Nokia MBiT Index" },
+  { h: "Children per woman in India", u: "children", max: 8, tick: 2, d: 1, show: 7, x: ["1950", "1955", "1960", "1965", "1970", "1975", "1980", "1985", "1990", "1995", "2000", "2005", "2010", "2015", "2020", "2025"], v: [5.7, 5.9, 5.9, 5.9, 5.6, 5.2, 4.8, 4.4, 4.1, 3.7, 3.4, 3, 2.6, 2.3, 2.1, 1.9], end: "Below 2.1, each generation is smaller.", src: "UN World Population Prospects" },
+  { h: "Virat Kohli's international hundreds, a year", u: "hundreds", max: 15, tick: 5, d: 0, show: 11, x: ["2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], v: [1, 3, 4, 8, 6, 8, 4, 7, 11, 11, 7, 0, 0, 2, 8, 1, 3], end: "A trend is not a promise.", src: "ESPNcricinfo" }];
+const ALONE = [
+  { h: "Tea or coffee?", o: ["☕ Coffee", "🍵 Tea", "Neither"] },
+  { h: "Which phone is in your hand?", o: ["Android", "iPhone"] },
+  { h: "How many brothers and sisters do you have?", o: ["None", "One", "Two", "Three or more"] },
+  { h: "Which month were you born in?", o: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },
+  { h: "Where is home?", o: ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad", "Another state", "Outside India"] },
+  { h: "Which day of the week do you like most?", o: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] }];
+/* 120 of the 123,202 cats in the Quick, Draw! dataset, made available by Google under CC BY 4.0
+   (https://github.com/googlecreativelab/quickdraw-dataset), points rounded to a 64 x 64 grid: two letters a point, a space between strokes */
+const CATCH = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const CATS = () => CATDATA.split("|").map(c => c.split(" ").map(s => s.match(/../g).map(p => [CATCH.indexOf(p[0]), CATCH.indexOf(p[1])])));
+const CATDATA = "GaFTEDSQZNmLwL0O5E8A9B_J_S8i5o0vv0s2h2SyLwGsCoAmAgDZEW YXVXUZWaYaZZZYYX nWlYkamcocqYoY cigmhkihci ejRoMr ekRsOuNx hishvi ikrlyo|FQODRASGVLaKiLmEqBsAtGxNySzXzhvonsbvUvPtMsIoGjFVGP SiQuQsRoTkUkUm jijnktlmki AWWc AdMeYe BmCkNi mZ_b mgqf8h oi-o|PQQNQAZKcRhQlNrGvCyR PQKVIcIkLnQpcsnrzo1m3i4a0TyS VaUYWWXWZYZa lYmWqVsXtb teyc_W xgzg3g ui1l5o AcOdOe GiIi|6C3CxEqIoKkOkUmYuZ0X5V8P7I5E3D uFqCjBjFpG 4C7A-A_D-H8J6J xMxM 1K0L3M3K1K rJqLqNsMsK xOwQxQyO yO2O yP2Q zR2S zQsR tPoQ wOvM wLwK hMRKGKCMBOAUBXCaFdIeddfcgb jdjk mamn|HJCQAYBbDeIiOkYldkiijggYVFQDJH FKAAIE WFYEYEXK OTMUMWOXRYSWQUMU MWMbLaKZ NXOcQeRd KQKMIMINJP OMOPQQSOPM BbFnPwYyn04473-y_t_r8n4kwhkf ekqs5y1wb0YyEyGw Mtlqto|MaMINCOAPASEXQYVfTmTsWwY6K9K-M_U_b7s4z13x6r8j8e6V1MtInGiGdJY jkikinjmkkjjhj gkLgHgBiAj ikflYlSo gmOw|KSMCQRXLbKeLnUpUzF3A4C4R4W2Z KSITEaClI0P4T4g5q4t4zz5t6q6i3Y NjGfCe AmMm ErPq um_o wqzu4w wu00 UqTuUwWwYuarawhwjs|dObNVOLWHeFkEqEzG4K8O-U_e_q5yt0m0esXeO ePhKqArDsNvU QQJMAKAMCTDaGf ZoYqYtY0d4i4m1ps aqawX1T5M5M4|X_U_N8I6E2BxAuBlEcMUQRZNeMjMnNqPsSuWteorkyd4W9N- GTGT GYCKDGECGCQP dOfHmAoBoKpP OcQj eaei NrPtQyU0Yyawbs WvWu|hqgw nqnv vpwx 5m6o6u 7oyolsesbsXoVmTgUbZWhTtTzX5e8m8p7q 3d6e9g_j_l XXZUYPQILHKJKPNYQZYZ OJSGWAXAYDYHXJVK KJBIAJ ANDQQW KNJMHMEOKQ SJWEWGUJ WTWUTWQW NONO TQUQ OPOP|ZLWKSKOMLOGTCcAnAuC0G5K9O-Y_d_j9u20v2s1pvelUaNSMMM ASAAHCQIQJ rS2C2Uzf OZSd cbcb XpYrbrarZt Yrmosnyn9p Xp0y-2|ESBIAABAOLcKjKmKuOzK-A-A_C_O_S8W7d6l4o1stwbwUtSqQnNcGTEPBIAC UWYWZZYcUcUbUYVV satXwUyUzVzZybubtY gmgqlqrmsi iZjbjflg|QIQLUXYcfenfwczX0U0RyM aJiIiJ iJmDoBrDyL cIYETAREQI oT7Q sV_W qZuayc0k3m WSCQ YUOVAa|GcDTADJSLX MYPVTUYUeWjYoc neqQsHwAxVvevptyp6l-g_W_P8M4HwFrEhEdGW RlQiSiYi amXoSnRmRk knhngkgjiikklmhnfm akcmaoZo RuWyb0d0gzhxhq|cIVEPEKFEIBMAQCTHWMXTYXWaUcQcMYFWF LJNN RKRQ OQOV OSKQ OTKUNT ORQQTQ PTUS IKOI PJVK CLBJAACEGH UEWBYBZCYH GWSTaRfQrUyX0a1c0eygsiekTkMiKgIdIbKZ yX1U5T8U_W_c9h2bza|FNAYAbCgJjOkYlckeifgfZbSWOZJdAYDRKMGEBFO ITIUKVMSMSKSKT TUTVUVVUSU OYPZPWMX OZOcMeKeIc PYQbSdVa QYWW SaWa UcZf LYEW KaIa IcDh aljksh0g3h_l|WFUGSISPSUUXWZZapQrPsMsLqKiGdEaF eEnAnFmG UGODNDPITK hEjEjG SGRGSH ZLWK dKgK aMaOYQ bObPfQ jM5H kMpN2S_U lMnOwW UQAK|OOOMQGUAWDYOaPoOvCyA0D1Q OQLUJaJfLkNoRrWsctksqrupym2h2c2U0Q vZ6X_X sh1g9j QaAU AhSg ggdgeifjiiihggegeh|9Q6O4PzWxaxg1l5l8j_c_Y_U-Q6N3N yarYhWVWRXOYMcNgRiWkemkmriwh1e SiSjQnNxM0N1P0SuVj pilul0m0oyqtri MZLZKXKSGQDNEEAA 4U4U 4V5V|PSPKRFTCUCYLmJpJqGrEwAxAxL0S0YyevirkfoXoVmQbQYQQ AaWZXaWa WeQfGjEkKkNi uW-Q_Q-S|kKbKTNORMVIgIpNwR2U5c8j8o5s2uvvitWrRmMmK UMTMLGAAEHHQMW oKsJ9B_B8Itcub YbSaPcOfOhQjTkXjZhacXa qaiagcgiijkkojpipbmZlY mdmg UcUg|gPaPRUMYFgDkEoNtauethrjmnZnQkOiN OTORCBAAACCHFTKc pT6O9M_M7e0q RdRd VeVe VeWf Yfgd Xjekek SmWnYp QcIW PdIfIg PiKj WUWU XUaU gWhW VqYzc4f7i8m5 evjwmzo2q-|3KyRyV2X5W8U8S8Q6O2M zSvRmRQW 0XmedgWfPb VhSmRsRu chaiYmXt qd7t wb2e_n SYPZPa QaPbQZRRQMOJLIEKCKAGAA|yEuEsIsNwP2P6M7K7H5G3EyE sGqBwE 5F_A_F8K 4M6c4i3jvlRnQoQyOzKyIxIo xkytzv0w2w4t4k3k IrImEcAWAUDSMRNSNbOe PVPWQXjS1R|ZOPULZKeKlKnMrYwgwnwowsrukuXuUtSqPkMbLXMRQMUJYKRIODJBGABCADAMGVLeOmOuI_B_E0Swa VUTWSXUYVWVUUW mXlamaoZmZia eccfeggggfdd|jHpAsBtCtLuM kIcFUEQH PHNDHAGCFGGL QSSQUQUSTUSS eTfRiQjTiVgThS YbVcWeYfcecdcd vQvSweuitlnpiqbqXpMiKgIaIRKO MWBVAT PbJcBg QhLkEqEq sW_U qdug7l lm7x|CbBSAAIUJaMWRWWYYbYWcLmAjOeegjg0f3c8X_U_G3CsDjEcGg QqQwWvSr TwUzS4Q5P4 UxW0a2c0 OoDn MrEuCq|cOcYechhkipixg0d2Z4Q4N2I0DzAwJoLkLhBgAeAdEcP oWgVKU kWUeHlAn oZgiYp qU_N|0X0MyCwCuEkTiVgScGaCXAVARGLSIoIsKwM0R4X6d8n7u3y01q1T rdsgrhqiqe WcWgUiThUc fpWoHl WsAt nrsr8u suwx_- jqkqjripkp|BUJTgTpUsXucvmsvl8d-S-Q9O8IzCpBe AdAKBECAECKOLP lUmSrErOsZ kqyg_c i01082|gWbUMUHWCaAeAhFmKocoqmtlvivdtZqXkWhWeW 7N1OyQwSuVuXvaxc5b8Y8Q6O2L vQwMwCyH2M 2N8A-L-Q InI_R-Q7N7N6Mq boc4d8e9l7l6j4g4do|SUIUEXCaAiApEyG0P6W9d_q_x8113u3p3i1fsXmUYQFQDSDX GTIGLAMAOCQMTQ iQkQtIvIvWwZ NbPcRgUh mfeg QuZxfxiu ZlYm jqzq|QYJaDeAiAqH1L4T9c-0--4_06a2WsSYSRVOYMY LYLFNARMRPTR hQsJxEyFySwW QgOgOkOlSnYmYkWiTgSg xisiskslunzo0m0l0jxgug epbpbqbtevivjsiqfq erer hshs iqoswszt ku2v|aMSKMKJLFOCWAbAqBvE3I-L_m_u8134w4k2cwVqRYM gP8A8K2a SKQFLAKFJM OSPbQb kYmh WmZoarYsSrRoWm|JaJQKGLAVPbVeUiRtEwLzkzpwvr0o2i4V4Q2LzJvJaKY wm_i zt-w zy2162 KgAg JkGlCp PsMsJu cibjclcmfmglgjdicjdkekeidhci ScTc ococ|7W_O_J_G6G4HvSqSjSiTeRZEVATCOQNYKc LaKfKiMqQvTwYxezo0wy0u5r6p-h9b7V zatYsaucwcza eZYXXZYbdc onolkjjjikmm ilKw kkUkFl kkNfAe|UOQLADCIIOOU UOZMlOnQ oOsK6A8D5R PXIfHlHsIuJwR2f9o_x_1-65_x_u_g_c4R2Q0Q WcZc sese retfud sdsd cqmsus jskujxhydy kukwmyr2u2|VWLUCNAK WXNaJfJmOwTzey2q3m2gyasXiXXa vYuZrSrPsLwJ0I6K8L9O9T7W0a wJ0A3K 4M1O1P1Q4R5N3N uq02 b0a3Z_|uQiOaOSSSQQOAAAECcFdIgIoO0S4g6k6m2vwzt1o1d7X_O_M_E8E5EwNrQqSrS agYdVdTgSlVoZodmgigfZe ueqeohonqoukvgudqc xUyS5M6O2Y LXMUMSIOCIFXIY|coVnSmOiMcMVORQQQEYPhPiOoAsQwWwbwdrkmncnZmWj dcfahdhgfhbhaged fgfhikkklj fifkelakZkYi iViTkSkVkWjT ZUaTbTcUZVZU le_W qi5g SXKXCZ HfCfAh TcOcBg|sNoIkGcGVJRNOTOVQWYaiaqWtSsO oGxAtIsL XIPDUL WSRQCQAR VVIVAW oS8Q nV6V aOaO hOhO aMbQ hMhQ cSbVbWcWdUeWgWgT QaNdJhIoIuO4U8a_g_k8n5rxspqkohmgkehe|TQUYWcajfnioqoulyh1c1RxLtInFeFZIWKUOTSPNOKNEUEcG vIxE4A4G2M kaabAk kWTWEY qWuW_a mapa8f|VSSZQqQwT6U7Y-c_p_s8xsxkwesamWeVRU TUZAaS qXuP3C2HzUyg PpMmIj PqNsA5 TwF_ z1z42-5_6_|haYWQWGbDgAlAuBwH3R8Y-f_i_k_m8o4qvqnoimdhYfY AeBQGCLX kWkNmHqAoKof WpVoSpRsTsXsYrUp|EbEWGQJIMENEPFTMXUXXaYiVpVwYwOxGyD3A6M-X_e5v03w7q-W-Q9L5EvBmAgBdFa QoQlSiUhYgYgZibp MmSodo oopkqishwiyoop btixitgscs fveyZ1S1S0Sy ewezg2l2s0|JlLrOwSze6k7w724609w_r_i_g2ZxXuSpAoBeTTTLUALASCbEhImJk imhmiomrosmmkljn jnwi4g nq8r nkdmYnSsRu olknjskwm1 mqiravT2 ZaebeZcXbXca sTqVqXqarbsarc g4g9e_|Y9V_T_Q_N_H4EuEoIbKYMWQUUUZWgckilmmuk0f5U_P_ bZcWgOjEmAkWii IeFcDZAKACBBECOMTV PpPoPp anYoYkYm WwVuWv Wvdp YxYx|KUKJMDOBPCRMSQVRdRgQkOoJuBvAxA0D1L2k0rwwsyZ2S2OxKpIeIX MgAkEjLjErBwAy qhxg8f woyp_o WgWg jcjc YmZm TeTgUi kckg Znbncldfflhojnmk|kakYjVfSYQQRLUIZGeGiIkLoToWneijU LPGGCBAAADFRHc aMgFkCoPpb gShSiQgMfMaR KSIQIV lglg eeic-c_e_k-o|QUWUhRoRsTza1e4m4z05x8o_j_a_W-T8P2MmMbPYTW UWUVRQJHEDCCADAKESLg lOsL0C4A4C2J0Wyb cscndmfmhnhrdscpdo XqRoCo XsNsHu UyH8|MOMFOGTLaKgLiCkAnGpMvRxVvZscjgcgWeQbNYMS PUCTASFS QWMbGf WaOm rR2I sX9X sa5e_i8h YQYRYSZSYQaSaR iPiQiPhPiQ|ePdOYOSQLTGYDcAjAoAwC0H6L8T_i_m-t6y00x1u1kybuWpTgOcO iOiPjPuBwAyIyc EUDODCEBHDRTTT iligjdkcmcniok OkNjPeSbVbWeWk XtYnambneu|YUTUKaAmCwF4H7M-X_g_l8o4swtoriofhabVVU FgEWEKDIIJTSYU gbgWmOpGqArCqHsJqe PrPvSx TwVwYt|EKCZCiGrLxR2V3g5l5p4w0xy2o6Y7KmQWQPPOKMCKADEBHALCM akdjmjnjolmmgmak oj_j_j_k ql7q oo2w dkamRo ZkNj YhQeQd eTdZ|KOQNdMoNrOsPrP sOyK4D-A _A9E1JuR 8CzIvN tQvWvZugskpYoYkYXXVjUlShSZOYIZ IYDXBVASCNEKGJIJMQMWMc|5b4ZzUwQpMhKaKVMOSLWJcIgJkMpQuXyf2q2s13u9l-g9c7b2Z wQ4M_A_E_K9W6a RQMBIBABAGFPHXIY eckd ddigld igiohpbqYn ioipsqvoxl qSoTnVnYoauavYvWuUsSpRnS|dWVVMWHXEZEdJjMlXommolqhqgeYYW EgCoAu IkKy fniz rkqlvt qerWuRxP3P6S6a6d2izkuksipg wPvGwA1O 6R9H_D_Q7V|OUPRSPdMjLwM2O6R-W_a_i9m5rvyp1i3c4W4Q2MyIuGqFkFeIW nMoKsG0A2I4P PRFLAJBOEUGW WXYc mUqc ekjililjkmgnenelekgiiijjgkiijkilhkikjriyh1f2d2e2 kkjm|OVLVKWGcCjCqEyI3R-X_Z_4y4q2jycmTgQZQKU IVBGAACBMLSS nSzEyKyXyaxa ThUh hhjghg cqcq|MggiuixdyYxVqMtOyS0W2b1hynv6t-s_q_q9qzrrqqjrWrSsSwP8M6L0Mm OgVWXRXOSJOHMHFJDLBOAWBeFjLn QHUCcAXN JICGCQ|bYLYJaFgBsAzB3G6O9e_k_n_s6vsvjsenXiUWR QYOXMUIOFGFCHAKAWIXMYRcW dUrQ0O_M8Q0W0YxZse UkUk SlSnTo dldl bleo UsUuQxLy|VGQKPNOUPYSeYickikogrcuTsOqLmIeFYFRHQI XLYMYLYMYN gMhNhMhMeM bQcWaYcVeY WUHZ YXNaHc QaAi jVqU0U-V mY6a_c nbtd8g QIPAVF gGoDoE|VQVEWCZAaCaQ TQSMPKMKKOJOIFGEEUGYKbOcScZZbPaOXM PUPU MTKT MWUa RWWW KWDaAaAa FUCVBWCW KZNZ OaPcQeXgokzk3i6f_Y_V|ZEYCZAaAfFlFqGyAvIyK0Q0SyVrZpaiafYdYXSUOWKZE aKAL aMVMOOAU ZOBZ uP_Q tQ2Q7S tQyS6X8a|KXCIADCDFFMLTQaMgLoMqNsQuKxH5C_A_A8F2W6f7m5q0uoxkyQyLxIvGsEmEgHcMZ Ypkpqo ieifjgkeidiejemdfeagbf bUaVcWeWeVeUcUbVcW rUqWqUoUoV|oMiNbQWWTdTjWocqkqqmujwfyWyQuMpLkO nMnKrFyA2A2F0O0U bSbHXDVDUDSJSQVW ra5a8c ngyg4h_k okxl2m8q UeMgAo chQmMoGt ckUqPw|GdEaCKCJELOWTUaTmTlMmHpDtAwBxF0V RjRmSlSkRjQk kejhjf cucvducw mq3k ozyx6x LvDwAw Z2O6I9 FgGpGsM2S8X-b_i_u-x8063v5c3W2U0U|WYRaOdMiLoMqQtYuaueogjfdaY MaKLMMSRYY aXhOmKgXgc jqnqxl7k qrrsq1q5q8 znzz26 7l6n6r81-4 9h8f_X_U-K6G6D7A RjRj TjTj UhWhUh aibi KiHgFc MmGmAp OqHuEx|EcETGFIERXaXgWmAnBvTvayd0i0l1rwym8h-b_T_M8H4E0AoAfBcDZ TjTlTmUmVkSj ihhiijjihhgi cvcpdogsgvcwdxd2b5W8S8P5O2Ow dwf2h3o3s0 kwug ovqtvr|WSQSMUHYEeDhDqEwG1M6Q8V8a8c7i2mummmdkZhWYW NUOOQJVGZFdFiKjQfYcc gJkIoEoFgQ WGSBPATJ UPKK SQKQ aQoR cQjUgS WKWK aKaK ZKZK WLYM ZPZQXRWQWP KYAR ceue izw_ J0B3|oYmXhWQWNWIYEcAiAsAwF3M7a_m_o_v8z40y0lziwerajWfU HXGKKCLAMAUPUU iUkGnBoAvOwa PxWydygvhs UiUi eiei|AhDKDFCEFFLMRYSXXRfOlPoRrWuRyI3A4G2b AgExI2R6f6l6u25u7o2c ShPkPmSoYoekfgdeXdUf ggillmpmsisgqelcgd epduevitisiqgp YvGq VzQ2 Z2T_ przo|VcQcIfClArAxD4G6M-T_d_i_v6z42z2szmwiodkbYYIYEZEa BgCQADCBDCEEGKKRMVRa fXlRoMtAvFxWzd WqYwZwcwetUl|STOUMWKYFgCnCyH7K-O_T_Z-k4xs1n1i0fwZqUjRdQYQSTUS oSuKzA0Iya MWJTANCaEc ljkmloooompjmhih WjXnYnYmXl dxcyb2d1ex c2Y5U6S6S4|wUqUoYnismuowpzp4n8j_c_a7WwSuS uQwHvA0I2S 5jvh yb2b maPVFUCWAYAdBfEhIiOkZkqg DhDqGvJwLwNuIsIpKkKj UlStTxWzY0ayavVs|cXTYMaHiFrHyM5X-b_e_k-o7wzzqykxgvcsZqYbVXWVY IgCTAEGEPKVPdZ mWmTpLyAzB0eym csSoOm R0Yy X8b4e2 itpqwk lzuz k4s-|CdEUOASQUV WUfRmRpSyW yYyT2K6D8B9M_a AhAlDtI1M5T8c-t_y946-y_w_Q OiSfYdgdjejghielcmWmPi bmakagcfch sg5g rkwp0r5q_m yoynyjzh0h0i kpkp lplt|DYFSIFMKQUSOUOeRhVkOsAuEwMyiwmsqmseuZtSrQoMeIaGW UdBh QgQiNjBo TmPqLs sazb_c qfuh6k pmsp0t WVUXUZWZXYWWVYWYYX|iRQTJJGGFKIVIaMnPwS1W6Z8d-j-p7s5x0yx0q1d0UwJsBrAmMkPjQ qatcyc_a uo8o9o8q oxtz2083 MeAm PuEz X1U4M- bkYlXnXrZraqcndufxjynypwqsos buZzY0T0Sz ebeb|nIlJjMgUgXgZiclepeue3c4c5a5X2QyMsI aFjQ YAhGnH 6G2M2M sK3J_F_H8S pSsS oSsW tSuW tWua oYqavbxazY0WyW dUPVGXBaAdEeOfZehc|TFKHFLBSAaDgIjOkVkagfbgUeOaKUJKK CLAFBAIDKG VMVIWHYCaBeIeMfM MSOY VRWW PgUfZdba hTlS0U-Y_c-g8i4jwhmfha qfpmlskugvevcqdoengmim|uKsKkLWPNUKYIcHgIlLpQsXwfxlxuu0q3m4i4b1SzOuL sIyE4A8A9C9E4P aQYKSDRDMT ZfAf UjBp aoCy wg_i_j ym9q_s us6y|dScRUQMUIYFgDpExH3M7S-Y_f_j_o8t4w0ywyoxjveqYkUbQ oUwFwRuc LUDCCAAPAg XjWoYqbqcockaiYgXh arZ0X2S3|hTaTRWJcFjEqE0H5O9U_e_m7q2uwumuiseqbdR KeLdBJAFCERUUW lXsLuIyE5A0Isaqg OiOlOmQm hhiijh TrQvSwVw UyUy|KIUKYEcAcAcLdVcbafXhTiPiLhGeFbEYFSIOEBIDNI GfCmAsAuCwG0 agegfiiljy kqmnulyhzdzU2L6H_G_H_K4W2i0mypwslw OSNTNUPUPTOS VTVWWWXUVU QYPd McPeSeUeWb QYQZRaRYQYQYPZ|OZKbIeHrJyN8S_W_g_k-u3wzyuyeycuYoUaRVSKZ mSrM0E3A3Q1bzf OWMRIMEIBGAHAOCaCdFh pgofmfih WgSgQhQi|iCeBcCYEUITKRSSWYagbpYwU0Q4L5J4E0BrAmBkDkFmH aLIMAMBL RTEa TaMj vK-F wQ3O8M dJfK iJmK pIpJ eSeWfYhYkWnS|sYZXQYIbDeAhAoCuF0N7S-d_p_08-y_s_n6fwYsW CeDaJMQAQIUU pWsQ2G8C6W4h RkSoToUmSmTm qjpkqlsjqk fwqxuw g1i2|nTjSRULWGYDbBeAjAoBuE0I5O9U_a_g-l7q2tyvtwoviudrXnTjReQ FdFOCAMQSW lVwGwKrW YsYuYvauaq YuZ4X5U2 auc0e3g2kz kjji NhNg|CeCRENKHREWEaGhLlRmUmajefgWiNiEd bGgClAiN MFEFAEAFCM PQPQ YPZP SSUSQTUWWT TWUYXaaadY UVSZPZOY XUtP1O bV_U|ighcbWECAAAFHfJl rhvd2U9G9I2v 7smgefWhQkMoKqJvK0L4S9b_h_t9x6011uzoum WrYsbscpboaoXqXqZq qpopopororpqop gwgygxfw e0e4e5c6X2 g2g6i8m8o6q4 dicgKSIQHQHSMe|XJSIJEEEABAIBJHOPQ PQPQ VIqJ0B5A_B0OqUscsjqlSvLwHvFuEmJiPZQYSTVR jUgV aWXW bgeg md9d me6j-j iftizl|4E1CyCuEpHmOmQnUrYwa3a9W_S-M8G4E takWeWZXVaUdWfchkhqfucuata UaNYJUGQHHFGAG pHoAuE 5E_A_B9I uMlL tNpP tOqS 5O-N 5O9S 2Q7W ahYm eifn|hTVTKWDaBcAiAuBzJ6N8g_l_n_s6xzzqzjygwbuapXjXhWhW QSQJRAbS hUrNsLrb isWo gresXz gsiqri ipovpv SgSg IcGcIeOf fehe|djXiSgMcKUKMOIXGhGlHqKtPuTuitkqlimckajah mG9C uO4G_E PGHCAA AABEDJMO cZcYeXcYcYcYcY bYIX bYOb bZVdOd eYmZ dYia|UAUDPN VAYIiIlJmIoCsKsSqWkaTaQZOWOTRN XQXQ jPjP YSXURUFW UVJYBbAcCd TYFeCgDg kVjUnUsV9V_U8W pWkWmXxa2c|CUEOKCKKNVTSjSkOoIrAsCraqcmghkcmXoNpHnBhAZATBR GaGd XaXe OhRiSg PhKjJjIiJh NgNaScSdQfOg sa5a_Z_a|oKeMXOURSUSWUWgVsRvPwOwMsJoIjJ 0EyEwHuKuMvPyQ1P4O7J7H6F3CzCwDuGuDxAyCyG 6G9B_A_A_D7I YYZbad gTgc sSsXsa uOwa VSJOFKDLANAQCSMTSX|NqLoGdETTiUiYebckcnerjsaqVqIrBsAsCzc0k0uyxw0s4g8W8P7K4J0IrJoLm SyMvIvA0 Q3O3M4E_ tszn4m_l uzyz42 aoapZpXp iokojoknmo ducvc1e2iz|LYGcCiAqAyD4H8P_Y_d-h8o3rzswsqqlkciZfYYWMUKWIY IYKHKBMAQGSMTT XVlMoKoKpknkjm XqaqasXsVrQs MsJuIwHxIx PxMyK0K0 dtls hym2o4 WiWi hmhm|FSBsBzD2H6O9X_e_i_n9q5s0svpirNnAlBeMaJVIQINKDACBCNDRES UiUpVqZpaoZkWiUi UnPoAo TqNpGs VqD0 aobrfu aoiq Zmgm QUOUMXQZUZUYSWNVRW eVeV|mZoYwY3a6e8i7m0qwrkrfpcmbkbccanZ gqewe2g4i4k1lr yrx20434526z6q5p3p bkUkRhQfPZOUJPAJAFCA 6e8e-c 6i-h_f|QOQAUCbMdMiMkLrGvAwAxDzP0S0gxlupmtftasSmPiOeOUQQUM iYcheiiimgmciY eieneoboZoYoWlWj eielgojomorlti cUcU aVaV aUYUVU mStU qc0Z_Y se4c_c WeVcRcDgAi|XMPMIQGUEXDeDqEwI1P6e_o_u-043u3q2h0dvUpOiKYKUM QVUXUUSU hYkZhW aibj PjMj QnLn SuKu liyi spyp tszs Ywgwmxsy EOADAAKJQM YKeIpCrGrMqS|RQMQIVEcCgBoCwE0H6M9R_Y_q_u-15418v9d8b5Y4W_A7AtQqQnOgMaMWOPHJDGCGFGIKRMW WxW0Y2a4e4k4n2qx oosn6m qr1s7u v02275 UoRnDm UwIvBy U4M5E9A_ UjZdbfek kjlgncpdsk|eOZEWAXMWS eOgNoNuOuQ uQxK2E3E2U 2T4a4g3izoxptsptiscqWpUnRiQeRWUU VaDa UcCi SePiJl 0d_b|sQiQSQRSOWLeIxK0O4U9b_d_h7n5xy0t0oxgxawR qOrLuG0E_A7G2JzOyQxR SQSOQMNKEECEBFAGCIILQS gkenfogmfmcm bnOmNmLt gljknlyq ioorow cpZqSv|ULWIYGeFiGlKrBuDwGzOzSyVubqdkfbfVeQcMYKVKRNHQAUL aSbUaSaUbTaT jSkSkT qW_Q qY-V qZ4a8c WWMWBY SaOaFe UaKi eViViYfW|TQQQMWMdMhRlVnbomormwi4X3T2RyOuM RQTOYMgKqKvL3O TPQKKEEBAABEEMKTOY xMyJ3E6C_C-H2V aTYTZSaSaU oSmUmTmSpRpSoT gWgbYh gaoe gYVY iZoVtT|8b8e4oyvtyo2i3a3U2S0PxLpHPGBJGQOWMcMjMtO1G9A_K_S-b4g YoZmekokskumuqnufvaram wmyj6h wqyp2o8o-q yt3w61 QmCk PrIsAsAt TyK4|fOaKXKTLNPJTEaAkBsE0K6S-Y_e_i-m7r2tywovjsZoRmOhMdM EYDCGDUO oRpPxG2C7A6IyZxe TWQVNXLcLeMiOjRkViWdXY makYiYgbeeehfkgljmnloipgoa|-X-W_R_I-D7A4A3BuTlQdQUTSVRVQSLOFJCIAKATEmMwU4a-q-u7x52y4t8e9X youo xstr wyrw lokqlq bqUr YwQy YkSk|VWNbIhHqIzK3Q9U_h_o-z12w4s4m4h3cyYuWqVYV vZtasWuS7D-A-O8a6b QaKSAKAOLf amam uiui aiai pimkmm WiYp awc0f2h2lxnw gsg0|cPRRJWHZFdDkDoHuMyX4f6q6v3zz2s3g0XuOmLiLdNYQUR tMxL_A_C6Pzc WQKJCDAKASEa ZYYZ qZpb efmhlihmgmflef gldpaqVnTj emem|iOYNRPITFXDYBgArAvE2J7N9U_i_k_q8u2xvxkwgsalS HSHLKALATN fMhKoFrBpNpRrX QdQaPaOcOdRdSa icgcgegfjfkekc YnWnVoWpaoaoamYlYqXuS4P5|SRVQaTfXhakjkrjuhxe0b1V2PyMuIlIeJaMWOURT ReRe acbe dqSr PUAAKY aUmEmMiY OiJj NnKn OsLs ffifih elgljm gqiqls U1O_|dPZMTLOMIQEVCcAnAwC1G7M-S_Y_c-i6m1nyoinejThRdO QMLICAFQIW dOgLoHvEvHtLkY UkRkPmPqQsTuVsWoVk VtXwcx VvVv|uJsIqJoMoQpKrIuGwH tH1AzH yI2I4J 4J5F8C-C6K9K-O7SxUuSrQ sRuSxT3S-O_L_K yKzM0LzL 4K5M6M6L4L yOvR0S0O ySuT nQhObOTQPSNWUaUiViWhaYbachdifhibkaocya0Y3T PUAL|POMNIOFQCTBWBbCfGhMiSgYcbWaRXOQLMM BQCNAFBFGKINLO QMQKUFaAaCYJXP SiSq Sr8n_n|NRNJPCQDSIVReSeGgAiAlIoU OSNSKVKYKcLhNkPmYogokkocoVmU YZXZ TaTa fYfaeZ acYececd becldm adahYlVoUn celb_X hehe ge7e fezl YdAa WeMeFg XeXe";
+const GAMES = {
+  line:   { h: "Finish the line", tick: "✏️", p: "You see half a chart. Draw the rest.", name: true, rounds: 4, word: "lines", start: "Chart 1 ▶" },
+  ten:    { h: "Stop at 10 seconds", tick: "⏱️", p: "No clock, no phone tricks. Just you.", name: true, rounds: 2, word: "stopped", start: "Round 1 ▶" },
+  lonely: { h: "The lowest lonely number", tick: "🍫", p: "The lowest number that nobody else picks wins a chocolate.", name: true, rounds: 3, word: "numbers", start: "Round 1 ▶" },
+  cat:    { h: "Draw a cat in 20 seconds", tick: "🐱", p: "Can a machine tell that it is a cat?", name: true, rounds: 1, word: "cats", start: "Get ready ▶" },
+  alone:  { h: "Last one standing", tick: "🧍", p: "Easy questions. No names.", name: false, rounds: 6, word: "answers", start: "Question 1 ▶" } };
+const LIVE = ["world", "letter", "plotit", ...Object.keys(GAMES)]; // the teacher's page moves these phones on
+const CAT_S = 20, lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
+const lineMiss = (L, v) => { let s = 0; for (let i = L.show; i < L.x.length; i++) s += Math.abs(v[i - L.show] - L.v[i]); return s / (L.x.length - L.show); };
+/* one chart for the phone and the big screen. more(X, Y) draws on top of the part everybody knows */
+function lineSvg(L, W, H, f, dark, more) {
+  const l = f * 2.1, b = H - f * 1.9, t = f * .9, r = W - f * 1.3, n = L.x.length, X = i => l + i / (n - 1) * (r - l), Y = v => b - v / L.max * (b - t), ink = dark ? "#ddd" : "#555", grid = dark ? "#3a3a3e" : "#e3e1dc", known = dark ? "#fff" : "#1d1d1f";
+  const every = [L.show - 1, 0, n - 1]; let s = `<rect x="${X(L.show - 1)}" y="${t}" width="${X(n - 1) - X(L.show - 1)}" height="${b - t}" fill="${dark ? "#1d1d1f" : "#eef2ff"}"/>`;
+  for (let v = 0; v <= L.max; v += L.tick) s += `<path d="M${l} ${Y(v)}H${r}" stroke="${grid}" stroke-width="2"/><text x="${l - f * .4}" y="${Y(v) + f * .35}" font-size="${f}" fill="${ink}" text-anchor="end">${v}</text>`;
+  s += every.map(i => `<text x="${X(i)}" y="${H - f * .5}" font-size="${f}" fill="${ink}" text-anchor="middle">${L.x[i]}</text>`).join("");
+  s += more ? more(X, Y) : "";
+  s += `<path d="M${L.v.slice(0, L.show).map((v, i) => X(i) + " " + Y(v)).join("L")}" fill="none" stroke="${known}" stroke-width="${f * .22}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(L.show - 1)}" cy="${Y(L.v[L.show - 1])}" r="${f * .32}" fill="${known}"/>`;
+  return { s: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" font-family="system-ui,sans-serif">${s}</svg>`, X, Y };
+}
+/* cats as a small grid of ink, moved and scaled so that only the shape counts */
+function inkGrid(pts, n) {
+  const g = new Float32Array(n * n); if (!pts.length) return g; let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (const [x, y] of pts) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
+  const k = (n - 1) / (Math.max(c - a, d - b) || 1), ox = (n - 1 - (c - a) * k) / 2, oy = (n - 1 - (d - b) * k) / 2;
+  for (const [x, y] of pts) g[Math.round((y - b) * k + oy) * n + Math.round((x - a) * k + ox)] = 1; return g;
+}
+function strokePts(S) { const P = []; for (const s of S) for (let i = 0; i < s.length; i++) { const [x, y] = s[i], [u, v] = s[i + 1] || s[i], m = Math.max(1, Math.ceil(Math.hypot(u - x, v - y) * 2)); for (let j = 0; j < m; j++) P.push([x + (u - x) * j / m, y + (v - y) * j / m]); } return P; }
+async function imgPts(src) {
+  const im = new Image(); im.src = src; await im.decode(); const w = 150, h = 200, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+  const D = x.getImageData(0, 0, w, h).data, P = []; for (let i = 0; i < w * h; i++) if (Math.min(D[i * 4], D[i * 4 + 1], D[i * 4 + 2]) < 170) P.push([i % w, Math.floor(i / w)]); return P;
+}
+function blurred(g, n) { const o = new Float32Array(n * n); let s = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let t = 0; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) if (y + v >= 0 && y + v < n && x + u >= 0 && x + u < n) t += g[(y + v) * n + x + u] / (1 + Math.abs(u) + Math.abs(v)); o[y * n + x] = t; s += t * t; } s = Math.sqrt(s) || 1; return o.map(v => v / s); }
+const alike = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 const VS = ["Volume", "Velocity", "Variety", "Veracity", "Value"];
 const TYPES = {
   quiz:  { label: "Quiz: First impression + Age + Inactive member", prompt: "First impression about me. One word.\nGuess my age\nWho is the most inactive member of this class?", draw: false },
@@ -225,6 +286,11 @@ const TYPES = {
   world: { label: "If the world were 100 people", prompt: "If the world were 100 people", draw: false },
   letter: { label: "One letter game", prompt: "One letter. Every answer must start with it.", draw: false },
   plotit: { label: "Plot it first: bets and the mystery dots", prompt: "Never trust a summary you have not plotted", draw: false },
+  line:  { label: "Finish the line: draw the rest of a chart", prompt: "Finish the line", draw: false },
+  ten:   { label: "Stop at 10 seconds", prompt: "Stop at 10 seconds", draw: false },
+  lonely: { label: "Lowest lonely number", prompt: "The lowest lonely number", draw: false },
+  cat:   { label: "Draw a cat in 20 seconds", prompt: "Draw a cat in 20 seconds", draw: false },
+  alone: { label: "Last one standing", prompt: "Last one standing", draw: false },
   vquiz: { label: "Which V? The fastest wins", prompt: "", draw: false, quiz: [
     { type: "pick", prompt: "The metro must spot a bag on live video, within seconds", opts: VS, a: "Velocity" },
     { type: "pick", prompt: "Twelve years of call records for 38 crore subscribers", opts: VS, a: "Volume" },
@@ -380,7 +446,7 @@ async function runHost(store) {
   const histSel = el("select", { onchange: () => watch(histSel.value) });
 
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Plot it, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Five new games, 30 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -428,7 +494,7 @@ async function runHost(store) {
     const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now() };
     await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts });
     await store.set(`sessions/${code}/current`, act);
-    if (t === "world") openWorld(act, 0); else if (t === "letter") openLetter(act, 0); else if (t === "plotit") openPlot(act, 0); else openQR();
+    if (t === "world") openWorld(act, 0); else if (t === "letter") openLetter(act, 0); else if (t === "plotit") openPlot(act, 0); else if (GAMES[t]) openGame(act, 0); else openQR();
   }
   async function clearAll() {
     if (!viewAct || !confirm("Delete all responses for this activity?")) return;
@@ -787,6 +853,160 @@ async function runHost(store) {
     if (S[k].r && live() && current.step !== S[k].r) save({ step: S[k].r, stop: isDone(S[k].r), shown: !!S[k].plot, done });
     off = store.on(`sessions/${code}/responses/${act.id}`, v => { all = sortResp(v).filter(r => !r.hidden); if (S[k].wall && !big) draw(); else count(); });
   }
+  /* ---- the five games of 30 Dec: Finish the line, Stop at 10 seconds, Lowest lonely number, Draw a cat, Last one standing.
+          Screen 0 is the QR code. Every round first asks, then shows one view after another. ---- */
+  let gameUp = null;
+  function openGame(act, start) {
+    if (gameUp) gameUp();
+    const T = act.type, G = GAMES[T], VIEWS = { line: ["all", "real"], ten: ["spread", "best"], lonely: ["grid", "win"], cat: ["wall", "google", "mean", "twin"], alone: ["stand"] }[T], S = [{}];
+    for (let r = 1; r <= G.rounds; r++) { if (T === "cat") S.push({ r, ready: true }); S.push({ r, ask: true }); VIEWS.forEach(v => S.push({ r, v })); }
+    if (T === "line" || T === "alone") S.push({ end: true });
+    let all = [], done = String((current && current.id === act.id && current.done) || act.done || ""), big = null, goAt = 0, tick = 0, closed = false, job = 0;
+    const live = () => !!current && current.id === act.id && current.open, isDone = r => done.includes(String(r));
+    const at = r => S.findIndex(x => x.r === r && (isDone(r) ? x.v : !x.v)); let k = start ? at(Math.min(start, G.rounds)) : 0;
+    const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { class: "res" });
+    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), next = el("button", { class: "go", onclick: () => on(true) });
+    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
+    const of = r => { const P = {}; all.forEach(x => { if (x.q === r) P[x.uid] = x; }); return Object.values(P); };
+    const people = () => new Set(all.map(x => x.uid)).size, nm = x => x.name || "No name", plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+    const svg = x => { const d = el("div", { class: "psv", style: "flex:1;width:100%" }); d.innerHTML = x; return d; }, note = t => el("div", { class: "wnote" }, t || ""), none = t => body.append(el("div", { class: "resq" }, t));
+    const left = () => Math.max(0, Math.ceil((goAt + CAT_S * 1000 - Date.now()) / 1000)), running = () => !!goAt && S[k].ask && left() > 0;
+    async function save(v) {
+      if (!live()) return; current = { ...current, ...v };
+      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, { done }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
+    }
+    const podium = (L, big, small) => el("div", { class: "fast" }, L.slice(0, 5).map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, nm(p)), el("small", {}, small ? small(p) : ""), el("b", {}, big(p)))));
+
+    /* the lowest number picked once; tells the phones too */
+    function lonely(r) { const C = {}; of(r).forEach(x => { (C[+x.text] = C[+x.text] || []).push(x); }); const n = Object.keys(C).map(Number).filter(i => C[i].length === 1).sort((a, b) => a - b)[0]; return { C, n, who: n ? C[n][0] : null }; }
+    /* everybody who has answered all questions so far; same = how many have exactly the same answers; out = the question at which a phone became the only one */
+    function standing(r) {
+      const A = {}; for (let q = 1; q <= r; q++) of(q).forEach(x => { (A[x.uid] = A[x.uid] || [])[q - 1] = x.text; });
+      const hist = [], out = {}, same = {};
+      for (let q = 1; q <= r; q++) { const C = {}, U = Object.keys(A).filter(u => { for (let i = 0; i < q; i++) if (!A[u][i]) return false; return true; }), K = u => A[u].slice(0, q).join("|"); U.forEach(u => { C[K(u)] = (C[K(u)] || 0) + 1; }); U.forEach(u => { if (C[K(u)] === 1 && !out[u]) out[u] = q; if (q === r) same[u] = C[K(u)]; }); const up = U.filter(u => C[K(u)] > 1).length; hist.push([up + Object.keys(out).length, up]); }
+      return { hist, out, same };
+    }
+    function tell(x) { // what the phones need to know about a finished round
+      if (T === "lonely" && x.v) { const { C, n, who } = lonely(x.r); return { low: n || 0, win: who ? who.uid : "", cnt: Object.fromEntries(Object.entries(C).map(([i, L]) => ["n" + i, L.length])) }; }
+      if (T === "alone" && (x.v || x.end)) { const s = standing(x.end ? G.rounds : x.r); return { out: s.out, same: s.same }; }
+      return {};
+    }
+    const V = {
+      all(r) {
+        const L = LINES[r - 1], A = of(r).filter(x => x.v), m = L.x.slice(L.show).map((_, i) => { const s = A.map(x => +Object.values(x.v)[i]).sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; });
+        const real = S[k].v === "real", path = (X, Y, v) => `M${X(L.show - 1)} ${Y(L.v[L.show - 1])}` + v.map((y, i) => `L${X(L.show + i)} ${Y(y)}`).join(""), n = A.length;
+        head.textContent = lineHead(L); if (!n && !real) return none("No lines yet");
+        body.append(svg(lineSvg(L, 1200, 520, 32, true, (X, Y) => A.map((x, i) => `<path class="pop" style="animation-delay:${Math.min(i * 40, 2000)}ms" d="${path(X, Y, Object.values(x.v).map(Number))}" fill="none" stroke="#8fb4ff" stroke-width="4" opacity="${real ? .22 : .5}"/>`).join("") +
+          (n ? `<path d="${path(X, Y, m)}" fill="none" stroke="#ffd27a" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>` : "") +
+          (real ? `<path class="ltrue" pathLength="1" d="${path(X, Y, L.v.slice(L.show))}" fill="none" stroke="#7be0a0" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>` : "")).s),
+          el("div", { class: "gkey" }, n ? el("span", { style: "color:#8fb4ff" }, "You") : null, n ? el("span", { style: "color:#ffd27a" }, "Middle of the class") : null, real ? el("span", { style: "color:#7be0a0" }, "What really happened") : null));
+        if (!real) return;
+        const B = A.map(x => ({ ...x, miss: lineMiss(L, Object.values(x.v).map(Number)) })).sort((a, b) => a.miss - b.miss)[0];
+        body.append(note((B ? `🏆 ${nm(B)} was closest. ` : "") + L.end), el("div", { class: "gsrc" }, "Source: " + L.src));
+      },
+      real(r) { V.all(r); },
+      spread(r) {
+        const A = of(r).map(x => x.ms / 1000), n = A.length; head.textContent = "When did you stop?"; if (!n) return none("Nobody has stopped yet");
+        const M = a => a.reduce((s, v) => s + v, 0) / a.length, SD = a => Math.sqrt(a.reduce((s, v) => s + (v - M(a)) ** 2, 0) / Math.max(1, a.length - 1)), hi = Math.max(14, Math.min(20, Math.ceil(Math.max(...A) / 2) * 2)), lo = Math.min(6, Math.floor(Math.min(...A) / 2) * 2), W = 1200, H = 460, X = v => 50 + (Math.min(v, hi) - lo) / (hi - lo) * 1100;
+        const bins = {}; A.forEach(v => { const b = Math.min(Math.floor(v * 2), hi * 2 - 1); (bins[b] = bins[b] || []).push(v); }); const top = Math.max(...Object.values(bins).map(b => b.length)), R = Math.min(550 / (hi - lo) / 2 - 1, (H - 130) / top / 2), avg = M(A);
+        let s = `<path d="M40 ${H - 50}H1160" stroke="#888" stroke-width="3"/><path d="M${X(10)} ${H - 50}V56" stroke="#7be0a0" stroke-width="5"/><text x="${X(10)}" y="40" fill="#7be0a0" font-size="34" font-weight="800" text-anchor="middle">10 s</text>`;
+        for (let v = lo; v <= hi; v += 2) s += `<text x="${X(v)}" y="${H - 10}" fill="#ddd" font-size="32" text-anchor="middle">${v}${v === hi && Math.max(...A) > hi ? "+" : ""}</text>`;
+        Object.entries(bins).forEach(([b, L]) => L.forEach((_, i) => { s += `<circle class="pop" style="animation-delay:${(b - lo * 2) * 90 + i * 40}ms" cx="${X(b / 2 + .25)}" cy="${H - 54 - R - i * R * 2}" r="${R - 1}" fill="#8fb4ff"/>`; }));
+        s += `<path d="M${X(avg)} ${H - 50}V74" stroke="#ffd27a" stroke-width="5" stroke-dasharray="10 8"/>`;
+        const P = r > 1 ? of(r - 1).map(x => x.ms / 1000) : [], st = (t, a) => [el("span", {}, t), el("b", {}, M(a).toFixed(1) + " s"), el("b", {}, a.length > 1 ? SD(a).toFixed(1) + " s" : "–")];
+        body.append(svg(`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${s}</svg>`), el("div", { class: "gst" }, el("span", {}, plural(n, "student", "students")), el("span", { style: "color:#ffd27a" }, "Average"), el("span", {}, "Spread (SD)"), P.length ? st("Round " + (r - 1), P) : null, st("Round " + r, A)));
+      },
+      best(r) {
+        const L = of(r).map(x => ({ ...x, off: Math.abs(x.ms - 10000) })).sort((a, b) => a.off - b.off); head.textContent = "Closest to 10 seconds"; if (!L.length) return none("Nobody has stopped yet");
+        const far = L.at(-1); body.append(podium(L, p => (p.ms / 1000).toFixed(2) + " s"), note(L.length > 5 ? `And one of us stopped at ${(far.ms / 1000).toFixed(1)} s.` : ""));
+      },
+      grid(r) {
+        const { C, n } = lonely(r), keys = Object.keys(C).map(Number).sort((a, b) => a - b); head.textContent = "Who else picked your number?"; if (!keys.length) return none("No numbers yet");
+        body.append(el("div", { class: "lgr" }, Array.from({ length: 100 }, (_, i) => { const c = (C[i + 1] || []).length, j = keys.indexOf(i + 1); return el("div", { class: c ? c === 1 ? "one" : "many" : "", style: c ? `animation-delay:${Math.min(j * 260, 9000)}ms` : null }, i + 1, c > 1 ? el("small", {}, "×" + c) : null); })), el("div", { class: "gkey" }, el("span", { style: "color:#ffd27a" }, "Picked once"), el("span", { style: "color:#ff9f9f" }, "Picked by more than one")));
+      },
+      win(r) {
+        const { C, n, who } = lonely(r); head.textContent = "The lowest lonely number"; if (!n) return none("Nobody. Every number had company.");
+        const lost = Object.keys(C).map(Number).filter(i => i < n).sort((a, b) => a - b); body.append(el("div", { class: "enj" }, el("b", { style: "color:#ffd27a" }, n), el("span", {}, "🍫 " + nm(who)), el("small", { style: "color:#ddd" }, lost.length ? `Lower but not lonely: ${lost.slice(0, 8).join(", ")}${lost.length > 8 ? " …" : ""}` : "")));
+      },
+      wall(r) { head.textContent = "Our cats"; const L = of(r).filter(x => x.img); if (!L.length) return none("No cats yet"); tiles(L.map(x => ({ n: el("img", { src: x.img, alt: "" }), f: () => zoom(x) })), 4 / 3); body.append(note("What do they all have in common?")); },
+      google() { head.textContent = "Cats by strangers from all over the world"; tiles(CATS().slice(0, 60).map(c => ({ n: catPic(c) })), 1); body.append(note("The same ears, the same whiskers."), credit()); },
+      async mean(r) {
+        head.textContent = "All our cats on top of each other"; const j = ++job, L = of(r).filter(x => x.img); const ours = (await Promise.all(L.map(x => imgPts(x.img).catch(() => [])))).filter(p => p.length); if (j !== job || closed) return;
+        const heat = P => { const n = 56, s = new Float32Array(n * n); P.forEach(p => inkGrid(p, n).forEach((v, i) => { s[i] += v; })); const mx = [...s].sort((a, b) => b - a)[20] || 1, c = el("canvas", { width: n, height: n }), x = c.getContext("2d"), D = x.createImageData(n, n); s.forEach((v, i) => { const t = Math.min(1, v / mx); D.data.set([17 + t * 238, 17 + t * 193, 17 + t * 105, 255], i * 4); }); x.putImageData(D, 0, 0); return c; };
+        body.replaceChildren(el("div", { class: "cat2" }, el("figure", {}, ours.length ? heat(ours) : el("div", { class: "resq" }, "No cats yet"), el("figcaption", {}, plural(ours.length, "cat", "cats") + " from this class")), el("figure", {}, heat(CATS().map(strokePts)), el("figcaption", {}, "120 cats from the world"))), note("Bright = many people drew a line there. This is roughly what a machine learns."), credit());
+      },
+      async twin(r) {
+        head.textContent = "Which cat would the machine trust most?"; const j = ++job, n = 24, L = of(r).filter(x => x.img), C = CATS(), Q = C.map(c => blurred(inkGrid(strokePts(c), n), n));
+        const R = (await Promise.all(L.map(async x => { try { const p = await imgPts(x.img); if (p.length < 25) return null; const g = blurred(inkGrid(p, n), n), s = Q.map((q, i) => [alike(g, q), i]).sort((a, b) => b[0] - a[0]); return { x, s: s.slice(0, 5).reduce((a, b) => a + b[0], 0), i: s[0][1] }; } catch { return null; } }))).filter(Boolean).sort((a, b) => b.s - a.s); if (j !== job || closed) return;
+        if (!R.length) { body.textContent = ""; return none("No cats yet"); }
+        const card = (y, t) => el("figure", {}, el("div", { class: "pair" }, el("button", { onclick: () => zoom(y.x) }, el("img", { src: y.x.img, alt: "" })), catPic(C[y.i])), el("figcaption", {}, t + " " + nm(y.x)));
+        body.replaceChildren(el("div", { class: "cat3" }, R.slice(0, 3).map((y, i) => card(y, ["🥇", "🥈", "🥉"][i])), R.length > 4 ? card(R.at(-1), "🎨 Most original:") : null), note("Left: your cat. Right: the closest cat a stranger drew."), credit());
+      },
+      stand(r) {
+        const { hist } = standing(r), [n, up] = hist.at(-1); head.textContent = "Does anyone share all your answers so far?"; if (!n) return none("No answers yet");
+        body.append(el("div", { class: "gsd" }, el("div", {}, el("b", {}, up), el("span", {}, "still standing"), el("small", {}, `${n - up} of ${n} sat down. Nobody is like them.`)),
+          el("div", { class: "gcol" }, ALONE.map((_, i) => { const h = hist[i]; return el("div", {}, el("em", {}, h ? h[1] : ""), el("i", { style: `height:${h && h[0] ? Math.max(1, h[1] / h[0] * 78) : 0}%` }), el("span", {}, i + 1)); }), el("p", {}, "Standing after question"))));
+      }
+    };
+    const credit = () => el("div", { class: "gsrc" }, "World cats: Quick, Draw! dataset by Google, CC BY 4.0");
+    function catPic(c) { const d = el("div", { class: "gcat" }); d.innerHTML = `<svg viewBox="-3 -3 70 70">${c.map(s => `<polyline points="${s.map(p => p.join()).join(" ")}"/>`).join("")}</svg>`; return d; }
+    function tiles(L, ratio) {
+      const w = el("div", { class: "pwl" }); body.append(w); const W = w.clientWidth, H = w.clientHeight - 60; let c = 1; const fits = c => (W / c - 8) * ratio * Math.ceil(L.length / c) + 8 * Math.ceil(L.length / c) <= H; while (c < L.length && !fits(c)) c++;
+      w.style.gridTemplateColumns = `repeat(${c}, ${Math.min(W / c - 8, (H - 8) / ratio)}px)`; w.append(...L.map(x => x.f ? el("button", { onclick: x.f }, x.n) : x.n));
+    }
+    function zoom(x) { unzoom(); big = el("div", { class: "pzm", onclick: () => unzoom() }, el("img", { src: x.img, alt: "" }), el("div", {}, el("b", {}, nm(x)), el("button", { onclick: e => { e.stopPropagation(); unzoom(); store.update(`sessions/${code}/responses/${act.id}/${x.id}`, { hidden: true }); } }, "Hide this one"))); ov.append(big); }
+    function unzoom() { if (!big) return false; big.remove(); big = null; return true; }
+    function ending() {
+      if (T === "alone") {
+        const { hist } = standing(G.rounds), [n, up] = hist.at(-1); head.textContent = "";
+        return body.append(el("div", { class: "pen" }, el("b", {}, `${n - up} of ${n} of you can be found.`), el("span", {}, "Six harmless answers. Not one name.")));
+      }
+      const P = {}; LINES.forEach((L, i) => of(i + 1).forEach(x => { if (!x.v) return; const p = P[x.uid] = P[x.uid] || { name: x.name, n: 0, s: 0 }; p.name = x.name || p.name; p.n++; p.s += lineMiss(L, Object.values(x.v).map(Number)) / L.max; }));
+      const most = Math.max(0, ...Object.values(P).map(p => p.n)), R = Object.values(P).filter(p => p.n === most).sort((a, b) => a.s - b.s); head.textContent = "Who sees the future best?"; if (!R.length) return none("No lines yet");
+      body.append(podium(R, p => (p.s / p.n * 100).toFixed(0) + "% off"), note("How far your lines were from the real ones, as a part of the full height of the chart"));
+    }
+    function count() {
+      const x = S[k], c = x.r ? of(x.r).length : 0; if (!k) { const b = body.querySelector(".qzl b"); if (b) b.textContent = people(); }
+      const of_ = T === "alone" && x.r > 1 ? standing(x.r - 1).hist.at(-1)[1] : people(), b = body.querySelector(".gin"); if (b) b.textContent = `${c} of ${of_}`;
+      pos.textContent = !k ? (live() ? "Open" : "Closed") : x.end ? "" : x.ask ? `${c} of ${of_} ${T === "ten" ? "have stopped" : G.word + " in"}` : G.rounds > 1 ? `${T === "alone" ? "Question" : T === "line" ? "Chart" : "Round"} ${x.r} of ${G.rounds}` : "";
+    }
+    function asking(x) {
+      const box = (...k) => body.append(el("div", { class: "gask" }, ...k)), n = el("strong", { class: "gin" }, ""), sub = t => el("span", {}, t);
+      if (T === "line") { const L = LINES[x.r - 1]; head.textContent = lineHead(L); const m = (L.show + L.x.length - 2) / 2; body.append(svg(lineSvg(L, 1200, 520, 32, true, (X, Y) => `<text x="${X(m)}" y="${Y(L.max * .42)}" fill="#ffd27a" font-size="110" font-weight="800" text-anchor="middle">?</text>`).s), note("Draw the rest on your phone"), el("div", { class: "gsrc" }, "Source: " + L.src)); }
+      else if (T === "ten") { head.textContent = x.r === 1 ? "Stop at exactly 10 seconds" : "Once more. Now you know your mistake."; box(el("b", {}, "10.00"), sub("Press Start. Close your eyes. Press Stop."), n); }
+      else if (T === "lonely") { head.textContent = "Pick a number from 1 to 100"; box(el("b", {}, "🍫"), sub("The lowest number that nobody else picks wins."), n); }
+      else if (T === "alone") { const q = ALONE[x.r - 1]; head.textContent = x.r === 1 ? "Everybody, stand up" : "Still standing? Answer on your phone"; box(el("b", { style: "font-size:min(6vw,11vh)" }, q.h), n); }
+      else { head.textContent = "Draw a cat"; box(el("b", { class: "gclk" }, goAt ? left() : CAT_S), n); }
+    }
+    function draw() {
+      unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
+      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the cats ▶", alone: "Who sits down? ▶" }[T] : more.v ? { real: "What really happened ▶", best: "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The best cat ▶" }[more.v] : more.end ? "Result ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : "Play again ▶";
+      if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
+      else if (x.ready) { head.textContent = "Draw a cat"; body.append(el("div", { class: "gask" }, el("b", {}, "🐱"), el("span", {}, `${CAT_S} seconds. Finger ready?`))); }
+      else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
+      count();
+    }
+    function push() { // tells the phones where we are
+      const x = S[k], fin = x.end || (!!x.r && isDone(x.r)); save({ step: x.r || (x.end ? G.rounds : 0), ready: !!x.ready, stop: !!fin, view: x.end ? "end" : x.v || "", done, ...tell(x) });
+    }
+    function go(to) {
+      if (to < 0 || to >= S.length || to === k) return; const from = S[k]; k = to; const x = S[k];
+      if (x.v && !isDone(x.r)) done += x.r; goAt = T === "cat" && x.ask && from.ready && !isDone(x.r) ? Date.now() : 0; push(); draw();
+    }
+    function on(click) { if (unzoom()) return; if (running() && !click) return; if (k < S.length - 1) go(k + 1); else if (click) finish(); }
+    async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
+    const key = e => { if (e.key === "Escape") { if (!unzoom()) close(); } else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); on(false); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (!unzoom()) go(k - 1); } };
+    const size = () => { if (S[k].v && T === "cat") draw(); }; let off = null, late = 0;
+    function close() { closed = true; clearInterval(tick); clearTimeout(late); off && off(); ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", size); gameUp = null; }
+    gameUp = close; document.addEventListener("keydown", key); window.addEventListener("resize", size); document.body.append(ov); draw();
+    if (S[k].r && live() && (current.step !== S[k].r || current.stop !== isDone(S[k].r))) push();
+    let seen = "";
+    off = store.on(`sessions/${code}/responses/${act.id}`, v => {
+      if (closed) return; all = sortResp(v).filter(r => !r.hidden); count(); const x = S[k]; if (!x.v && !x.end) { seen = ""; return; }
+      const now = all.map(r => r.id).join(); if (now === seen || big) return; seen = now; clearTimeout(late); late = setTimeout(() => { if (!closed && S[k] === x) { draw(); if (T === "lonely" || T === "alone") push(); } }, 300); // an answer that was still on its way
+    });
+    tick = setInterval(() => { const b = body.querySelector(".gclk"); if (b && goAt) { const t = left(); b.textContent = t || "Time's up"; b.classList.toggle("hot", t <= 5); } }, 200);
+  }
   // Slide buttons. ?host&type=quiz&q=1 (or vquiz, whatif) goes back to the one that is running, or offers a new one; q=2, q=3 or
   // show=1, 2, 3... opens those results, from one started in the last 3 hours, also after it is closed.
   const wantShow = +params.get("show") || (+params.get("q") > 1 ? +params.get("q") : 0);
@@ -796,6 +1016,7 @@ async function runHost(store) {
     if (run && (wantShow || (now && now.open && now.id === run.id))) {
       activities = A; current = now;
       if (want === "world") openWorld(run, wantShow || (now && now.step) || 0);
+      else if (GAMES[want]) openGame(run, wantShow || (now && now.id === run.id && now.step) || 0);
       else if (want === "plotit") openPlot(run, wantShow || (now && now.id === run.id && now.step) || 0);
       else if (want === "letter") openLetter(run, wantShow || (now && now.id === run.id && now.round) || 0);
       else if (stepsOf(run)) openQuiz(run, wantShow);
@@ -809,6 +1030,7 @@ async function runHost(store) {
     const a = activities[viewAct] || current;
     if (a && a.type === "world") { openWorld({ ...a, id: viewAct }, 1); return; }
     if (a && a.type === "plotit") { openPlot({ ...a, id: viewAct }, 1); return; }
+    if (a && GAMES[a.type]) { openGame({ ...a, id: viewAct }, 1); return; }
     if (a && a.type === "letter") { openLetter({ ...a, id: viewAct }, 1); return; }
     if (stepsOf(a)) { openQuiz({ ...a, id: viewAct }, 1); return; }
     if (!a || !CHARTS.includes(a.type)) { openStage(0); return; }
@@ -837,7 +1059,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) if (!["world", "letter"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
+      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : a.type === "cat" ? 1 : 0, type: s.type, prompt: s.prompt, ts: a.ts }));
       return true;
     }
     async function add(v) {
@@ -895,7 +1117,7 @@ async function runHost(store) {
 
   /* ---- one-by-one stage ---- */
   function openStage(start = 0, shuffle = false) {
-    if (stepsOf(activities[viewAct]) || ["world", "letter", "plotit"].includes(activities[viewAct]?.type)) { openResults(); return; }
+    if (stepsOf(activities[viewAct]) || LIVE.includes(activities[viewAct]?.type)) { openResults(); return; }
     let list = visible();
     if (!list.length) { alert("No responses yet."); return; }
     if (shuffle) list = [...list].sort(() => Math.random() - .5);
@@ -954,7 +1176,7 @@ async function runStudent(store, code) {
     const changed = !act || !v || act.id !== v.id;
     const openChanged = act && v && act.open !== v.open;
     act = v;
-    if (changed || openChanged || (v && ["world", "letter", "plotit"].includes(v.type))) render();
+    if (changed || openChanged || (v && LIVE.includes(v.type))) render();
   });
 
   /* In a quiz, this phone remembers how many questions it has answered, so a refresh carries on from there. */
@@ -969,11 +1191,13 @@ async function runStudent(store, code) {
   function render() {
     if (!act || act.type !== "letter" || !act.open) { LK = ""; LF = null; clearInterval(LT); }
     if (!act || act.type !== "plotit" || !act.open) PK = "";
+    if (!act || !GAMES[act.type] || !act.open) { GK = ""; clearInterval(GT); if (GF) { const f = GF; GF = null; f(); } }
     if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"));
     if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"));
     if (act.type === "world") return village();
     if (act.type === "letter") return letters();
     if (act.type === "plotit") return plots();
+    if (GAMES[act.type]) return games();
     const steps = stepsOf(act), at = steps ? qDone() : 0, id = act.id;
     if (steps ? at >= steps.length : submittedFor === act.id) return showDone();
     if (steps && !at && steps.some(x => x.a) && !localStorage[`cp_go_${id}_${store.uid}`]) return ready(steps);
@@ -991,6 +1215,68 @@ async function runStudent(store, code) {
     if (!part) return shellAll(el("div", { class: "wait" }, "Finding a place for you in the village…"));
     const w = WORLD[k - 1], i = +part[k - 1];
     shellAll(el("div", { class: "prompt" }, w.h), el("div", { class: "vil", style: `background:${WCOL[i]}` }, el("small", {}, w.you), el("b", {}, w.g[i][0])), el("p", { style: "text-align:center;font-size:1.15rem;font-weight:600" }, "✋ Raise your hand when this is called"), el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem" }, "Given at random. It is not about the real you."));
+  }
+  /* ---- the five games of 30 Dec ---- */
+  let GK = "", GF = null, GT = 0; // what this phone shows now, how to send a half-finished cat, and the clock
+  function games() {
+    const T = act.type, G = GAMES[T], id = act.id, r = act.step || 0, J = `cp_g_${id}_${store.uid}`, K = J + "_" + r, mine = localStorage[K], u = store.uid;
+    const out = act.out && act.out[u], same = act.same && act.same[u], now = [id, r, !!act.ready, !!act.stop, act.stop ? act.view : "", localStorage[J] || "", mine || "", out, same, act.stop && T === "lonely" ? act.win + "|" + act.low : ""].join("~"); if (now === GK) return; GK = now;
+    clearInterval(GT); if (GF) { const f = GF; GF = null; f(); }
+    const face = (t, h, p, ...more) => shellAll(el("div", { class: "done" }, el("div", { class: "tick" }, t), el("h2", {}, h), p ? el("p", { style: "color:var(--mute);font-size:1.15rem" }, p) : null), ...more);
+    const push = v => store.push(`sessions/${code}/responses/${id}`, { ...v, name: G.name ? localStorage.cp_name || "" : "", uid: u, ts: Date.now() });
+    const fail = e => { console.error(e); alert("Could not send. Check your connection and try again."); };
+    async function send(v, keep, box) { box.forEach(x => { x.disabled = true; }); try { await push({ q: r, ...v }); localStorage[K] = keep; games(); return true; } catch (e) { box.forEach(x => { x.disabled = false; }); fail(e); return false; } }
+    if (!localStorage[J]) {
+      const nm = el("input", { placeholder: "Your first name", "aria-label": "Your first name", maxlength: 20, class: "oneword", autocomplete: "off" }); nm.value = localStorage.cp_name || "";
+      const b = el("button", { class: "primary big", style: "margin-top:1rem", onclick: async () => { if (G.name && !nm.value.trim()) { alert("Type your name first"); return; } b.disabled = true; if (G.name) localStorage.cp_name = nm.value.trim(); try { await push({ q: 0, text: "Joined" }); localStorage[J] = 1; games(); } catch (e) { b.disabled = false; fail(e); } } }, "Join");
+      return face(G.tick, G.h, G.p, G.name ? nm : null, b);
+    }
+    if (!r) return face(G.tick, "You're in!", T === "alone" ? "Stand up when your teacher says so." : "Wait for the start.");
+    if (act.stop) {
+      if (act.view === "end") return face(G.tick, T === "alone" ? (out ? "You can be found" : same ? "You are hidden in the crowd" : "Look at the big screen") : "Look at the big screen", T === "alone" && out ? `${out} ${out === 1 ? "answer was" : "answers were"} enough, without your name.` : "");
+      if (T === "alone") return out ? face("🪑", "Sit down", out === r ? "Nobody else here has your answers. You are the only one." : `You were the only one after question ${out}.`) : !same ? face("👀", "Look at the big screen", "You missed a question, so you are watching this time.") : face("🧍", "Stay standing", same === 2 ? "One other person here has all your answers." : `${same - 1} others here have all your answers.`);
+      if (!mine) return face("👀", "Look at the big screen", "You did not play this round.");
+      if (T === "line") { if (act.view !== "real") return face("👀", "Look at the big screen", "Can you find your line?"); const L = LINES[r - 1], v = JSON.parse(mine), d = el("div", {}); d.innerHTML = lineSvg(L, 360, 380, 16, false, (X, Y) => [[v, "#2f5bea"], [L.v.slice(L.show), "#1f8a4c"]].map(([a, c]) => `<path d="M${X(L.show - 1)} ${Y(L.v[L.show - 1])}${a.map((y, i) => `L${X(L.show + i)} ${Y(y)}`).join("")}" fill="none" stroke="${c}" stroke-width="4"/>`).join("")).s; const m = lineMiss(L, v); return shellAll(el("div", { class: "prompt" }, L.h), d, el("p", { style: "text-align:center;font-size:1.15rem;font-weight:700" }, el("span", { style: "color:#2f5bea" }, "Your line"), " and ", el("span", { style: "color:#1f8a4c" }, "the real one")), el("p", { style: "text-align:center;font-size:1.15rem" }, `On average you were ${m.toFixed(1)} ${L.u} off.`)); }
+      if (T === "ten") return face("⏱️", (mine / 1000).toFixed(2) + " s", Math.abs(mine - 10000) < 5 ? "Perfect!" : `${(Math.abs(mine - 10000) / 1000).toFixed(2)} seconds too ${mine < 10000 ? "early" : "late"}`);
+      if (T === "lonely") { if (act.view !== "win") return face("🤞", mine, "Look at the big screen"); const c = (act.cnt && act.cnt["n" + mine]) || 1; return act.win === u ? face("🍫", "You win!", `Nobody else picked ${mine}, and it is the lowest.`) : c > 1 ? face("👯", `${c} of you picked ${mine}`, "Not lonely at all.") : face("🥲", `${mine} was lonely`, `But ${act.low} was lower.`); }
+      return face("🐱", "Look at the big screen", "Find your cat.");
+    }
+    if (act.ready) return face("🐱", "Get ready to draw a cat", "The clock starts for everybody together.");
+    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your cat is in", alone: "Answer sent" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : "Wait for the big screen.");
+    if (T === "alone" && out) return face("🪑", "You are sitting down", "Now watch who is left.");
+    if (T === "alone") { const q = ALONE[r - 1], box = el("div", { class: "opts" + (q.o.length > 5 ? " two" : "") }); q.o.forEach(o => { const b = el("button", { onclick: async () => { b.classList.add("on"); if (!(await send({ text: o }, o, [...box.children]))) b.classList.remove("on"); } }, o); box.append(b); }); shellAll(el("div", { class: "qof" }, `Question ${r} of ${G.rounds}`), el("div", { class: "prompt" }, q.h), box); return scrollTo(0, 0); }
+    if (T === "lonely") {
+      const n = el("input", { inputmode: "numeric", maxlength: 3, placeholder: "1 to 100", "aria-label": "Your number", class: "oneword", style: "font-size:3rem", autocomplete: "off", oninput: () => { n.value = n.value.replace(/\D/g, ""); } });
+      const b = el("button", { class: "primary big", style: "margin-top:1rem", onclick: () => { const v = +n.value; if (!(v >= 1 && v <= 100)) { alert("A number from 1 to 100"); return; } n.disabled = true; send({ text: String(v) }, String(v), [b, n]); } }, "Pick it");
+      return shellAll(el("div", { class: "prompt" }, "The lowest number that nobody else picks wins"), n, b);
+    }
+    if (T === "ten") {
+      let t0 = 0, ms = 0; const say = el("div", { class: "prompt", style: "margin-top:1.5rem" }, "Press Start, close your eyes, and press Stop when you think 10 seconds have passed.");
+      const b = el("button", { class: "gbtn", onclick: async () => {
+        if (!t0) { t0 = performance.now(); b.textContent = "Stop"; b.classList.add("run"); say.textContent = "Eyes closed. Count in your head."; return; }
+        if (!ms) { const d = Math.round(performance.now() - t0); if (d < 700) return; ms = Math.min(d, 600000); }
+        b.textContent = "Sending…"; if (!(await send({ ms, text: (ms / 1000).toFixed(2) + " s" }, String(ms), [b]))) b.textContent = "Send again"; } }, "Start");
+      return shellAll(say, b);
+    }
+    if (T === "line") {
+      const L = LINES[r - 1], n = L.x.length - L.show, v = Array(n).fill(null), W = 360, H = 400, box = el("div", { class: "gline" }); let c, prev = null, down = false;
+      const paint = () => { c = lineSvg(L, W, H, 16, false, (X, Y) => { const p = v.map((y, i) => y == null ? null : [X(L.show + i), Y(y)]).filter(Boolean); return p.length ? `<path d="M${X(L.show - 1)} ${Y(L.v[L.show - 1])}L${p.map(q => q.join(" ")).join("L")}" fill="none" stroke="#2f5bea" stroke-width="4" stroke-linejoin="round"/>` + p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#2f5bea"/>`).join("") : `<text x="${(X(L.show - 1) + X(L.x.length - 1)) / 2}" y="${Y(L.max * .93)}" font-size="16" font-weight="700" fill="#2f5bea" text-anchor="middle">Draw here</text>`; }); box.innerHTML = c.s; };
+      const put = e => { const R = box.getBoundingClientRect(), x = (e.clientX - R.left) / R.width * W, y = (e.clientY - R.top) / R.height * H, x0 = c.X(0), dx = c.X(1) - x0, i = Math.max(0, Math.min(n - 1, Math.round((x - x0) / dx) - L.show)), f = 10 ** L.d, val = Math.max(0, Math.min(L.max, Math.round((c.Y(0) - y) / (c.Y(0) - c.Y(L.max)) * L.max * f) / f)); if (x < c.X(L.show - 1) - dx * .4) return;
+        if (prev && prev[0] !== i) { const s = Math.sign(i - prev[0]); for (let j = prev[0] + s; j !== i; j += s) v[j] = Math.round((prev[1] + (val - prev[1]) * (j - prev[0]) / (i - prev[0])) * f) / f; } v[i] = val; prev = [i, val]; paint(); };
+      box.addEventListener("pointerdown", e => { e.preventDefault(); if (b.disabled) return; box.setPointerCapture(e.pointerId); prev = null; down = true; put(e); }); box.addEventListener("pointermove", e => { if (down && !b.disabled) put(e); }); ["pointerup", "pointercancel"].forEach(t => box.addEventListener(t, () => { prev = null; down = false; }));
+      const b = el("button", { class: "primary big", style: "margin-top:.8rem", onclick: () => { if (v.some(y => y == null)) { alert(`Draw the line all the way to ${L.x.at(-1)}`); return; } send({ v, text: L.h + ": " + v.map((y, i) => L.x[L.show + i] + " = " + y).join(", ") }, JSON.stringify(v), [b]); } }, "Send my line");
+      paint(); return shellAll(el("div", { class: "prompt" }, L.h), el("div", { class: "qof" }, `Draw ${L.x[L.show]} to ${L.x.at(-1)} (${L.u})`), box, b);
+    }
+    /* cat: the clock runs, then whatever is on the pad goes in by itself */
+    const end = +localStorage[K + "_t"] || (localStorage[K + "_t"] = Date.now() + CAT_S * 1000), pad = makePad("blank"), clock = el("b", {}, ""), b = el("button", { class: "primary big", style: "margin-top:.6rem", onclick: () => { if (!pad.hasInk()) { alert("Draw something first 🙂"); return; } give(false); } }, "Send"); let sent = false;
+    async function give(auto) {
+      if (sent) return; if (!pad.hasInk()) { if (auto) face("⏰", "Time's up", "No cat this time."); return; }
+      sent = true; clearInterval(GT); b.disabled = true; b.textContent = "Sending…"; pad.node.style.pointerEvents = "none";
+      try { await push({ q: r, img: pad.exportImg(), caption: "" }); localStorage[K] = "1"; GF = null; if (act && act.id === id) games(); } catch (e) { console.error(e); sent = false; b.disabled = false; b.textContent = "Not sent. Press to try again"; }
+    }
+    GF = () => { if (!sent && pad.hasInk()) give(true); };
+    shellAll(el("div", { class: "ltt" }, el("div", { class: "prompt", style: "margin:0" }, "Draw a cat"), clock), pad.node, pad.tools, b); scrollTo(0, 0);
+    const tickNow = () => { const t = Math.max(0, Math.ceil((end - Date.now()) / 1000)); clock.textContent = t + " s"; if (!t) { clearInterval(GT); give(true); } }; GT = setInterval(tickNow, 200); tickNow();
   }
   function plots() {
     const id = act.id, r = act.step || 0, J = `cp_p_${id}_${store.uid}`, mine = localStorage[J + "_" + r], now = [r, !!act.stop, !!act.shown, localStorage[J] || "", mine || ""].join("|"); if (now === PK) return; PK = now;
