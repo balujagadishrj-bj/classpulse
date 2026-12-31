@@ -412,7 +412,8 @@ const newCode = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = "";
 const when = ts => new Date(ts).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const joinUrl = code => location.origin + location.pathname + "?s=" + code;
 /* for computers: what students type by hand. A short link saved on the host page (it must lead to joinUrl) replaces the plain address. */
-const shortLink = code => localStorage["cp_short_" + code] || "";
+const SHORT = { E9QYU: "tinyurl.com/vdtpulse" }; // leads to ?s=E9QYU
+const shortLink = code => { const v = localStorage["cp_short_" + code] || ""; return v && !/^is\.gd\/vdtpulse/i.test(v) ? v : SHORT[code] || ""; };
 const typeIn = code => el("div", { class: "typein" }, el("span", {}, "On a computer, type"), el("strong", {}, shortLink(code) || (location.host + location.pathname).replace(/\/(index\.html)?$/, "")), shortLink(code) ? null : el("span", {}, "then enter " + code));
 const sortResp = obj => Object.entries(obj || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
 function makeQR(node, text, size) {
@@ -471,7 +472,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Lab address, 30 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Short address, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
