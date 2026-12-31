@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ClassPulse: class files</title>
+<style>
+:root{--bg:#f6f5f2;--ink:#1d1d1f;--mute:#66666c;--acc:#2f5bea;--line:#dddbd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.45 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:1.4rem 1rem 3rem}
+.brand{font-weight:800;font-size:1.3rem}.brand span{color:var(--acc)}
+h1{font-size:2rem;margin:.6rem 0 .2rem}h2{font-size:1.35rem;margin:2rem 0 .6rem}
+p{margin:.3rem 0}.mute{color:var(--mute)}
+.f{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0;display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;align-items:center}
+.f h3{margin:0;font-size:1.2rem}.f small{display:block;color:var(--mute);font-size:.95rem}.f .src{grid-column:1/-1}
+.b{display:flex;gap:.6rem;flex-wrap:wrap}
+a.d{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:.7rem 1.1rem;border:2px solid var(--acc);white-space:nowrap}
+a.d:focus-visible{outline:3px solid #ffb700;outline-offset:2px}
+@media(max-width:620px){.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">Class<span>Pulse</span></div>
+<h1>Class files</h1>
+<p>Press <b>Download</b>. The file lands in your Downloads folder, and you open it from Tableau.</p>
+<div id="list"></div>
+<p class="mute"><a href="../">Join a ClassPulse activity</a></p>
+</main>
+<script>
+/* One entry per class day, newest first. The files are public: nothing with student names, photos or marks. */
+const AIR = 'Data: <a href="https://insideairbnb.com/get-the-data/">Inside Airbnb</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Columns changed for practice.';
+const DAYS = [
+  { t: "VDT, Sessions 3 and 4 · Monday 4 January", f: [
+    { n: "All three files together", d: "One zip. Open it and drag the files out before you use Tableau.", p: "vdt/Tableau_files_4_Jan.zip" },
+    { n: "San Francisco Airbnb", d: "Session 3 · 7,072 homes and rooms", p: "vdt/S03_san_francisco_airbnb.xlsx", s: AIR },
+    { n: "New York Airbnb", d: "Session 4 · 17,614 homes and rooms", p: "vdt/S04_new_york_airbnb.xlsx", s: AIR },
+    { n: "Office supplies", d: "Session 4 · 43 orders", p: "vdt/S04_OfficeSupplies.xlsx", s: "A small practice table." } ] } ];
+document.getElementById("list").innerHTML = DAYS.map(d => `<h2>${d.t}</h2>` + d.f.map(f => `<div class="f"><div><h3>${f.n}</h3><small>${f.d}</small></div><div class="b"><a class="d" download href="${f.p}" aria-label="Download ${f.n}">Download</a></div>${f.s ? `<small class="src">${f.s}</small>` : ""}</div>`).join("")).join("");
+</script>
+</body>
+</html>

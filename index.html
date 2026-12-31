@@ -69,6 +69,7 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .wordcard .f b{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:.2rem}
 .qrbig{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:#fff;color:#111}
 .qrbig .code{font-size:4rem;font-weight:800;letter-spacing:.2em}
+.flink{display:block;width:max-content;margin:1.6rem auto 0;padding:.8rem 1.3rem;border:2px solid var(--acc);border-radius:12px;color:var(--acc);font-weight:700;text-decoration:none;background:#fff}
 .typein{display:flex;flex-direction:column;align-items:center;gap:.1rem;font-size:1.3rem;color:#444}.typein strong{color:#111;font-size:clamp(1.4rem,1.85vw,2.4rem);white-space:nowrap;line-height:1.2}.qrbig .typein strong{font-size:clamp(2rem,3vw,3.4rem)}.join .typein{margin:.2rem 0;font-size:1.2rem}
 .qrbig .url{font-size:1.4rem;color:#555}
 .qrbig .pr{font-size:1.8rem;font-weight:600;max-width:900px;text-align:center}
@@ -518,6 +519,8 @@ function drawTemplate(ctx, template) {
 /* ------------------------------ HELPERS ------------------------------ */
 const newCode = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
 const when = ts => new Date(ts).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+/* the page with the files for class, files/index.html */
+const filesLink = () => el("a", { class: "flink", href: "files/", target: "_blank", rel: "noopener" }, "📁 Class files");
 const joinUrl = code => location.origin + location.pathname + "?s=" + code;
 /* for computers: what students type by hand. A short link saved on the host page (it must lead to joinUrl) replaces the plain address. */
 const SHORT = { E9QYU: "tinyurl.com/vdtpulse" }; // leads to ?s=E9QYU
@@ -598,7 +601,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "New activities, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "New activities and files, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -606,6 +609,7 @@ async function runHost(store) {
       el("div", { class: "url" }, joinUrl(code))),
     el("div", { class: "row" },
       el("button", { onclick: () => openQR() }, "Show QR big"),
+      el("button", { onclick: () => openFiles() }, "📁 Files"),
       el("button", { onclick: async () => { if (confirm("Start a new session with a new code? Students will need the new QR.")) { localStorage.removeItem("cp_host_code"); location.reload(); } } }, "New code")),
     el("button", { style: "width:100%;margin-top:.4rem", onclick: e => { const v = prompt("Short address for computers. It must open " + joinUrl(code) + "\nLeave empty to show the normal address.", shortLink(code)); if (v === null) return; localStorage["cp_short_" + code] = v.trim().replace(/^https?:\/\//i, ""); e.target.textContent = shortLink(code) || "Set short address"; } }, shortLink(code) || "Set short address"),
     el("label", {}, "Class"), clsSel,
@@ -716,6 +720,15 @@ async function runHost(store) {
     emptyEl.classList.toggle("hide", responses.length > 0);
   }
   const visible = () => responses.filter(r => !r.hidden);
+
+  /* ---- the files page on the big screen: QR code and what to type ---- */
+  function openFiles() {
+    const qr = el("div", { id: "qrBig" }), url = location.origin + location.pathname.replace(/index\.html$/, "") + "files/", sh = shortLink(code), plain = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    const ov = el("div", { class: "overlay" }, el("div", { class: "bar" }, el("span", {}, "Class files"), el("span", { class: "sp" }), el("a", { href: "files/", target: "_blank", rel: "noopener", style: "color:#fff" }, "Open the page here"), el("button", { onclick: () => close() }, "Close (Esc)")),
+      el("div", { class: "qrbig" }, el("div", { class: "pr" }, "📁 Get today's files"), qr, el("div", { class: "typein" }, el("span", {}, "On a computer, type"), el("strong", {}, sh || plain), sh ? el("span", {}, "then press 📁 Class files") : null)));
+    const key = e => { if (e.key === "Escape") close(); }; function close() { ov.remove(); document.removeEventListener("keydown", key); }
+    document.addEventListener("keydown", key); document.body.append(ov); makeQR(qr, url, 600);
+  }
 
   /* ---- big QR overlay ---- */
   function openQR() {
@@ -1315,6 +1328,7 @@ async function runHost(store) {
   // Slide buttons. ?host&type=quiz&q=1 (or vquiz, whatif) goes back to the one that is running, or offers a new one; q=2, q=3 or
   // show=1, 2, 3... opens those results, from one started in the last 3 hours, also after it is closed.
   const wantShow = +params.get("show") || (+params.get("q") > 1 ? +params.get("q") : 0);
+  if (params.has("files")) openFiles();
   if (TYPES[want] && (wantShow || params.has("q"))) {
     const A = (await store.get(`sessions/${code}/activities`)) || {}, now = await store.get(`sessions/${code}/current`);
     const run = Object.entries(A).map(([id, a]) => ({ id, ...a })).filter(a => a.type === want && mine(a) && Date.now() - a.ts < 3 * 3600e3).sort((a, b) => b.ts - a.ts)[0];
@@ -1499,8 +1513,8 @@ async function runStudent(store, code) {
     if (!act || act.type !== "letter" || !act.open) { LK = ""; LF = null; clearInterval(LT); }
     if (!act || act.type !== "plotit" || !act.open) PK = "";
     if (!act || !GAMES[act.type] || !act.open) { GK = ""; clearInterval(GT); if (GF) { const f = GF; GF = null; f(); } }
-    if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"));
-    if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"));
+    if (!act) return shell(el("div", { class: "wait" }, "You're in! Waiting for your teacher to start an activity…"), filesLink());
+    if (!act.open) return shell(el("div", { class: "wait" }, "Responses are closed for now. Eyes on the screen 👀"), filesLink());
     if (act.type === "world") return village();
     if (act.type === "letter") return letters();
     if (act.type === "plotit") return plots();
@@ -1849,7 +1863,7 @@ function makePad(template) {
     $("#app").append(el("div", { class: "stu" }, el("div", { class: "brand" }, "Class", el("span", {}, "Pulse")),
       el("div", { class: "prompt" }, "Join your class"), inp,
       el("button", { class: "primary big", style: "margin-top:.8rem", onclick: goJoin }, "Join"),
-      el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem;margin-top:2rem" }, "Teacher? ", el("a", { href: "?host" }, "Open presenter view"))));
+      filesLink(), el("p", { style: "text-align:center;color:var(--mute);font-size:.85rem;margin-top:2rem" }, "Teacher? ", el("a", { href: "?host" }, "Open presenter view"))));
   }
 })();
 </script>
