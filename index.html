@@ -157,6 +157,13 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .tpush{animation:tpush .3s .5s 2 alternate both}@keyframes tpush{to{transform:translateX(22px)}}.tfall{transform-origin:590px 120px;animation:tfall .9s .75s ease-in both}@keyframes tfall{to{transform:translateY(222px) rotate(90deg);opacity:.45}}
 .tend{animation:tend .5s 3.2s both}@keyframes tend{from{opacity:0}}
 .tsp{margin:auto;width:min(100%,1150px);display:grid;gap:min(7vh,3.5rem)}.tsp>div{display:grid;grid-template-columns:1fr auto auto;gap:.2em .8em;align-items:baseline;font-size:min(3.6vw,6.6vh);font-weight:700}.tsp>div>div{grid-column:1/-1;grid-row:2;height:min(9vh,4.5rem);background:#26262a;border-radius:12px;overflow:hidden}.tsp i{display:block;height:100%;background:#ffd27a;animation:tbar 1.2s ease-out both;transform-origin:left}.tsp>div+div i{background:#8fb4ff}.tsp small{color:#bbb;font-size:.7em}@keyframes tbar{from{transform:scaleX(0)}}
+.opts.bg button{min-height:34vh;font-size:2rem;color:#fff;border:0}.opts.bg .blue{background:#2f5bea}.opts.bg .green{background:#1f8a4c}.opts.bg button.on{outline:6px solid #ffb700}.vals{text-align:center;font-size:1.35rem;font-weight:700;margin:.4rem 0 1rem;overflow-wrap:anywhere}
+.spl{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;align-content:center;width:100%;padding:.3rem}.spl button{font-size:1em;font-weight:700;background:#222;color:#fff;border:3px solid #444;border-radius:.5em;padding:.25em .6em;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.spl button.on{border-color:#ffb700;background:#5a4510}.spl small{color:#ffd27a;margin-left:.5em;font-size:.8em}.spl u{color:#ff9f9f;text-decoration:none}.splh{font-size:clamp(2.2rem,4.4vw,4.6rem);font-weight:800;text-align:center}.splb{display:flex;gap:1rem}.splb button{font-size:1.4rem;padding:.7rem 1.4rem}
+.scb{display:flex;gap:1.2vw;flex-wrap:wrap;justify-content:center}.scb button{font-size:clamp(1.4rem,2vw,2.2rem);font-weight:700;padding:.7rem 1.3rem;background:#222;color:#fff;border:3px solid #555}.scb .yes{background:#1f5c38;border-color:#7be0a0}.scb .nope{background:#6b2023;border-color:#ff9f9f}.scb .cur{outline:4px solid #ffb700}.scs{min-height:1.4em}
+.csv{font-size:clamp(1.6rem,2.6vw,2.6rem);padding:1rem 2rem;margin-top:1rem;align-self:flex-start}
+.capt{background:#fff;color:#111;font-weight:700;padding:.5em .6em;min-height:4.6em;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;overflow-wrap:anywhere;font-size:clamp(.8rem,1.25vw,1.3rem);width:100%}.fcat .capt{min-height:0;aspect-ratio:1/.42;overflow:hidden;padding:.2em .4em;font-size:clamp(.72rem,1.05vw,1.15rem)}.fin .capt{font-size:min(1.9vw,3.6vh)}.capq{flex:1;min-height:0;width:100%;display:flex;gap:3vw;justify-content:center;align-items:center}.capq img{max-height:100%;max-width:52vw;min-height:0;object-fit:contain;border-radius:14px}.capq .gask{flex:0 1 32vw}.capb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;height:100%;min-height:0;max-width:62vw}.capb img{min-height:0;flex:0 1 auto;max-height:68vh;border-radius:12px}.capb b{color:#fff;font-size:min(3.4vw,6vh);text-align:center;overflow-wrap:anywhere}.capp{display:block;max-height:34vh;margin:0 auto .6rem;border-radius:10px}
+.layb{position:relative;height:88vh;aspect-ratio:3/4}.layb img{width:100%;height:100%;display:block;max-height:none}.layb .lay{position:absolute;inset:0}.layb .lay svg{width:100%;height:100%;display:block}.layb small{position:absolute;right:8px;bottom:4px;color:#555!important;font-size:.85rem!important}
+.rac{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}.plc{display:flex;flex-direction:column;gap:1.4vh;min-width:0}.plc>div{background:#222;border-radius:14px;padding:.4rem 1.2rem;font-size:clamp(1.8rem,3vw,3.2rem);font-weight:800;display:flex;gap:1.2rem}.plc em{font-style:normal;width:1.6em;text-align:center}.plc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnd{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:auto minmax(0,1.4fr);gap:4vw;align-items:center;justify-content:center}.fnd>b{font-size:min(11vw,22vh);color:#7be0a0}.fnd .fast>div{grid-template-columns:4rem 1fr}.fnd .fast small,.fnd .fast b{display:none}
 .tpen b{font-size:min(5vw,9vh)!important}.tpen b+b{margin-top:.5em}
 .tph{background:#111;border-radius:14px;overflow:hidden}.tph svg{display:block;width:100%}
 .fcat{position:relative}.fcat>button:first-child{width:100%;display:block;border:5px solid transparent;border-radius:12px;background:#fff;padding:0;overflow:hidden}.fcat.on>button:first-child{border-color:#ffb700}.fcat.on:after{content:"⭐";position:absolute;left:4px;top:2px;font-size:1.5rem}.fcat img{width:100%;aspect-ratio:3/4;display:block}.pwl .mag{position:absolute;right:6px;bottom:6px;font-size:.85rem;background:#fffc;padding:.15rem .3rem;opacity:0}.fcat:hover .mag,.mag:focus{opacity:1}
@@ -259,7 +266,27 @@ const GAMES = {
   lonely: { h: "The lowest lonely number", tick: "🍫", p: "The lowest number that nobody else picks wins a chocolate.", name: true, rounds: 3, word: "numbers", start: "Round 1 ▶" },
   cat:    { h: "Draw a cat in 20 seconds", tick: "🐱", p: "The class picks the best one.", name: true, rounds: 6, word: "drawings", start: "Get ready ▶" },
   alone:  { h: "Last one standing", tick: "🧍", p: "Easy questions. No names.", name: false, rounds: 6, word: "answers", start: "Question 1 ▶" },
-  trolley: { h: "What would you do?", tick: "🚋", p: "Three choices. No names.", name: false, rounds: 3, word: "votes", start: "Start ▶" } };
+  trolley: { h: "What would you do?", tick: "🚋", p: "Three choices. No names.", name: false, rounds: 3, word: "votes", start: "Start ▶" },
+  kerala: { h: "Draw the map of Kerala from memory", tick: "🌴", p: "20 seconds. No phone maps. The class picks the best one.", name: true, rounds: 1, word: "drawings", start: "Get ready ▶", secs: 20 },
+  caption: { h: "Caption the picture", tick: "💬", p: "One picture, one line. The class picks the funniest.", name: true, rounds: 1, word: "captions", start: "Get ready ▶", secs: 45 },
+  price: { h: "Guess the rent", tick: "🏠", p: "Three real rooms in San Francisco. The closest guess wins.", name: true, rounds: 3, word: "guesses", start: "Room 1 ▶" },
+  race: { h: "Find it in Tableau", tick: "🔎", p: "Find the number in Tableau and type it. The first five win.", name: true, rounds: 4, word: "found it", start: "Question 1 ▶" } };
+/* real listings from the class file S03_san_francisco_airbnb.xlsx */
+const ROOMS = [
+  { h: "A whole flat near the beach", n: "Outer Richmond, San Francisco. 649 reviews.", v: 79, end: "Cheap, by the beach, and 649 people came to say so." },
+  { h: "A bed in a shared room", n: "Downtown, San Francisco. 317 reviews.", v: 119, end: "A bed in a shared room costs more than the whole flat." },
+  { h: "A private room", n: "Parkside, San Francisco. 87 reviews.", v: 8000, end: "One room like this moves the average of the whole city." }];
+const FINDS = [
+  { f: "San Francisco file", h: "How many reviews does Bernal Heights have?", lo: 20635, hi: 20635, a: "20,635" },
+  { f: "San Francisco file", h: "What is the average price of a private room, to the nearest dollar?", lo: 132.9, hi: 133.1, a: "$133" },
+  { f: "New York file", h: "How many listings are hotel rooms?", lo: 100, hi: 100, a: "100" },
+  { f: "Office Supplies file", h: "How many pencils did the East sell?", lo: 130, hi: 130, a: "130" }];
+const CAPS = [{ src: "pics/ducreux.jpg", c: "Joseph Ducreux, self-portrait, 1793. Public domain." }, { src: "pics/surprise.jpg", c: "Joseph Ducreux, La Surprise. Nationalmuseum, Stockholm. Public domain." }];
+/* outline of Kerala, 55.3 wide and 100 high. From @svg-maps/india (mapsvg.com), CC BY 4.0, simplified. */
+const KERALA = "M0.0 0.8L2.7 0.0L3.1 0.7L2.6 1.4L4.0 1.7L4.0 2.9L4.7 2.8L4.8 2.1L6.2 2.6L6.0 3.5L7.3 3.7L7.8 5.1L9.0 4.0L10.1 4.6L9.0 5.1L9.0 6.1L10.2 6.7L10.4 7.5L12.0 6.6L12.1 7.4L10.9 7.6L10.9 8.6L12.1 9.5L12.1 11.3L13.5 11.3L15.5 14.3L16.8 14.5L17.4 15.7L18.2 15.5L18.6 16.3L20.4 16.1L20.9 18.1L22.1 19.0L24.6 19.4L27.1 18.4L27.1 21.0L28.8 20.8L29.5 22.2L30.7 22.1L32.1 23.7L33.7 23.2L33.9 24.0L33.4 24.4L34.0 26.1L33.1 26.1L31.3 27.4L30.7 26.8L29.7 27.4L30.0 29.8L30.8 29.5L33.7 30.4L34.6 31.5L36.5 32.2L36.6 33.5L34.5 34.9L34.7 36.0L35.4 35.5L38.4 35.9L40.0 34.9L40.6 35.4L39.9 36.8L40.9 37.3L40.9 39.0L42.1 39.1L40.2 39.3L38.9 41.7L42.6 43.1L43.1 44.3L44.2 44.5L44.4 45.1L43.5 47.3L43.8 48.3L42.4 48.4L42.9 49.3L42.4 53.1L43.1 54.3L42.7 55.7L43.6 55.8L44.5 57.3L46.0 57.6L50.2 54.6L51.5 54.7L51.3 55.5L52.1 56.6L52.0 57.4L52.7 57.7L52.3 59.6L50.7 60.2L52.0 61.8L52.3 63.3L51.0 65.3L51.7 67.0L51.2 67.2L51.2 68.5L49.9 71.0L52.2 71.9L53.3 71.3L53.7 72.0L54.1 71.3L54.3 72.8L55.3 73.5L54.9 74.5L53.9 74.9L53.4 77.2L52.8 77.2L52.4 78.0L52.4 79.8L51.8 80.5L52.1 81.3L50.9 82.5L50.6 83.7L49.5 84.2L50.6 86.3L51.1 86.3L51.9 87.6L51.3 89.4L50.0 90.3L52.4 94.7L52.0 95.5L50.7 95.7L51.2 96.9L49.6 98.2L50.1 99.7L49.3 99.4L48.7 100.0L46.1 98.1L38.6 88.1L36.7 86.6L36.1 84.1L32.1 75.2L29.9 63.1L32.6 66.2L32.6 68.9L33.3 69.4L32.6 72.8L33.1 73.2L33.1 72.8L35.7 72.7L33.9 71.9L34.2 70.9L34.0 70.0L33.6 70.1L33.8 69.0L33.1 68.9L33.0 65.3L32.2 64.1L31.7 64.8L30.2 61.6L30.5 60.5L29.3 59.0L30.1 62.7L29.7 62.8L26.9 53.8L22.8 44.7L21.6 39.6L19.0 32.2L17.8 30.0L16.4 29.4L14.8 24.8L11.8 21.3L10.7 20.8L8.7 17.6L7.9 17.2L7.3 17.6L6.9 15.6L0.0 0.8Z";
+GAMES.caption.rounds = CAPS.length; GAMES.cat.secs = 20;
+const DRAWS = ["cat", "kerala"], VOTES = ["cat", "kerala", "caption"]; // drawn against the clock; finalists and a vote
+const numOf = v => { const x = String(v ?? "").replace(/[₹$,\s]/g, ""); return /^\d+(\.\d+)?$/.test(x) ? +x : NaN; };
 /* the trolley problem: the first answer acts, the second does nothing */
 const TROLLEY = [
   { h: "The trolley cannot stop. Five people will die.", n: "Pull the lever, and it kills one person instead.", q: "Do you pull the lever?", o: ["Pull the lever", "Do nothing"], end: ["Five live. One dies, because you acted.", "One lives. Five die, and you did not touch anything."] },
@@ -288,7 +315,7 @@ function trolleySvg(r, act, pic) {
   return `<svg viewBox="0 ${pic ? -125 : 0} 1200 ${pic ? 695 : 570}" font-family="system-ui,sans-serif">${g}</svg>`;
 }
 const LIVE = ["world", "letter", "plotit", ...Object.keys(GAMES)]; // the teacher's page moves these phones on
-const CAT_S = 20, lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
+const lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
 /* after the cat: a random one of these, the same for everybody */
 const FUNNY = ["A banana giving a presentation", "A cat doing an MBA", "A dog in a job interview", "An elephant in a lift", "A mosquito that got promoted", "A chicken late for class", "A fish riding a bicycle", "A ghost scared of exams", "A potato at the gym", "A snake wearing shoes", "An auto-rickshaw in space", "Your face on Monday morning", "The hostel food monster", "Your teacher before coffee", "A crow stealing your lunch", "Big Data as a monster", "A cow taking a selfie", "A porotta with superpowers", "Your phone at 1% battery", "A lion at the dentist"];
 const lineMiss = (L, v) => { let s = 0; for (let i = L.show; i < L.x.length; i++) s += Math.abs(v[i - L.show] - L.v[i]); return s / (L.x.length - L.show); };
@@ -343,6 +370,46 @@ const TYPES = {
     { type: "pick", prompt: "A shop has ten years of data and nobody uses it", opts: VS, a: "Value" },
     { type: "pick", prompt: "Which superpower would you choose?", opts: ["Read minds", "Stop time", "Become invisible", "See the future"] },
     { type: "enjoy", prompt: "Are you enjoying the class?" }] },
+  mydata: { label: "Our class in numbers: survey and CSV for Tableau", prompt: "", draw: false, title: "Our class in numbers", quiz: [
+    { type: "form", kind: "opts", col: "Woke up by", prompt: "What woke you up today?", opts: ["Chaya", "Coffee", "Alarm", "Fear"], skip: true },
+    { type: "form", kind: "num", col: "Hours slept", prompt: "How many hours did you sleep last night?", min: 0, max: 14, step: 0.5, unit: "hours", skip: true },
+    { type: "form", kind: "num", col: "Spent yesterday", prompt: "How many rupees did you spend yesterday?", min: 0, max: 100000, step: 1, unit: "rupees", skip: true },
+    { type: "form", kind: "num", col: "Instagram minutes", prompt: "How many minutes on Instagram yesterday?", hint: "0 is allowed. We will not believe you.", min: 0, max: 1440, step: 1, unit: "minutes", skip: true },
+    { type: "form", kind: "list", col: "District", prompt: "Which district is home?", opts: ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad", "Outside Kerala"], skip: true },
+    { type: "form", kind: "opts", col: "Awake now", prompt: "How awake are you right now?", hint: "1 = asleep, 5 = wide awake", opts: ["1", "2", "3", "4", "5"], skip: true }] },
+  kerala: { label: "Draw the map of Kerala in 20 seconds", prompt: "Draw the map of Kerala from memory", draw: false },
+  shelf: { label: "Tableau quiz: Where do you drop it?", prompt: "", draw: false, title: "Where do you drop it?", quiz: [
+    { type: "pick", prompt: "Neighbourhood names down the left side", opts: ["Rows", "Colour", "Filters", "Pages"], a: "Rows" },
+    { type: "pick", prompt: "Only the rooms under $200", opts: ["Filters", "Rows", "Label", "Detail"], a: "Filters" },
+    { type: "pick", prompt: "Private rooms orange, entire homes blue", opts: ["Colour", "Label", "Filters", "Pages"], a: "Colour" },
+    { type: "pick", prompt: "The number written on every bar", opts: ["Label", "Rows", "Colour", "Detail"], a: "Label" },
+    { type: "pick", prompt: "One screen for each room type, with a play button", opts: ["Pages", "Filters", "Rows", "Colour"], a: "Pages" },
+    { type: "pick", prompt: "One dot for each listing, no new colour", opts: ["Detail", "Colour", "Label", "Pages"], a: "Detail" }] },
+  price: { label: "Guess the rent: three real rooms", prompt: "Guess the rent", draw: false },
+  bluegreen: { label: "Tableau quiz: Blue or green?", prompt: "", draw: false, title: "Blue or green?", quiz: [
+    { prompt: "Room Type", vals: "Private room, Shared room, Entire home", a: "Blue", say: "Names, not amounts." },
+    { prompt: "Price", vals: "170, 235, 65", a: "Green", say: "An amount. You can add it and average it." },
+    { prompt: "Region", vals: "Central, East, West", a: "Blue", say: "Names, not amounts." },
+    { prompt: "Units", vals: "62, 29, 55", a: "Green", say: "An amount. You can add it." },
+    { prompt: "Id", vals: "958, 5858, 7918", a: "Blue", say: "Would you ever add them up?" },
+    { prompt: "Month as headers", vals: "January, February, March", a: "Blue", say: "Separate headers, one for each month." },
+    { prompt: "Order Date as one long time line", vals: "Jul 2014 to Jun 2015", a: "Green", say: "One unbroken line of time." },
+    { prompt: "Unit Price", vals: "4.99, 1.99, 12.49", a: "Green", say: "An amount. You can average it." }].map(x => ({ type: "pick", opts: ["Blue", "Green"], ...x })) },
+  race: { label: "Find it in Tableau: first five win", prompt: "Find it in Tableau", draw: false },
+  caption: { label: "Caption the picture", prompt: "Caption the picture", draw: false },
+  onecol: { label: "One column, many spellings", prompt: "", draw: false, title: "One column, many spellings", quiz: [
+    { type: "free", noun: "college", prompt: "Type the name of our college" },
+    { type: "free", noun: "date", prompt: "Type today's date" },
+    { type: "free", noun: "city", prompt: "Which city are we in?" }] },
+  scale4: { label: "Four questions, four scales", prompt: "", draw: false, title: "Four questions, four scales", quiz: [
+    { type: "form", kind: "opts", scale: "nominal", noun: "drink", prompt: "Your favourite drink?", opts: ["Chaya", "Coffee", "Juice", "Water"] },
+    { type: "form", kind: "opts", scale: "ordinal", noun: "spice level", prompt: "How spicy do you like it?", opts: ["Mild", "Medium", "Kerala", "Bring it on"] },
+    { type: "form", kind: "time", scale: "interval", noun: "wake-up time", prompt: "What time did you wake up today?" },
+    { type: "form", kind: "num", scale: "ratio", noun: "cups", prompt: "How many cups of tea or coffee yesterday?", min: 0, max: 20, step: 1, unit: "cups" }] },
+  noir: { label: "Quiz: Which scale is it?", prompt: "", draw: false, title: "Which scale is it?", quiz: [
+    ["Jersey number of a football player", "Nominal"], ["Stars you give on Swiggy", "Ordinal"], ["Temperature outside, in °C", "Interval"], ["Monthly pocket money", "Ratio"], ["Blood group", "Nominal"], ["T-shirt size", "Ordinal"], ["Year of birth", "Interval"], ["Minutes on Instagram", "Ratio"]].map(([prompt, a]) => ({ type: "pick", prompt, opts: ["Nominal", "Ordinal", "Interval", "Ratio"], a })) },
+  dirty: { label: "Quiz: What is wrong with this data?", prompt: "", draw: false, title: "What is wrong with this data?", quiz: [
+    ["Age: 230", "Not valid"], ["Kochi, Cochin, Ernakulam, all for one city", "Not consistent"], ["Phone number: blank", "Not complete"], ["The same bill, entered twice", "Not unique"], ["The address is from 2019. They have moved.", "Not timely"], ["A possible birthday, but not the real one", "Not accurate"]].map(([prompt, a]) => ({ type: "pick", prompt, opts: ["Not accurate", "Not complete", "Not consistent", "Not timely", "Not valid", "Not unique"], a })) },
   word:  { label: "Invent a word", prompt: "Invent a word for a feeling people struggle to name. Define it like an AI.", draw: false }
 };
 
@@ -351,9 +418,11 @@ const TYPES = {
    so the questions must not be split into separate activities. */
 const QUIZ = ["first", "age", "quiet"];
 TYPES.quiz.quiz = QUIZ.map(t => ({ type: t, prompt: TYPES[t].prompt }));
-TYPES.vquiz.prompt = TYPES.vquiz.quiz.map(x => x.prompt).join("\n");
+TYPES.vquiz.title = "Which V?";
+Object.entries(TYPES).forEach(([k, t]) => { if (t.quiz && k !== "quiz") t.prompt = t.quiz.map(x => x.prompt).join("\n"); });
+const FREE = {}; // the merges made by hand on this screen, for "One column, many spellings"
 const stepsOf = a => a && a.steps ? Object.values(a.steps) : null;
-const CHARTS = ["first", "age", "quiet", "pick", "enjoy", "fast"]; // shown as one picture, not one by one
+const CHARTS = ["first", "age", "quiet", "pick", "enjoy", "fast", "free", "form"]; // shown as one picture, not one by one
 /* what the teacher steps through: every question, and in Which V also the fastest students, after the last V question */
 const screensOf = steps => { const L = steps.map((s, i) => ({ ...s, q: i + 1 })), v = L.filter(x => x.a).length; if (v) L.splice(v, 0, { type: "fast", prompt: "Who was the fastest?", q: 0, steps }); return L; };
 const secs = ms => (ms / 1000).toFixed(1) + " s";
@@ -529,7 +598,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Trolley with a picture, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "New activities, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -572,10 +641,10 @@ async function runHost(store) {
     const t = typeSel.value;
     if (TYPES[t].quiz) {
       const L = promptIn.value.split("\n").map(x => x.trim()).filter(Boolean);
-      const act = { id, type: t, template: null, prompt: (t === "quiz" ? "Quiz: " : "Which V? ") + TYPES[t].quiz.length + " questions", steps: TYPES[t].quiz.map((x, i) => ({ ...x, prompt: L[i] || x.prompt })), open: true, ts: Date.now(), ...tag() };
+      const act = { id, type: t, template: null, prompt: (TYPES[t].title ? TYPES[t].title + " " : "Quiz: ") + TYPES[t].quiz.length + " questions", steps: TYPES[t].quiz.map((x, i) => ({ ...x, prompt: L[i] || x.prompt })), open: true, ts: Date.now(), ...tag() };
       await store.set(`sessions/${code}/activities/${id}`, { type: t, prompt: act.prompt, steps: act.steps, ts: act.ts, ...tag() });
       await store.set(`sessions/${code}/current`, act);
-      openQuiz(act, 0); return;
+      (t === "mydata" ? openData(act) : openQuiz(act, 0)); return;
     }
     const act = { id, type: t, template: TYPES[t].template || null, prompt: promptIn.value.trim() || TYPES[t].prompt, open: true, ts: Date.now(), ...tag() };
     await store.set(`sessions/${code}/activities/${id}`, { type: act.type, prompt: act.prompt, ts: act.ts, ...tag() });
@@ -627,7 +696,8 @@ async function runHost(store) {
   function renderGrid() {
     const ids = new Set(responses.map(r => r.id));
     for (const [id, c] of cards) if (!ids.has(id)) { c.remove(); cards.delete(id); }
-    responses.forEach((r, i) => {
+    const secret = (activities[viewAct] || (current && current.id === viewAct ? current : {})).type === "mydata"; // the survey: only counts, never one answer
+    if (!secret) responses.forEach((r, i) => {
       let c = cards.get(r.id);
       if (!c) {
         c = el("div", { class: "card", onclick: () => openStage(visible().findIndex(x => x.id === r.id)) });
@@ -642,7 +712,7 @@ async function runHost(store) {
       c.querySelector(".x").textContent = r.hidden ? "Show" : "Hide";
       if (grid.children[i] !== c) grid.insertBefore(c, grid.children[i] || null);
     });
-    countEl.textContent = responses.filter(r => !r.hidden).length;
+    countEl.textContent = secret ? new Set(responses.map(r => r.uid)).size : responses.filter(r => !r.hidden).length;
     emptyEl.classList.toggle("hide", responses.length > 0);
   }
   const visible = () => responses.filter(r => !r.hidden);
@@ -669,6 +739,8 @@ async function runHost(store) {
     if (a.type === "pick") return drawBars(a, list, body);
     if (a.type === "fast") return drawFast(a, list, body);
     if (a.type === "enjoy") return drawEnjoy(list, body);
+    if (a.type === "free") return drawFree(a, list, body);
+    if (a.type === "form") return drawScale(a, list, body);
     if (a.type === "age") return drawAges(list.map(r => +r.text).filter(x => x >= 15 && x <= 75), body);
     const C = {};
     list.forEach(r => { const k = (r.text || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, "") || (r.text || "").trim(); if (k) C[k] = (C[k] || 0) + 1; });
@@ -677,6 +749,38 @@ async function runHost(store) {
   function drawBars(a, list, body) {
     const n = Object.values(a.opts).map(o => [o, list.filter(r => r.text === o).length]), mx = Math.max(1, ...n.map(x => x[1]));
     body.append(el("div", { class: "bars" }, n.map(([o, c]) => el("div", { class: a.a ? (o === a.a ? "ok" : "no") : "" }, el("span", {}, (o === a.a ? "✓ " : "") + o), el("i", {}, el("u", { style: `width:${c / mx * 100}%` })), el("b", {}, c)))));
+    if (a.say) body.append(el("div", { class: "wnote" }, a.say));
+  }
+  /* one column, many spellings: exactly as typed, then cleaned by the machine, then merged by hand */
+  function drawFree(a, list, body) {
+    const S = FREE[a.aid + "_" + a.q] = FREE[a.aid + "_" + a.q] || { clean: false, to: {} }, raw = t => String(t || ""), tidy = t => raw(t).toLowerCase().replace(/[.,'’]/g, "").replace(/\s+/g, " ").trim();
+    let pick = null; const box = el("div", { class: "spl" }), h = el("div", { class: "splh" }), btn = el("button", { class: "primary", onclick: () => { S.clean = !S.clean; S.to = {}; pick = null; paint(); } }), undo = el("button", { onclick: () => { S.to = {}; pick = null; paint(); } }, "Undo my merges"), msg = el("div", { class: "wnote" });
+    const paint = () => {
+      const C = {}; list.forEach(r => { let k = S.clean ? tidy(r.text) : raw(r.text); for (let i = 0; S.to[k] && i < 99; i++) k = S.to[k]; const c = C[k] = C[k] || { n: 0, as: {} }; c.n++; c.as[raw(r.text)] = (c.as[raw(r.text)] || 0) + 1; });
+      const L = Object.entries(C).sort((x, y) => y[1].n - x[1].n), show = ([k, c]) => S.clean ? (Object.entries(c.as).sort((x, y) => y[1] - x[1]).find(([t]) => tidy(t) === k) || [k])[0].trim() : k;
+      h.replaceChildren(el("b", {}, "1"), " " + (a.noun || "answer") + ", ", el("b", { style: L.length > 1 ? "color:#ff9f9f" : "color:#7be0a0" }, L.length), L.length === 1 ? " spelling" : " spellings");
+      box.style.fontSize = `min(${L.length > 40 ? 1.5 : L.length > 24 ? 1.9 : L.length > 12 ? 2.4 : 3}vw, ${L.length > 40 ? 2.9 : L.length > 24 ? 3.6 : L.length > 12 ? 4.6 : 6}vh)`;
+      box.replaceChildren(...L.map(e => { const [k, c] = e, t = show(e), end = S.clean ? "" : (t.match(/\s+$/) || [""])[0]; return el("button", { class: pick === k ? "on" : "", onclick: () => { if (pick === null) pick = k; else { if (pick !== k) S.to[pick] = k; pick = null; } paint(); } }, end ? t.slice(0, -end.length) : t, end ? el("u", {}, "␣".repeat(end.length)) : null, el("small", {}, "×" + c.n)); }));
+      btn.textContent = S.clean ? "Show the mess again" : "🧹 Clean it"; undo.classList.toggle("hide", !Object.keys(S.to).length);
+      msg.textContent = pick !== null ? "Now click the spelling it belongs to." : L.length === 1 ? "One spelling. Now you can count." : S.clean ? "Capitals, spaces and dots are fixed. The rest needs you: click one, then where it belongs." : "To a computer, every one of these is different.";
+      if (box.isConnected) for (let z = parseFloat(getComputedStyle(box).fontSize); z > 11 && box.scrollHeight > box.clientHeight + 1; z *= .94) box.style.fontSize = z + "px";
+    };
+    body.append(h, box, msg, el("div", { class: "splb" }, btn, undo)); paint();
+  }
+  /* four scales: which summary is allowed. A forbidden one gets a silly answer. */
+  function drawScale(a, list, body) {
+    const O = a.opts ? Object.values(a.opts) : null, mins = t => { const m = /^(\d\d):(\d\d)$/.exec(t); return m ? +m[1] * 60 + +m[2] : NaN; }, clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m) % 60).padStart(2, "0")} ${m % 1440 < 720 ? "am" : "pm"}`;
+    const v = list.map(r => O ? O.indexOf(r.text) + 1 : a.kind === "time" ? mins(r.text) : numOf(r.text)).filter(x => O ? x > 0 : x >= 0).sort((x, y) => x - y), n = v.length; if (!n) { body.append(el("div", { class: "resq" }, "No answers yet")); return; }
+    const avg = v.reduce((x, y) => x + y, 0) / n, mid = n % 2 ? v[n >> 1] : (v[n / 2 - 1] + v[n / 2]) / 2, B = {}; v.forEach(x => { const k = a.kind === "time" ? Math.floor(x / 60) : x; B[k] = (B[k] || 0) + 1; });
+    const ks = Object.keys(B).map(Number), lo = O ? 1 : Math.min(...ks), hi = O ? O.length : Math.max(...ks), K = hi - lo > 23 ? ks.sort((x, y) => x - y) : Array.from({ length: hi - lo + 1 }, (_, i) => lo + i), mx = Math.max(...Object.values(B)), name = k => O ? O[k - 1] : a.kind === "time" ? clock(k * 60).replace(":00", "") : String(k), top = K.filter(k => B[k] === mx).map(name).join(" and ");
+    const near = x => { if (!O) return ""; const f = Math.floor(x), c = Math.ceil(x); return f === c ? `exactly ${O[f - 1]}` : `between ${O[f - 1]} and ${O[c - 1]}`; }, midO = O && (Number.isInteger(mid) ? O[mid - 1] : near(mid)), f1 = x => x.toFixed(1);
+    const R = { // [allowed, what the screen says]
+      nominal: [[1, `Most common: ${top}, ${mx} of ${n}.`], [0, `The middle drink is ${midO}. The middle of what?`], [0, `Average drink: ${f1(avg)}, ${near(avg)}.`], [0, "Is juice twice as much as chaya?"]],
+      ordinal: [[1, `Most common: ${top}, ${mx} of ${n}.`], [1, `The middle student says: ${midO}. Spice has an order.`], [0, `Average spice: ${f1(avg)}, ${near(avg)}. How far apart are those two?`], [0, "Is Kerala twice as hot as Medium? Nobody measured."]],
+      interval: [[1, `Most common hour: ${top}, ${mx} of ${n}.`], [1, `Half of you were up by ${clock(mid)}.`], [1, `Average wake-up time: ${clock(avg)}.`], [0, "Is 10 o'clock twice as late as 5 o'clock? The clock has no real zero."]],
+      ratio: [[1, `Most common: ${top} ${top === "1" ? "cup" : "cups"}, ${mx} of ${n}.`], [1, `The middle student had ${mid} ${mid === 1 ? "cup" : "cups"}.`], [1, `Average: ${f1(avg)} cups.`], [1, "Yes. 4 cups is twice 2 cups, because 0 cups means no cups."]] }[a.scale] || [];
+    const say = el("div", { class: "wnote scs" }, "Which of these can we use?"), bs = ["Count", "Middle", "Average", "Twice as much?"].map((t, i) => el("button", { onclick: () => { bs.forEach(x => x.classList.remove("cur")); bs[i].classList.add("cur", R[i][0] ? "yes" : "nope"); bs[i].textContent = (R[i][0] ? "✓ " : "✗ ") + t; say.textContent = (R[i][0] ? "" : "🙃 ") + R[i][1]; } }, t));
+    body.append(el("div", { class: "agec" }, el("div", { class: "agep" }, el("div", { class: "agebars" }, K.map(k => el("div", {}, B[k] ? el("em", {}, B[k]) : null, el("i", { style: `height:calc((100% - 3rem) * ${(B[k] || 0) / mx})` }))))), el("div", { class: "agel" }, K.map(k => el("span", {}, name(k))))), say, R.length ? el("div", { class: "scb" }, bs) : null);
   }
   function drawFast(a, list, body) {
     const L = ranking(a.steps, list), n = a.steps.filter(x => x.a).length;
@@ -726,9 +830,32 @@ async function runHost(store) {
   /* ---- quiz: every phone goes at its own pace; the teacher shows the results question by question.
           Screen 0 is the QR code with live counts, screens 1 to 3 are the results. ---- */
   let quizUp = null;
+  /* the class survey. This page shows only how many have answered; the answers go into a CSV file on this computer. */
+  let dataUp = null;
+  function surveyCsv(steps, all) {
+    const P = {}; all.forEach(r => { if (r.q) (P[r.uid] = P[r.uid] || {})[r.q] = r.text; });
+    const ok = (s, t) => { if (s.kind === "num") { const x = numOf(t); return x >= s.min && x <= s.max ? String(x) : ""; } return Object.values(s.opts).includes(t) ? t : ""; };
+    const rows = shuffled(Object.values(P).map(p => steps.map((s, i) => ok(s, p[i + 1]))).filter(r => r.some(Boolean)));
+    return { n: rows.length, text: [["Student", ...steps.map(s => s.col)], ...rows.map((r, i) => [i + 1, ...r])].map(r => r.join(",")).join("\r\n") + "\r\n" };
+  }
+  function openData(act) {
+    if (dataUp) dataUp();
+    const steps = stepsOf(act), live = () => !!current && current.id === act.id && current.open; let all = [];
+    const pos = el("b", { style: "color:#fff" }), started = el("b", {}, 0), done = el("b", {}, 0), qr = el("div", {}), msg = el("div", { class: "wnote", style: "text-align:left" }, "");
+    const get = el("button", { class: "primary csv", onclick: () => { const c = surveyCsv(steps, all); if (!c.n) { msg.textContent = "No answers yet."; return; } const u = URL.createObjectURL(new Blob([c.text], { type: "text/csv;charset=utf-8" })), a = el("a", { href: u, download: "our_class.csv" }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); msg.textContent = `our_class.csv saved with ${c.n} ${c.n === 1 ? "student" : "students"}. It is in your Downloads folder.`; } }, "⬇ Download CSV");
+    const stop = el("button", { onclick: async () => { await store.update(`sessions/${code}/current`, { open: false }); } }, "Stop answers");
+    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), stop, el("button", { onclick: () => close() }, "Close (Esc)")), el("div", { class: "resq" }, "Our class in numbers"),
+      el("div", { class: "qz", style: "flex:1;min-height:0" }, el("div", { class: "qzl" }, el("div", {}, started, el("span", {}, "started")), el("div", {}, done, el("span", {}, "finished")), get, msg), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Six quick questions. No names."))));
+    const draw = () => { pos.textContent = live() ? "Open" : "Closed"; stop.classList.toggle("hide", !live()); started.textContent = new Set(all.map(r => r.uid)).size; done.textContent = new Set(all.filter(r => r.q === steps.length).map(r => r.uid)).size; };
+    const key = e => { if (e.key === "Escape") close(); }; let off = null, offCur = null;
+    function close() { off && off(); offCur && offCur(); ov.remove(); document.removeEventListener("keydown", key); dataUp = null; }
+    dataUp = close; document.addEventListener("keydown", key); document.body.append(ov); makeQR(qr, joinUrl(code), 500); draw();
+    off = store.on(`sessions/${code}/responses/${act.id}`, v => { all = sortResp(v).filter(r => !r.hidden); draw(); });
+    offCur = store.on(`sessions/${code}/current`, v => { current = v; draw(); });
+  }
   function openQuiz(act, start) {
     if (quizUp) quizUp();
-    const steps = stepsOf(act), scr = screensOf(steps), n = scr.length, fastQ = n > steps.length;
+    const steps = stepsOf(act), scr = screensOf(steps), n = scr.length, fastQ = n > steps.length, title = (TYPES[act.type] || {}).title || "Which V?";
     let k = Math.max(0, Math.min(start, n)), all = [], last = null;
     const live = () => !!current && current.id === act.id && current.open;
     const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { style: "flex:1;min-height:0;display:flex;flex-direction:column" });
@@ -742,12 +869,12 @@ async function runHost(store) {
       const key = k + "|" + (k ? list.map(r => r.id + r.text).join("|") : ""); if (!force && key === last && k) return;
       const fresh = force || key !== last; last = key;
       if (k) {
-        head.textContent = scr[k - 1].prompt;
+        head.textContent = scr[k - 1].prompt + (scr[k - 1].vals ? ": " + scr[k - 1].vals : "");
         const r = el("div", { class: "res" }); body.replaceChildren(r);
-        if (list.length) drawAnswers(scr[k - 1], list, r); else r.append(el("div", { class: "resq" }, "No answers yet")); return;
+        if (list.length) drawAnswers({ ...scr[k - 1], aid: act.id }, list, r); else r.append(el("div", { class: "resq" }, "No answers yet")); return;
       }
       if (fresh) {
-        head.textContent = live() ? (fastQ ? "Which V? The fastest right answers win" : "Scan and answer all " + n + " questions") : "This quiz is closed";
+        head.textContent = live() ? (fastQ ? `${title} The fastest right answers win` : "Scan and answer all " + n + " questions") : "This quiz is closed";
         const qr = el("div", {});
         body.replaceChildren(el("div", { class: "qz" }, el("div", { class: "qzl" }, (fastQ ? ["playing", "finished"] : steps.map(s => s.prompt)).map(s => el("div", {}, el("b", {}, 0), el("span", {}, s)))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, fastQ ? "Your time starts when you press Start" : "Go at your own pace"))));
         makeQR(qr, joinUrl(code), 500);
@@ -955,12 +1082,12 @@ async function runHost(store) {
   let gameUp = null;
   function openGame(act, start) {
     if (gameUp) gameUp();
-    const T = act.type, G = GAMES[T], VIEWS = { line: ["all", "real"], ten: ["spread", "best"], lonely: ["grid", "win"], cat: ["wall", "vote", "best"], alone: ["stand"], trolley: ["split", "play"] }[T], S = [{}];
-    for (let r = 1; r <= G.rounds; r++) { if (T === "cat") S.push({ r, ready: true }); S.push({ r, ask: true }); VIEWS.forEach(v => S.push({ r, v })); if (T === "cat" && r === 1) ["google", "mean", "twin"].forEach(v => S.push({ r, v })); }
+    const T = act.type, G = GAMES[T], VIEWS = { line: ["all", "real"], ten: ["spread", "best"], lonely: ["grid", "win"], cat: ["wall", "vote", "best"], alone: ["stand"], trolley: ["split", "play"], kerala: ["wall", "vote", "best"], caption: ["wall", "vote", "best"], price: ["guess", "real$", "near"], race: ["found"] }[T], S = [{}], D = DRAWS.includes(T), VT = VOTES.includes(T), entry = x => VT && (D ? !!x.img : !!x.cap);
+    for (let r = 1; r <= G.rounds; r++) { if (VT) S.push({ r, ready: true }); S.push({ r, ask: true }); VIEWS.forEach(v => S.push({ r, v })); if (T === "cat" && r === 1) ["google", "mean", "twin"].forEach(v => S.push({ r, v })); }
     if (T === "line" || T === "alone" || T === "trolley") S.push({ end: true });
     let all = [], done = String((current && current.id === act.id && current.done) || act.done || ""), big = null, goAt = 0, tick = 0, closed = false, job = 0;
     const kept = (current && current.id === act.id && current) || act, fin = Object.fromEntries(Object.entries(kept.fin || {}).map(([r, L]) => [r.slice(1), Object.values(L)])); // the finalists of each round
-    let order = kept.order || shuffled(FUNNY.map((_, i) => i)).join(); const thing = r => r === 1 ? "A cat" : FUNNY[order.split(",")[r - 2]];
+    let order = kept.order || shuffled(FUNNY.map((_, i) => i)).join(); const thing = r => T === "kerala" ? "The map of Kerala" : T === "caption" ? `Picture ${r}` : r === 1 ? "A cat" : FUNNY[order.split(",")[r - 2]];
     const live = () => !!current && current.id === act.id && current.open, isDone = r => done.includes(String(r));
     const at = r => S.findIndex(x => x.r === r && (isDone(r) ? x.v : !x.v)); let k = start ? at(Math.min(start, G.rounds)) : 0;
     const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { class: "res" });
@@ -969,16 +1096,17 @@ async function runHost(store) {
     const of = r => { const P = {}; all.forEach(x => { if (x.q === r) P[x.uid] = x; }); return Object.values(P); };
     const people = () => new Set(all.map(x => x.uid)).size, nm = x => x.name || "No name", plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
     const svg = x => { const d = el("div", { class: "psv", style: "flex:1;width:100%" }); d.innerHTML = x; return d; }, note = t => el("div", { class: "wnote" }, t || ""), none = t => body.append(el("div", { class: "resq" }, t));
-    const left = () => Math.max(0, Math.ceil((goAt + CAT_S * 1000 - Date.now()) / 1000)), running = () => !!goAt && S[k].ask && left() > 0;
+    const left = () => Math.max(0, Math.ceil((goAt + G.secs * 1000 - Date.now()) / 1000)), running = () => !!goAt && S[k].ask && left() > 0;
     async function save(v) {
       if (!live()) return; current = { ...current, ...v };
-      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, T === "cat" ? { done, order, fin: finOut() } : { done }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
+      try { await store.update(`sessions/${code}/current`, v); await store.update(`sessions/${code}/activities/${act.id}`, VT ? { done, order, fin: finOut() } : { done }); } catch (e) { console.error(e); pos.textContent = "Not sent to the phones. Check the internet."; }
     }
     const finOut = () => Object.fromEntries(Object.entries(fin).filter(([, L]) => L.length).map(([r, L]) => ["r" + r, L]));
+    const first = r => of(r).sort((a, b) => a.id < b.id ? -1 : 1); // ids carry the time of the database, so a wrong clock on a computer gives no advantage
     const podium = (L, big, small) => el("div", { class: "fast" }, L.slice(0, 5).map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, nm(p)), el("small", {}, small ? small(p) : ""), el("b", {}, big(p)))));
 
     function finalists(r) { // chosen on the wall; fewer than two chosen: four at random are added
-      const L = of(r).filter(x => x.img), F = (fin[r] || []).map(id => L.find(x => x.id === id)).filter(Boolean); if (F.length < 2 && live() && S[k].v === "vote" && !of(100 + r).length) F.push(...shuffled(L.filter(x => !F.includes(x))).slice(0, 4 - F.length)); fin[r] = F.map(x => x.id); return F;
+      const L = of(r).filter(entry), F = (fin[r] || []).map(id => L.find(x => x.id === id)).filter(Boolean); if (F.length < 2 && live() && S[k].v === "vote" && !of(100 + r).length) F.push(...shuffled(L.filter(x => !F.includes(x))).slice(0, 4 - F.length)); fin[r] = F.map(x => x.id); return F;
     }
     /* the lowest number picked once; tells the phones too */
     function lonely(r) { const C = {}; of(r).forEach(x => { (C[+x.text] = C[+x.text] || []).push(x); }); const n = Object.keys(C).map(Number).filter(i => C[i].length === 1).sort((a, b) => a - b)[0]; return { C, n, who: n ? C[n][0] : null }; }
@@ -992,7 +1120,7 @@ async function runHost(store) {
     function tell(x) { // what the phones need to know about a finished round
       if (T === "lonely" && x.v) { const { C, n, who } = lonely(x.r); return { low: n || 0, win: who ? who.uid : "", cnt: Object.fromEntries(Object.entries(C).map(([i, L]) => ["n" + i, L.length])) }; }
       if (T === "alone" && (x.v || x.end)) { const s = standing(x.end ? G.rounds : x.r); return { out: s.out, same: s.same }; }
-      if (T === "cat") return { thing: x.r ? thing(x.r) : "", order, fin: finOut(), n: x.v === "vote" ? finalists(x.r).length : 0 };
+      if (VT) return { thing: x.r ? thing(x.r) : "", order, fin: finOut(), n: x.v === "vote" ? finalists(x.r).length : 0 };
       return {};
     }
     const V = {
@@ -1021,9 +1149,9 @@ async function runHost(store) {
         body.append(svg(`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${s}</svg>`), el("div", { class: "gst" }, el("span", {}, plural(n, "student", "students")), el("span", { style: "color:#ffd27a" }, "Average"), el("span", {}, "Spread (SD)"), P.length ? st("Round " + (r - 1), P) : null, st("Round " + r, A)));
       },
       best(r) {
-        if (T === "cat") {
-          const F = finalists(r), N = F.map((_, i) => of(100 + r).filter(x => x.text === "ABCDEF"[i]).length), mx = Math.max(0, ...N), W = F.filter((_, i) => mx && N[i] === mx); head.textContent = !F.length ? thing(r) : !mx ? "Nobody voted" : W.length > 1 ? "🏆 It is a tie!" : `🏆 ${nm(W[0])}`; if (!F.length) return none("No drawings yet");
-          return body.append(el("div", { class: "fin" }, F.map((x, i) => el("figure", { class: mx && N[i] === mx ? "won" : "" }, el("button", { onclick: () => zoom(x) }, el("img", { src: x.img, alt: "" })), el("figcaption", {}, nm(x), el("b", {}, plural(N[i], "vote", "votes")))))));
+        if (VT) {
+          const F = finalists(r), N = F.map((_, i) => of(100 + r).filter(x => x.text === "ABCDEF"[i]).length), mx = Math.max(0, ...N), W = F.filter((_, i) => mx && N[i] === mx); head.textContent = !F.length ? thing(r) : !mx ? "Nobody voted" : W.length > 1 ? "🏆 It is a tie!" : `🏆 ${nm(W[0])}`; if (!F.length) return none(`No ${G.word} yet`);
+          return body.append(el("div", { class: "fin" }, F.map((x, i) => el("figure", { class: mx && N[i] === mx ? "won" : "" }, el("button", { onclick: () => zoom(x) }, shot(x)), el("figcaption", {}, nm(x), el("b", {}, plural(N[i], "vote", "votes")))))));
         }
         const L = of(r).map(x => ({ ...x, off: Math.abs(x.ms - 10000) })).sort((a, b) => a.off - b.off); head.textContent = "Closest to 10 seconds"; if (!L.length) return none("Nobody has stopped yet");
         const far = L.at(-1); body.append(podium(L, p => (p.ms / 1000).toFixed(2) + " s"), note(L.length > 5 ? `And one of us stopped at ${(far.ms / 1000).toFixed(1)} s.` : ""));
@@ -1037,13 +1165,13 @@ async function runHost(store) {
         const lost = Object.keys(C).map(Number).filter(i => i < n).sort((a, b) => a - b); body.append(el("div", { class: "enj" }, el("b", { style: "color:#ffd27a" }, n), el("span", {}, "🍫 " + nm(who)), el("small", { style: "color:#ddd" }, lost.length ? `Lower but not lonely: ${lost.slice(0, 8).join(", ")}${lost.length > 8 ? " …" : ""}` : "")));
       },
       wall(r) {
-        head.textContent = thing(r); const L = of(r).filter(x => x.img); if (!L.length) return none("No drawings yet"); fin[r] = (fin[r] || []).filter(id => L.some(x => x.id === id));
-        const T = L.map(x => { const n = el("div", { class: "fcat" + (fin[r].includes(x.id) ? " on" : "") }, el("button", { "aria-label": "Finalist: " + nm(x), onclick: () => { const F = fin[r], i = F.indexOf(x.id); if (i >= 0) F.splice(i, 1); else if (F.length < 6) F.push(x.id); n.classList.toggle("on", F.includes(x.id)); say(); } }, el("img", { src: x.img, alt: "" })), el("button", { class: "mag", "aria-label": "Bigger", onclick: () => zoom(x) }, "🔍")); return { n }; });
-        const say = () => { msg.textContent = fin[r].length ? `${plural(fin[r].length, "finalist", "finalists")} chosen${fin[r].length === 1 ? ". One more, please" : fin[r].length === 6 ? ". That is the limit" : ""}` : "Click the finalists, 2 to 6. Or press Vote for a random four."; }, msg = note(""); tiles(T, 4 / 3); body.append(msg); say();
+        head.textContent = thing(r); const L = of(r).filter(entry); if (!L.length) return none(`No ${G.word} yet`); fin[r] = (fin[r] || []).filter(id => L.some(x => x.id === id));
+        const T = L.map(x => { const n = el("div", { class: "fcat" + (fin[r].includes(x.id) ? " on" : "") }, el("button", { "aria-label": "Finalist: " + nm(x), onclick: () => { const F = fin[r], i = F.indexOf(x.id); if (i >= 0) F.splice(i, 1); else if (F.length < 6) F.push(x.id); n.classList.toggle("on", F.includes(x.id)); say(); } }, D ? shot(x) : el("div", { class: "capt" }, x.cap)), el("button", { class: "mag", "aria-label": "Bigger", onclick: () => zoom(x) }, "🔍")); return { n }; });
+        const say = () => { msg.textContent = fin[r].length ? `${plural(fin[r].length, "finalist", "finalists")} chosen${fin[r].length === 1 ? ". One more, please" : fin[r].length === 6 ? ". That is the limit" : ""}` : "Click the finalists, 2 to 6. Or press Vote for a random four."; }, msg = note(""); tiles(T, D ? 4 / 3 : .42); body.append(msg); if (!D) body.querySelectorAll(".fcat .capt").forEach(c => { for (let z = parseFloat(getComputedStyle(c).fontSize); z > 8 && c.scrollHeight > c.clientHeight + 1; z *= .94) c.style.fontSize = z + "px"; }); say();
       },
       vote(r) {
-        const F = finalists(r); head.textContent = "Vote on your phone"; if (!F.length) return none("No drawings yet");
-        body.append(el("div", { class: "fin" }, F.map((x, i) => el("figure", {}, el("button", { onclick: () => zoom(x) }, el("img", { src: x.img, alt: "" })), el("figcaption", {}, "ABCDEF"[i])))), el("div", { class: "wnote gvt" }, ""));
+        const F = finalists(r); head.textContent = "Vote on your phone"; if (!F.length) return none(`No ${G.word} yet`);
+        body.append(el("div", { class: "fin" }, F.map((x, i) => el("figure", {}, el("button", { onclick: () => zoom(x) }, shot(x)), el("figcaption", {}, "ABCDEF"[i])))), el("div", { class: "wnote gvt" }, ""));
       },
       google() { head.textContent = "Cats by strangers from all over the world"; tiles(CATS().slice(0, 60).map(c => ({ n: catPic(c) })), 1); body.append(note("The same ears, the same whiskers."), credit()); },
       async mean(r) {
@@ -1066,6 +1194,23 @@ async function runHost(store) {
         const Q = TROLLEY[r - 1], A = of(r), N = Q.o.map(o => A.filter(x => x.text === o).length), i = N[0] > N[1] ? 0 : 1; if (!A.length) { head.textContent = Q.q; return none("No votes yet"); }
         head.textContent = N[0] === N[1] ? "It is a tie, so nobody acts" : `Most of you: ${Q.o[i].toLowerCase()}`; const pic = r === 3 ? trolleyPic() : null, t = note(pic ? "😄 Just kidding! The trolley stopped. Everybody is safe." : Q.end[i]); t.classList.add("tend"); body.append(svg(trolleySvg(r, i, pic)), t);
       },
+      guess(r) { V.dots(r, false); },
+      real$(r) { V.dots(r, true); },
+      dots(r, real) {
+        const Q = ROOMS[r - 1], A = of(r).map(x => +x.text).filter(x => x > 0).sort((a, b) => a - b), n = A.length, W = 1200, H = 430, $ = v => "$" + Math.round(v).toLocaleString("en-US"); head.textContent = real ? `The real price: ${$(Q.v)} a night` : Q.h; if (!n && !real) return none("No guesses yet");
+        const avg = n ? A.reduce((s, v) => s + v, 0) / n : 0, h = n >> 1, med = n ? n % 2 ? A[h] : (A[h - 1] + A[h]) / 2 : 0, cap = n ? Math.max(A[Math.floor((n - 1) * .95)], avg, 100) : 100, top0 = Math.max(cap, real ? Q.v : 0) * 1.05, st = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].find(x => top0 / x <= 8) || top0, hi = Math.ceil(top0 / st) * st, X = v => 50 + Math.min(v, hi) / hi * 1100;
+        const N = 44, bins = {}; A.forEach(v => { const b = Math.min(N - 1, Math.floor(v / hi * N)); (bins[b] = bins[b] || []).push(v); }); const mx = Math.max(1, ...Object.values(bins).map(b => b.length)), R = Math.min(12, (H - 150) / mx / 2);
+        let g = `<path d="M40 ${H - 50}H1160" stroke="#888" stroke-width="3"/>`; for (let v = 0; v <= hi; v += st) g += `<text x="${X(v)}" y="${H - 10}" fill="#ddd" font-size="28" text-anchor="middle">${$(v)}${v === hi && A[n - 1] > hi ? "+" : ""}</text>`;
+        Object.entries(bins).forEach(([b, L]) => L.forEach((_, i) => { g += `<circle class="pop" style="animation-delay:${real ? 0 : b * 40 + i * 30}ms" cx="${50 + (+b + .5) / N * 1100}" cy="${H - 54 - R - i * R * 2}" r="${Math.max(1, R - .8)}" fill="#8fb4ff"/>`; }));
+        const line = (v, c, y, d) => `<path d="M${X(v)} ${H - 50}V${y + 8}" stroke="${c}" stroke-width="5"${d ? ` stroke-dasharray="${d}"` : ""}/>`; if (n) g += line(avg, "#ffd27a", 60, "10 8") + line(med, "#ff9f9f", 60, "3 7"); if (real) g += line(Q.v, "#7be0a0", 48) + `<text x="${Math.max(110, Math.min(1090, X(Q.v)))}" y="40" fill="#7be0a0" font-size="36" font-weight="800" text-anchor="middle">${$(Q.v)}</text>`;
+        body.append(svg(`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${g}</svg>`), el("div", { class: "gkey" }, n ? el("span", { style: "color:#ffd27a" }, `Average guess ${$(avg)}`) : null, n ? el("span", { style: "color:#ff9f9f" }, `Median guess ${$(med)}`) : null, real ? el("span", { style: "color:#7be0a0" }, `Real price ${$(Q.v)}`) : null), note(real ? Q.end : Q.n));
+      },
+      near(r) {
+        const Q = ROOMS[r - 1], L = of(r).filter(x => +x.text > 0).map(x => ({ ...x, off: Math.abs(x.text - Q.v) })).sort((a, b) => a.off - b.off); head.textContent = `Closest to $${Q.v.toLocaleString("en-US")}`; if (!L.length) return none("No guesses yet"); body.append(podium(L.slice(0, 3), p => "$" + (+p.text).toLocaleString("en-US")), note(Q.end));
+      },
+      found(r) {
+        const Q = FINDS[r - 1], L = first(r); head.textContent = Q.h; body.append(el("div", { class: "fnd" }, el("b", {}, Q.a), L.length ? podium(L, () => "") : el("div", { class: "resq" }, "Nobody found it this time")), note(`${L.length} of ${people()} found it`));
+      },
       stand(r) {
         const { hist } = standing(r), [n, up] = hist.at(-1); head.textContent = "Does anyone share all your answers so far?"; if (!n) return none("No answers yet");
         body.append(el("div", { class: "gsd" }, el("div", {}, el("b", {}, up), el("span", {}, "still standing"), el("small", {}, `${n - up} of ${n} sat down. Nobody is like them.`)),
@@ -1078,19 +1223,32 @@ async function runHost(store) {
       const w = el("div", { class: "pwl" }); body.append(w); const W = w.clientWidth, H = w.clientHeight - 60; let c = 1; const fits = c => (W / c - 8) * ratio * Math.ceil(L.length / c) + 8 * Math.ceil(L.length / c) <= H; while (c < L.length && !fits(c)) c++;
       w.style.gridTemplateColumns = `repeat(${c}, ${Math.min(W / c - 8, (H - 8) / ratio)}px)`; w.append(...L.map(x => x.f ? el("button", { onclick: x.f }, x.n) : x.n));
     }
-    function zoom(x) { unzoom(); big = el("div", { class: "pzm", onclick: () => unzoom() }, el("img", { src: x.img, alt: "" }), el("div", {}, el("b", {}, nm(x)), el("button", { onclick: e => { e.stopPropagation(); unzoom(); store.update(`sessions/${code}/responses/${act.id}/${x.id}`, { hidden: true }); } }, "Hide this one"))); ov.append(big); }
+    function zoom(x) { unzoom(); big = el("div", { class: "pzm", onclick: () => unzoom() }, bigShot(x), el("div", {}, el("b", {}, nm(x)), laid(), el("button", { onclick: e => { e.stopPropagation(); unzoom(); store.update(`sessions/${code}/responses/${act.id}/${x.id}`, { hidden: true }); } }, "Hide this one"))); ov.append(big); }
     function unzoom() { if (!big) return false; big.remove(); big = null; if (seq) { seq = null; draw(); } return true; }
+    /* one entry as a picture, or as a caption under the picture everybody saw */
+    const shot = x => D ? el("img", { src: x.img, alt: "" }) : el("div", { class: "capt" }, x.cap);
+    let lay = false; // the real outline on top of the drawing, fitted to the size and place of what was drawn
+    const laid = () => T !== "kerala" ? null : el("button", { onclick: e => { e.stopPropagation(); lay = !lay; e.currentTarget.textContent = lay ? "Take the real map off" : "Lay the real map on it"; big.querySelector(".lay").classList.toggle("hide", !lay); } }, lay ? "Take the real map off" : "Lay the real map on it");
+    function bigShot(x) {
+      if (T === "caption") return el("div", { class: "capb" }, el("img", { src: CAPS[x.q - 1].src, alt: "" }), el("b", {}, x.cap));
+      if (T !== "kerala") return el("img", { src: x.img, alt: "" });
+      const o = el("div", { class: "lay" + (lay ? "" : " hide") }); const im = el("img", { src: x.img, alt: "", onload: () => {
+        const c = el("canvas", { width: 150, height: 200 }), g = c.getContext("2d"); g.drawImage(im, 0, 0, 150, 200); const p = g.getImageData(0, 0, 150, 200).data; let a = 150, b = 200, d = 0, e = 0; for (let i = 0; i < 30000; i++) if (p[i * 4] < 200 || p[i * 4 + 1] < 200 || p[i * 4 + 2] < 200) { const u = i % 150, v = Math.floor(i / 150); a = Math.min(a, u); d = Math.max(d, u); b = Math.min(b, v); e = Math.max(e, v); }
+        if (d <= a) { a = 30; d = 120; b = 20; e = 180; } const z = Math.max(.5, Math.min(1.9, (e - b) / 100)), X = Math.max(2, Math.min(148 - 55.3 * z, (a + d) / 2 - 27.65 * z)), Y = Math.max(2, Math.min(198 - 100 * z, (b + e) / 2 - 50 * z));
+        o.innerHTML = `<svg viewBox="0 0 150 200"><path transform="translate(${X} ${Y}) scale(${z})" d="${KERALA}" fill="#1f8a4c33" stroke="#1f8a4c" stroke-width="${1.6 / z}" stroke-linejoin="round"/></svg>`; } });
+      return el("div", { class: "layb" }, im, o, el("small", {}, "Real outline: mapsvg.com, CC BY 4.0"));
+    }
     /* the drawings of this round one at a time, big; arrows move, Esc goes back to the wall */
     let seq = null;
     function one(step) {
-      const r = S[k].r, L = of(r).filter(x => x.img); if (!L.length) return; const was = seq ? L.findIndex(x => x.id === seq.id) : 0, i = Math.max(0, Math.min(L.length - 1, was < 0 ? seq.i : was + step)), x = L[i], F = fin[r] = fin[r] || [];
+      const r = S[k].r, L = of(r).filter(entry); if (!L.length) return; const was = seq ? L.findIndex(x => x.id === seq.id) : 0, i = Math.max(0, Math.min(L.length - 1, was < 0 ? seq.i : was + step)), x = L[i], F = fin[r] = fin[r] || [];
       if (big) big.remove(); seq = { id: x.id, i };
       const star = el("button", { onclick: () => { const j = F.indexOf(x.id); if (j >= 0) F.splice(j, 1); else if (F.length < 6) F.push(x.id); mark(); } }), mark = () => { star.textContent = F.includes(x.id) ? "⭐ Finalist" : F.length < 6 ? "☆ Make finalist" : "6 finalists already"; star.classList.toggle("on", F.includes(x.id)); }; mark();
       const hide = async () => { const id = x.id; if (L.length < 2) unzoom(); try { await store.update(`sessions/${code}/responses/${act.id}/${id}`, { hidden: true }); if (seq && seq.id === id) one(0); } catch (e) { console.error(e); alert("Could not hide it. Check the internet."); } };
       const nav = (t, l, off, d) => { const b = el("button", { class: "nav", "aria-label": l, onclick: () => one(d) }, t); b.disabled = off; return b; };
-      big = el("div", { class: "pzm seq" }, nav("◀", "Previous drawing", !i, -1), el("img", { src: x.img, alt: "" }),
-        el("div", {}, el("small", {}, `${i + 1} of ${L.length}`), el("b", {}, nm(x)), live() ? star : null, el("button", { onclick: hide }, "Hide this one"), el("button", { onclick: () => unzoom() }, "All drawings")),
-        nav("▶", "Next drawing", i === L.length - 1, 1)); ov.append(big);
+      big = el("div", { class: "pzm seq" }, nav("◀", D ? "Previous drawing" : "Previous caption", !i, -1), bigShot(x),
+        el("div", {}, el("small", {}, `${i + 1} of ${L.length}`), el("b", {}, nm(x)), live() ? star : null, laid(), el("button", { onclick: hide }, "Hide this one"), el("button", { onclick: () => unzoom() }, D ? "All drawings" : "All captions")),
+        nav("▶", D ? "Next drawing" : "Next caption", i === L.length - 1, 1)); ov.append(big);
     }
     function ending() {
       if (T === "trolley") {
@@ -1109,8 +1267,9 @@ async function runHost(store) {
     function count() {
       const x = S[k], c = x.r ? of(x.r).length : 0; if (!k) { const b = body.querySelector(".qzl b"); if (b) b.textContent = people(); }
       const of_ = T === "alone" && x.r > 1 ? standing(x.r - 1).hist.at(-1)[1] : people(), b = body.querySelector(".gin"); if (b) b.textContent = `${c} of ${of_}`;
+      const pl = body.querySelector(".plc"); if (pl) { const L = first(x.r).slice(0, 5); if (pl.childElementCount !== L.length) pl.replaceChildren(...L.map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, nm(p))))); }
       const vt = body.querySelector(".gvt"); if (vt) vt.textContent = `${of(100 + x.r).length} of ${people()} voted`;
-      pos.textContent = !k ? (live() ? "Open" : "Closed") : x.end ? "" : x.ask ? `${c} of ${of_} ${T === "ten" ? "have stopped" : G.word + " in"}` : G.rounds > 1 ? `${T === "alone" ? "Question" : T === "line" ? "Chart" : "Round"} ${x.r} of ${G.rounds}` : "";
+      pos.textContent = !k ? (live() ? "Open" : "Closed") : x.end ? "" : x.ask ? `${c} of ${of_} ${T === "race" ? "found it" : T === "ten" ? "have stopped" : G.word + " in"}` : G.rounds > 1 ? `${T === "alone" || T === "race" ? "Question" : T === "price" ? "Room" : T === "line" ? "Chart" : "Round"} ${x.r} of ${G.rounds}` : "";
     }
     function asking(x) {
       const box = (...k) => body.append(el("div", { class: "gask" }, ...k)), n = el("strong", { class: "gin" }, ""), sub = t => el("span", {}, t);
@@ -1119,13 +1278,16 @@ async function runHost(store) {
       else if (T === "lonely") { head.textContent = "Pick a number from 1 to 100"; box(el("b", {}, "🍫"), sub("The lowest number that nobody else picks wins."), n); }
       else if (T === "alone") { const q = ALONE[x.r - 1]; head.textContent = x.r === 1 ? "Everybody, stand up" : "Still standing? Answer on your phone"; box(el("b", { style: "font-size:min(6vw,11vh)" }, q.h), n); }
       else if (T === "trolley") { const Q = TROLLEY[x.r - 1]; const pic = x.r === 3 ? trolleyPic() : null; head.textContent = Q.h; body.append(svg(trolleySvg(x.r, null, pic)), note((pic ? "Pull: it heads for them. Do nothing: it heads for five strangers." : Q.n) + " Vote on your phone."), el("div", { class: "gkey" }, el("strong", { class: "gin", style: "color:#8fb4ff" }, ""))); }
-      else { head.textContent = "Draw: " + thing(x.r); box(el("b", { class: "gclk" }, goAt ? left() : CAT_S), n); }
+      else if (T === "price") { const Q = ROOMS[x.r - 1]; head.textContent = "How much for one night?"; box(el("b", { style: "font-size:min(6vw,11vh)" }, Q.h), sub(Q.n), sub("Type your guess in dollars"), n); }
+      else if (T === "race") { const Q = FINDS[x.r - 1]; head.textContent = Q.h; body.append(el("div", { class: "rac" }, el("div", { class: "gask" }, sub(Q.f), sub("Find it in Tableau, then type it on your phone or computer."), n), el("div", { class: "plc" }))); }
+      else if (T === "caption") { head.textContent = "Write a caption"; body.append(el("div", { class: "capq" }, el("img", { src: CAPS[x.r - 1].src, alt: "" }), el("div", { class: "gask" }, el("b", { class: "gclk" }, goAt ? left() : G.secs), n)), el("div", { class: "gsrc" }, CAPS[x.r - 1].c)); }
+      else { head.textContent = "Draw: " + thing(x.r); box(el("b", { class: "gclk" }, goAt ? left() : G.secs), n); }
     }
     function draw() {
       unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
-      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? (x.r === 1 ? "Now a harder one ▶" : "Now it gets personal ▶") : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(T === "cat" && x.v === "wall")); other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
+      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", kerala: "Show the maps ▶", caption: "Show the captions ▶", price: "Show the guesses ▶", race: "Show the answer ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", real$: "The real price ▶", near: "Who was closest? ▶", best: VT ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? (x.r === 1 ? "Now a harder one ▶" : "Now it gets personal ▶") : T === "line" ? "Next chart ▶" : T === "alone" || T === "race" ? "Next question ▶" : T === "price" ? "Next room ▶" : T === "caption" ? "Next picture ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(VT && x.v === "wall")); other.classList.toggle("hide", !(T === "cat" && x.ready && x.r > 1 && live()));
       if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
-      else if (x.ready) { head.textContent = `${CAT_S} seconds. Finger ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, "🐱") : null, el("b", { style: "font-size:min(8vw,15vh)" }, x.r === 1 ? "Draw a cat" : thing(x.r)))); }
+      else if (x.ready) { head.textContent = `${G.secs} seconds. ${D ? "Finger" : "Thumbs"} ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, G.tick) : null, el("b", { style: "font-size:min(8vw,15vh)" }, T === "kerala" ? "The map of Kerala, from memory" : T === "caption" ? "A picture is coming" : x.r === 1 ? "Draw a cat" : thing(x.r)))); }
       else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
       count();
     }
@@ -1134,7 +1296,7 @@ async function runHost(store) {
     }
     function go(to) {
       if (to < 0 || to >= S.length || to === k) return; const from = S[k]; k = to; const x = S[k];
-      if (x.v && !isDone(x.r)) done += x.r; if (x.v === "vote") finalists(x.r); goAt = T === "cat" && x.ask && from.ready && !isDone(x.r) ? Date.now() : 0; push(); draw();
+      if (x.v && !isDone(x.r)) done += x.r; if (x.v === "vote") finalists(x.r); goAt = VT && x.ask && from.ready && !isDone(x.r) ? Date.now() : 0; push(); draw();
     }
     function on(click) { if (unzoom()) return; if (running() && !click) return; if (k < S.length - 1) go(k + 1); else if (click) finish(); }
     async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
@@ -1146,7 +1308,7 @@ async function runHost(store) {
     let seen = "";
     off = store.on(`sessions/${code}/responses/${act.id}`, v => {
       if (closed) return; all = sortResp(v).filter(r => !r.hidden); count(); const x = S[k]; if (!x.v && !x.end) { seen = ""; return; }
-      const now = all.filter(r => T !== "cat" || r.img || x.v === "best").map(r => r.id).join(); if (now === seen || big || S[k].v === "vote" || S[k].v === "play") return; seen = now; clearTimeout(late); late = setTimeout(() => { if (!closed && S[k] === x) { draw(); if (T === "lonely" || T === "alone") push(); } }, 300); // an answer that was still on its way
+      const now = all.filter(r => !VT || entry(r) || x.v === "best").map(r => r.id).join(); if (now === seen || big || S[k].v === "vote" || S[k].v === "play") return; seen = now; clearTimeout(late); late = setTimeout(() => { if (big) { seen = ""; return; } if (!closed && S[k] === x) { draw(); if (T === "lonely" || T === "alone") push(); } }, 300); // an answer that was still on its way
     });
     tick = setInterval(() => { const b = body.querySelector(".gclk"); if (b && goAt) { const t = left(); b.textContent = t || "Time's up"; b.classList.toggle("hot", t <= 5); } }, 200);
   }
@@ -1162,6 +1324,7 @@ async function runHost(store) {
       else if (GAMES[want]) openGame(run, wantShow || (now && now.id === run.id && now.step) || 0);
       else if (want === "plotit") openPlot(run, wantShow || (now && now.id === run.id && now.step) || 0);
       else if (want === "letter") openLetter(run, wantShow || (now && now.id === run.id && now.round) || 0);
+      else if (want === "mydata") openData(run);
       else if (stepsOf(run)) openQuiz(run, wantShow);
       else if (!wantShow) openQR();
       else { const R = await store.get(`sessions/${code}/responses/${run.id}`); watch(run.id); responses = sortResp(R); if (visible().length) openResults(); }
@@ -1175,6 +1338,7 @@ async function runHost(store) {
     if (a && a.type === "plotit") { openPlot({ ...a, id: viewAct }, 1); return; }
     if (a && GAMES[a.type]) { openGame({ ...a, id: viewAct }, 1); return; }
     if (a && a.type === "letter") { openLetter({ ...a, id: viewAct }, 1); return; }
+    if (a && a.type === "mydata") { openData({ ...a, id: viewAct }); return; }
     if (stepsOf(a)) { openQuiz({ ...a, id: viewAct }, 1); return; }
     if (!a || !CHARTS.includes(a.type)) { openStage(0); return; }
     const body = el("div", { class: "res" }), n = el("span", {});
@@ -1202,7 +1366,7 @@ async function runHost(store) {
     async function load(c) {
       if (loading.has(c)) return true;
       const A = await store.get(`sessions/${c}/activities`); if (!A) return false; loading.add(c);
-      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone", "trolley"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, type: s.type, prompt: s.prompt, ts: a.ts, cls: a.cls || "" }));
+      for (const [id, a] of Object.entries(A)) if (!["world", "letter", "line", "ten", "lonely", "alone", "trolley", "mydata", "caption", "price", "race"].includes(a.type)) (stepsOf(a) || [a]).forEach((s, i) => items.set(`${c}|${id}|${stepsOf(a) ? i + 1 : 0}`, { ...s, c, id, q: stepsOf(a) ? i + 1 : a.type === "plotit" ? BETS.length : 0, aid: id, type: s.type, prompt: s.prompt, ts: a.ts, cls: a.cls || "" }));
       return true;
     }
     async function add(v) {
@@ -1222,7 +1386,7 @@ async function runHost(store) {
       function fill() { sel.replaceChildren(...sorted().map(([k, x]) => el("option", { value: k }, `${when(x.ts)} · ${TYPES[x.type]?.label || x.prompt} · ${x.cls || x.c}`))); if (cur) sel.value = cur; }
       function pick(k) {
         const x = items.get(k); if (!x) return; off && off(); cur = k; sel.value = k; i = 0; last = null; list = []; head.textContent = x.prompt || ""; body.replaceChildren(el("div", { class: "wait" }, "Loading…")); nav.textContent = "";
-        off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (x.type !== "cat" || r.img) && (!x.q || r.q === x.q)); draw(); });
+        off = store.on(`sessions/${x.c}/responses/${x.id}`, v => { list = sortResp(v).filter(r => !r.hidden && (!DRAWS.includes(x.type) || r.img) && (!x.q || r.q === x.q)); draw(); });
       }
       function draw(force) {
         const x = items.get(cur); if (!x) return; const cloud = CHARTS.includes(x.type);
@@ -1363,7 +1527,7 @@ async function runStudent(store, code) {
   let GK = "", GF = null, GT = 0; // what this phone shows now, how to send a half-finished cat, and the clock
   function games() {
     const T = act.type, G = GAMES[T], id = act.id, r = act.step || 0, J = `cp_g_${id}_${store.uid}`, K = J + "_" + r, mine = localStorage[K], u = store.uid;
-    const out = act.out && act.out[u], same = act.same && act.same[u], now = [id, r, !!act.ready, !!act.stop, act.stop ? act.view : "", localStorage[J] || "", mine || "", out, same, act.stop && T === "lonely" ? act.win + "|" + act.low : "", T === "cat" ? act.thing + "|" + act.n : "", localStorage[K + "_v"] || ""].join("~"); if (now === GK) return; GK = now;
+    const out = act.out && act.out[u], same = act.same && act.same[u], now = [id, r, !!act.ready, !!act.stop, act.stop ? act.view : "", localStorage[J] || "", mine || "", out, same, act.stop && T === "lonely" ? act.win + "|" + act.low : "", VOTES.includes(T) ? act.thing + "|" + act.n : "", localStorage[K + "_v"] || ""].join("~"); if (now === GK) return; GK = now;
     clearInterval(GT); if (GF) { const f = GF; GF = null; f(); }
     const face = (t, h, p, ...more) => shellAll(el("div", { class: "done" }, el("div", { class: "tick" }, t), el("h2", {}, h), p ? el("p", { style: "color:var(--mute);font-size:1.15rem" }, p) : null), ...more);
     const push = v => store.push(`sessions/${code}/responses/${id}`, { ...v, name: G.name ? localStorage.cp_name || "" : "", uid: u, ts: Date.now() });
@@ -1378,22 +1542,30 @@ async function runStudent(store, code) {
     if (act.stop) {
       if (act.view === "end") return face(G.tick, T === "alone" ? (out ? "You can be found" : same ? "You are hidden in the crowd" : "Look at the big screen") : "Look at the big screen", T === "alone" && out ? `${out} ${out === 1 ? "answer was" : "answers were"} enough, without your name.` : "");
       if (T === "alone") return out ? face("🪑", "Sit down", out === r ? "Nobody else here has your answers. You are the only one." : `You were the only one after question ${out}.`) : !same ? face("👀", "Look at the big screen", "You missed a question, so you are watching this time.") : face("🧍", "Stay standing", same === 2 ? "One other person here has all your answers." : `${same - 1} others here have all your answers.`);
-      if (T === "cat" && act.view === "vote") {
+      if (VOTES.includes(T) && act.view === "vote") {
         const V = K + "_v"; if (localStorage[V]) return face("🗳️", `You voted for ${localStorage[V]}`, "Wait for the winner.");
         const box = el("div", { class: "opts two vote" }); [..."ABCDEF"].slice(0, act.n || 0).forEach(o => { const b = el("button", { onclick: async () => { const B = [...box.children]; B.forEach(x => { x.disabled = true; }); try { await push({ q: 100 + r, text: o }); localStorage[V] = o; games(); } catch (e) { B.forEach(x => { x.disabled = false; }); fail(e); } } }, o); box.append(b); });
         return shellAll(el("div", { class: "prompt" }, "Which one is the best?"), el("div", { class: "qof" }, "Look at the big screen"), box);
       }
-      if (!mine) return face("👀", "Look at the big screen", "You did not play this round.");
+      if (!mine) return face("👀", "Look at the big screen", T === "race" ? `The answer is ${FINDS[r - 1].a}` : "You did not play this round.");
+      if (T === "price" && act.view !== "guess") { const d = Math.abs(mine - ROOMS[r - 1].v); return face(d ? "🏠" : "🎯", `You said $${(+mine).toLocaleString("en-US")}`, d ? `$${Math.round(d).toLocaleString("en-US")} too ${mine < ROOMS[r - 1].v ? "low" : "high"}` : "Exactly right!"); }
       if (T === "line") { if (act.view !== "real") return face("👀", "Look at the big screen", "Can you find your line?"); const L = LINES[r - 1], v = JSON.parse(mine), d = el("div", {}); d.innerHTML = lineSvg(L, 360, 380, 16, false, (X, Y) => [[v, "#2f5bea"], [L.v.slice(L.show), "#1f8a4c"]].map(([a, c]) => `<path d="M${X(L.show - 1)} ${Y(L.v[L.show - 1])}${a.map((y, i) => `L${X(L.show + i)} ${Y(y)}`).join("")}" fill="none" stroke="${c}" stroke-width="4"/>`).join("")).s; const m = lineMiss(L, v); return shellAll(el("div", { class: "prompt" }, L.h), d, el("p", { style: "text-align:center;font-size:1.15rem;font-weight:700" }, el("span", { style: "color:#2f5bea" }, "Your line"), " and ", el("span", { style: "color:#1f8a4c" }, "the real one")), el("p", { style: "text-align:center;font-size:1.15rem" }, `On average you were ${m.toFixed(1)} ${L.u} off.`)); }
       if (T === "ten") return face("⏱️", (mine / 1000).toFixed(2) + " s", Math.abs(mine - 10000) < 5 ? "Perfect!" : `${(Math.abs(mine - 10000) / 1000).toFixed(2)} seconds too ${mine < 10000 ? "early" : "late"}`);
       if (T === "lonely") { if (act.view !== "win") return face("🤞", mine, "Look at the big screen"); const c = (act.cnt && act.cnt["n" + mine]) || 1; return act.win === u ? face("🍫", "You win!", `Nobody else picked ${mine}, and it is the lowest.`) : c > 1 ? face("👯", `${c} of you picked ${mine}`, "Not lonely at all.") : face("🥲", `${mine} was lonely`, `But ${act.low} was lower.`); }
-      return face("👀", "Look at the big screen", T === "trolley" ? "" : "Find your drawing.");
+      return face("👀", "Look at the big screen", DRAWS.includes(T) ? "Find your drawing." : T === "caption" ? "Find your caption." : "");
     }
-    if (act.ready) return face("✏️", "Get ready to draw", "The clock starts for everybody together.");
-    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your drawing is in", alone: "Answer sent", trolley: "Your vote is in" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : "Wait for the big screen.");
+    if (act.ready) return face("✏️", T === "caption" ? "Get ready to write" : "Get ready to draw", "The clock starts for everybody together.");
+    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your drawing is in", kerala: "Your map is in", caption: "Your caption is in", price: `You guessed $${(+mine).toLocaleString("en-US")}`, race: "You found it! 🎉", alone: "Answer sent", trolley: "Your vote is in" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : T === "race" ? "Were you in the first five? Look at the big screen." : "Wait for the big screen.");
     if (T === "alone" && out) return face("🪑", "You are sitting down", "Now watch who is left.");
     if (T === "trolley") { const q = TROLLEY[r - 1], box = el("div", { class: "opts" }), d = el("div", {}); d.innerHTML = trolleySvg(r, null); q.o.forEach(o => { const b = el("button", { onclick: async () => { b.classList.add("on"); if (!(await send({ text: o }, o, [...box.children]))) b.classList.remove("on"); } }, o); box.append(b); }); d.className = "tph"; return shellAll(d, el("div", { class: "qof" }, q.h + " " + q.n), el("div", { class: "prompt" }, q.q), box); }
     if (T === "alone") { const q = ALONE[r - 1], box = el("div", { class: "opts" + (q.o.length > 5 ? " two" : "") }); q.o.forEach(o => { const b = el("button", { onclick: async () => { b.classList.add("on"); if (!(await send({ text: o }, o, [...box.children]))) b.classList.remove("on"); } }, o); box.append(b); }); shellAll(el("div", { class: "qof" }, `Question ${r} of ${G.rounds}`), el("div", { class: "prompt" }, q.h), box); return scrollTo(0, 0); }
+    if (T === "price" || T === "race") {
+      const Q = (T === "price" ? ROOMS : FINDS)[r - 1], say = el("div", { class: "agemsg", role: "alert", style: "text-align:center" }, ""), i = el("input", { inputmode: "decimal", maxlength: 12, placeholder: T === "price" ? "$ for one night" : "The number", "aria-label": "Your answer", class: "oneword", style: "font-size:2.4rem", autocomplete: "off" });
+      const go = () => { const v = numOf(i.value); if (!(v >= 0) || (T === "price" && !(v >= 1 && v <= 100000))) { say.textContent = T === "price" ? "A number from 1 to 100,000" : "Type a number first"; return; }
+        if (T === "race" && !(v >= Q.lo && v <= Q.hi)) { say.textContent = `${i.value.trim()}? Not yet, look again.`; i.value = ""; i.focus(); return; } send({ text: String(v) }, String(v), [b, i]); };
+      const b = el("button", { class: "primary big", style: "margin-top:1rem", onclick: go }, T === "price" ? "Send my guess" : "Check"); i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!b.disabled) go(); } });
+      return shellAll(el("div", { class: "qof" }, T === "race" ? Q.f : `Room ${r} of ${G.rounds}`), el("div", { class: "prompt" }, Q.h), T === "price" ? el("p", { style: "text-align:center;font-size:1.1rem" }, Q.n) : null, i, b, say);
+    }
     if (T === "lonely") {
       const n = el("input", { inputmode: "numeric", maxlength: 3, placeholder: "1 to 100", "aria-label": "Your number", class: "oneword", style: "font-size:3rem", autocomplete: "off", oninput: () => { n.value = n.value.replace(/\D/g, ""); } });
       const b = el("button", { class: "primary big", style: "margin-top:1rem", onclick: () => { const v = +n.value; if (!(v >= 1 && v <= 100)) { alert("A number from 1 to 100"); return; } n.disabled = true; send({ text: String(v) }, String(v), [b, n]); } }, "Pick it");
@@ -1417,14 +1589,14 @@ async function runStudent(store, code) {
       paint(); return shellAll(el("div", { class: "prompt" }, L.h), el("div", { class: "qof" }, `Draw ${L.x[L.show]} to ${L.x.at(-1)} (${L.u})`), box, b);
     }
     /* cat: the clock runs, then whatever is on the pad goes in by itself */
-    const end = +localStorage[K + "_t"] || (localStorage[K + "_t"] = Date.now() + CAT_S * 1000), pad = makePad("blank"), clock = el("b", {}, ""), b = el("button", { class: "primary big", style: "margin-top:.6rem", onclick: () => { if (!pad.hasInk()) { alert("Draw something first 🙂"); return; } give(false); } }, "Send"); let sent = false;
+    const end = +localStorage[K + "_t"] || (localStorage[K + "_t"] = Date.now() + G.secs * 1000), C = T === "caption" ? el("textarea", { maxlength: 60, rows: 2, placeholder: "Your caption", "aria-label": "Your caption", style: "font-size:1.3rem" }) : null, pad = C ? { node: C, tools: el("div", { class: "qof" }, "60 letters at most"), hasInk: () => !!C.value.trim() } : makePad("blank"), clock = el("b", {}, ""), b = el("button", { class: "primary big", style: "margin-top:.6rem", onclick: () => { if (!pad.hasInk()) { alert(C ? "Write something first 🙂" : "Draw something first 🙂"); return; } give(false); } }, "Send"); let sent = false;
     async function give(auto) {
-      if (sent) return; if (!pad.hasInk()) { if (auto) face("⏰", "Time's up", "No drawing this time."); return; }
+      if (sent) return; if (!pad.hasInk()) { if (auto) face("⏰", "Time's up", C ? "No caption this time." : "No drawing this time."); return; }
       sent = true; clearInterval(GT); b.disabled = true; b.textContent = "Sending…"; pad.node.style.pointerEvents = "none";
-      try { await push({ q: r, img: pad.exportImg(), caption: "" }); localStorage[K] = "1"; GF = null; if (act && act.id === id) games(); } catch (e) { console.error(e); sent = false; b.disabled = false; b.textContent = "Not sent. Press to try again"; }
+      try { await push(C ? { q: r, cap: C.value.trim().replace(/\s+/g, " "), text: C.value.trim() } : { q: r, img: pad.exportImg(), caption: "" }); localStorage[K] = "1"; GF = null; if (act && act.id === id) games(); } catch (e) { console.error(e); sent = false; b.disabled = false; b.textContent = "Not sent. Press to try again"; }
     }
     GF = () => { if (!sent && pad.hasInk()) give(true); };
-    shellAll(el("div", { class: "ltt" }, el("div", { class: "prompt", style: "margin:0;text-align:left" }, act.thing || "A cat"), clock), pad.node, pad.tools, b); scrollTo(0, 0);
+    shellAll(el("div", { class: "ltt" }, el("div", { class: "prompt", style: "margin:0;text-align:left" }, C ? "Caption this" : act.thing || "A cat"), clock), C ? el("img", { src: CAPS[r - 1].src, alt: "", class: "capp" }) : null, pad.node, pad.tools, b); scrollTo(0, 0);
     const tickNow = () => { const t = Math.max(0, Math.ceil((end - Date.now()) / 1000)); clock.textContent = t + " s"; if (!t) { clearInterval(GT); give(true); } }; GT = setInterval(tickNow, 200); tickNow();
   }
   function plots() {
@@ -1483,13 +1655,13 @@ async function runStudent(store, code) {
   /* Which V: a name first, because the fastest students are shown, then the clock runs */
   function ready(steps) {
     const id = act.id, nm = el("input", { placeholder: "Your first name", maxlength: 20, class: "oneword", autocomplete: "off" }); nm.value = localStorage.cp_name || "";
-    shellAll(el("div", { class: "done", style: "padding:1.5rem 0" }, el("div", { class: "tick" }, "⚡"), el("h2", {}, "Which V?"), el("p", { style: "color:var(--mute)" }, `${steps.length} quick questions. The fastest right answers win.`)), nm,
+    shellAll(el("div", { class: "done", style: "padding:1.5rem 0" }, el("div", { class: "tick" }, "⚡"), el("h2", {}, (TYPES[act.type] || {}).title || "Which V?"), el("p", { style: "color:var(--mute)" }, `${steps.filter(x => x.a).length < steps.length ? steps.length : steps.filter(x => x.a).length} quick questions. The fastest right answers win.`)), nm,
       el("button", { class: "primary big", style: "margin-top:1rem", onclick: () => { if (!nm.value.trim()) { alert("Type your name first"); return; } localStorage.cp_name = nm.value.trim(); localStorage[`cp_go_${id}_${store.uid}`] = 1; render(); } }, "Start ▶"));
   }
   /* one tap answers. The options are in a different order on every phone. Only thinking time counts, not the time to send. */
   function tap(act, q, n) {
     const K = `cp_s_${act.id}_${store.uid}_${q}`, t0 = +localStorage[K] || (localStorage[K] = Date.now()), box = el("div", { class: "opts" }); let busy = false, tries = 0;
-    shellAll(el("div", { class: "qof" }, `Question ${q} of ${n}`), el("div", { class: "qdots" }, Array.from({ length: n }, (_, i) => el("i", { class: i < q ? "on" : "" }))), el("div", { class: "prompt" }, act.prompt), box); scrollTo(0, 0);
+    shellAll(el("div", { class: "qof" }, `Question ${q} of ${n}`), el("div", { class: "qdots" }, Array.from({ length: n }, (_, i) => el("i", { class: i < q ? "on" : "" }))), el("div", { class: "prompt" }, act.prompt), act.vals ? el("div", { class: "vals" }, act.vals) : null, box); scrollTo(0, 0);
     async function send(text, b) {
       if (busy) return; busy = true; const ms = Date.now() - t0; b.classList.add("on"); box.querySelectorAll("button").forEach(x => { x.disabled = true; });
       try {
@@ -1498,7 +1670,7 @@ async function runStudent(store, code) {
         localStorage[`cp_q_${act.id}_${store.uid}`] = q; render();
       } catch (e) { console.error(e); alert("Could not send. Check your connection and try again."); busy = false; b.classList.remove("on"); box.querySelectorAll("button").forEach(x => { x.disabled = false; }); }
     }
-    if (act.type === "pick") { shuffled(Object.values(act.opts)).forEach(o => { const b = el("button", { onclick: () => send(o, b) }, o); box.append(b); }); return; }
+    if (act.type === "pick") { const bg = act.opts[0] === "Blue"; if (bg) box.classList.add("two", "bg"); (bg ? Object.values(act.opts) : shuffled(Object.values(act.opts))).forEach(o => { const b = el("button", { class: bg ? o.toLowerCase() : "", onclick: () => send(o, b) }, o); box.append(b); }); return; }
     // the joke question: No runs away twice, then turns into Yes
     const say = el("div", { class: "agemsg", style: "text-align:center" }, ""), yes = el("button", { onclick: () => send("Yes", yes) }, "Yes 😀"), no = el("button", { onclick: () => {
       if (tries >= 3) { send("Yes", no); return; }
@@ -1506,8 +1678,32 @@ async function runStudent(store, code) {
       if (tries < 3) { no.style.transform = tries === 1 ? "translateX(19%) scale(.6)" : "translateX(-28%) scale(.4) rotate(-8deg)"; } else { no.style.transform = ""; no.textContent = "Yes 😀"; } } }, "No");
     box.append(yes, no, say);
   }
+  /* one field, no name: numbers, a time, a list, buttons or free text */
+  function fill(act, q, n) {
+    let busy = false; const kind = act.type === "free" ? "free" : act.kind, box = el("div", {}), msg = el("div", { class: "agemsg", role: "alert", style: "text-align:center" }, "");
+    async function send(text) {
+      if (busy) return; busy = true; box.querySelectorAll("button,input,select").forEach(x => { x.disabled = true; });
+      try { await store.push(`sessions/${code}/responses/${act.id}`, { text, q, uid: store.uid, ts: Date.now() }); localStorage[`cp_q_${act.id}_${store.uid}`] = q; render(); }
+      catch (e) { console.error(e); busy = false; box.querySelectorAll("button,input,select").forEach(x => { x.disabled = false; }); msg.textContent = "Could not send. Check your connection and try again."; }
+    }
+    const go = f => el("button", { class: "primary big", style: "margin-top:1rem", onclick: f }, q < n ? "Next ▶" : "Send");
+    if (kind === "opts") box.append(el("div", { class: "opts" }, Object.values(act.opts).map(o => el("button", { onclick: e => { e.currentTarget.classList.add("on"); send(o); } }, o))));
+    else {
+      const i = kind === "list" ? el("select", { "aria-label": act.prompt, style: "font-size:1.2rem;padding:.8rem;width:100%" }, el("option", { value: "" }, "Choose one"), Object.values(act.opts).map(o => el("option", { value: o }, o)))
+        : el("input", { "aria-label": act.prompt, autocomplete: "off", class: kind === "free" ? "" : "oneword", ...(kind === "time" ? { type: "time" } : kind === "num" ? { inputmode: act.step < 1 ? "decimal" : "numeric", maxlength: 8, placeholder: act.unit || "" } : { maxlength: 60, autocapitalize: "off", autocorrect: "off", spellcheck: "false", style: "font-size:1.3rem;padding:.9rem" }) });
+      const check = () => {
+        if (kind === "free") { if (!i.value.trim()) { msg.textContent = "Type something first."; return; } return send(i.value); }
+        if (kind !== "num") { if (!i.value) { msg.textContent = kind === "time" ? "Choose a time first." : "Choose one first."; return; } return send(i.value.slice(0, 40)); }
+        const v = numOf(i.value); if (!(v >= act.min && v <= act.max) || Math.abs(v / act.step - Math.round(v / act.step)) > 1e-9) { msg.textContent = `A number from ${act.min} to ${act.max}${act.step < 1 ? ", halves are fine" : ""}.`; return; } send(String(v));
+      };
+      i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } }); box.append(i, go(check));
+    }
+    if (act.skip) box.append(el("button", { style: "display:block;margin:1rem auto 0", onclick: () => send("") }, "Skip this one"));
+    shellAll(el("div", { class: "qof" }, `Question ${q} of ${n}` + (act.skip ? " · no names, so be honest" : "")), el("div", { class: "qdots" }, Array.from({ length: n }, (_, i) => el("i", { class: i < q ? "on" : "" }))), el("div", { class: "prompt" }, act.prompt), act.hint ? el("p", { style: "color:var(--mute);text-align:center" }, act.hint) : null, box, msg); scrollTo(0, 0);
+  }
   function ask(act, q, n) {
     if (act.type === "pick" || act.type === "enjoy") return tap(act, q, n);
+    if (act.type === "form" || act.type === "free") return fill(act, q, n);
     const t = TYPES[act.type] || TYPES.text;
     const shell = (...kids) => { shellAll(...(q ? [el("div", { class: "qof" }, `Question ${q} of ${n}`), el("div", { class: "qdots" }, Array.from({ length: n }, (_, i) => el("i", { class: i < q ? "on" : "" })))] : []), ...kids); if (q) scrollTo(0, 0); };
     const nameIn = el("input", { placeholder: "Your name (optional)", maxlength: 40 });
