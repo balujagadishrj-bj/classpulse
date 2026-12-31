@@ -247,10 +247,10 @@ const GAMES = {
   line:   { h: "Finish the line", tick: "✏️", p: "You see half a chart. Draw the rest.", name: true, rounds: 4, word: "lines", start: "Chart 1 ▶" },
   ten:    { h: "Stop at 10 seconds", tick: "⏱️", p: "No clock, no phone tricks. Just you.", name: true, rounds: 2, word: "stopped", start: "Round 1 ▶" },
   lonely: { h: "The lowest lonely number", tick: "🍫", p: "The lowest number that nobody else picks wins a chocolate.", name: true, rounds: 3, word: "numbers", start: "Round 1 ▶" },
-  cat:    { h: "Draw a cat in 15 seconds", tick: "🐱", p: "The class picks the best one.", name: true, rounds: 6, word: "drawings", start: "Get ready ▶" },
+  cat:    { h: "Draw a cat in 20 seconds", tick: "🐱", p: "The class picks the best one.", name: true, rounds: 6, word: "drawings", start: "Get ready ▶" },
   alone:  { h: "Last one standing", tick: "🧍", p: "Easy questions. No names.", name: false, rounds: 6, word: "answers", start: "Question 1 ▶" } };
 const LIVE = ["world", "letter", "plotit", ...Object.keys(GAMES)]; // the teacher's page moves these phones on
-const CAT_S = 15, lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
+const CAT_S = 20, lineHead = L => L.h.toLowerCase().includes(L.u) ? L.h : `${L.h} (${L.u})`;
 /* after the cat: a random one of these, the same for everybody */
 const FUNNY = ["A banana giving a presentation", "A cat doing an MBA", "A dog in a job interview", "An elephant in a lift", "A mosquito that got promoted", "A chicken late for class", "A fish riding a bicycle", "A ghost scared of exams", "A potato at the gym", "A snake wearing shoes", "An auto-rickshaw in space", "Your face on Monday morning", "The hostel food monster", "Your teacher before coffee", "A crow stealing your lunch", "Big Data as a monster", "A cow taking a selfie", "A porotta with superpowers", "Your phone at 1% battery", "A lion at the dentist"];
 const lineMiss = (L, v) => { let s = 0; for (let i = L.show; i < L.x.length; i++) s += Math.abs(v[i - L.show] - L.v[i]); return s / (L.x.length - L.show); };
@@ -294,7 +294,7 @@ const TYPES = {
   line:  { label: "Finish the line: draw the rest of a chart", prompt: "Finish the line", draw: false },
   ten:   { label: "Stop at 10 seconds", prompt: "Stop at 10 seconds", draw: false },
   lonely: { label: "Lowest lonely number", prompt: "The lowest lonely number", draw: false },
-  cat:   { label: "Draw a cat in 15 seconds, then funnier things", prompt: "Draw a cat in 15 seconds", draw: false },
+  cat:   { label: "Draw a cat in 20 seconds, then funnier things", prompt: "Draw a cat in 20 seconds", draw: false },
   alone: { label: "Last one standing", prompt: "Last one standing", draw: false },
   vquiz: { label: "Which V? The fastest wins", prompt: "", draw: false, quiz: [
     { type: "pick", prompt: "The metro must spot a bag on live video, within seconds", opts: VS, a: "Velocity" },
@@ -472,7 +472,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Short address, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Cat 20 seconds, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
