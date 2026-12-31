@@ -126,7 +126,7 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .ppl{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.5vw}.ppl.solo{grid-template-columns:1fr}.ppl>*{min-height:0;min-width:0}.psv{min-height:0;min-width:0;height:100%}.psv svg{width:100%;height:100%;display:block}.phs{display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;min-height:0}.phs.four{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .pop{animation:pop .4s both}@keyframes pop{from{opacity:0}}.grow{transform-box:fill-box;transform-origin:bottom;animation:grw .9s both}@keyframes grw{from{transform:scaleY(0)}}.wnote.slow{animation:pop .6s 7s both}
 .pvt{display:flex;flex-direction:column;justify-content:center;gap:min(2vh,1.1rem);font-size:min(2.1vw,4vh);line-height:1.15;font-weight:600}.pvt>div{display:grid;grid-template-columns:1fr 1.8em;gap:.15em .6em;color:#bbb}.pvt span{grid-column:1/3}.pvt i{height:.9em;background:#222;border-radius:6px;overflow:hidden;align-self:center}.pvt u{display:block;height:100%;background:#777}.pvt .ok{color:#7be0a0}.pvt .ok u{background:#30a46c}.pvt p{margin:.4em 0 0;color:#fff}.pvt p b{font-size:2em;color:#ff9f9f}
-.pwl{flex:1;min-height:0;width:100%;display:grid;gap:8px;justify-content:center;align-content:center}.pwl button{padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff}.pwl img{width:100%;aspect-ratio:3/4;display:block}.pzm{position:absolute;inset:0;background:#000d;display:flex;gap:3vw;align-items:center;justify-content:center;font-size:min(4vw,7vh)}.pzm img{height:88%;border-radius:14px;background:#fff}.pzm button{display:block;font-size:1rem;margin-top:1rem}
+.pwl{flex:1;min-height:0;width:100%;display:grid;gap:8px;justify-content:center;align-content:center}.pwl button{padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff}.pwl img{width:100%;aspect-ratio:3/4;display:block}.pzm{position:absolute;inset:0;background:#000d;display:flex;gap:3vw;align-items:center;justify-content:center;font-size:min(4vw,7vh)}.pzm img{height:88%;border-radius:14px;background:#fff}.pzm button{display:block;font-size:1rem;margin-top:1rem}.pzm.seq{background:#111;gap:2.5vw;z-index:2}.pzm.seq>div{width:26vw;overflow-wrap:anywhere;line-height:1.15}.pzm.seq small{display:block;color:#bbb;font-size:.6em;margin-bottom:.4em}.pzm.seq button{font-size:1.2rem}.pzm.seq .nav{font-size:2rem;padding:1.2rem .9rem;margin:0}.pzm.seq .nav:disabled{opacity:.25}.pzm.seq button.on{background:#ffb700;color:#111;border-color:#ffb700}
 .pen{margin:auto;text-align:center;max-width:88vw}.pen b{display:block;font-size:min(7vw,14vh);line-height:1.08}.pen span{display:block;margin-top:5vh;font-size:min(3vw,5.6vh);color:#ffd27a;font-weight:600}
 .vil{border-radius:22px;color:#fff;text-align:center;padding:3.2rem 1.2rem;margin:1rem 0}.vil small{display:block;font-size:1.3rem;margin-bottom:.6rem}.vil b{display:block;font-size:2.7rem;line-height:1.15}
 .wj b{font-size:clamp(6rem,13vw,13rem)!important}.qzl .wj{grid-template-columns:auto 1fr;font-size:clamp(2rem,3.4vw,3.6rem)}
@@ -504,7 +504,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Trolley, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Trolley and one by one, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -939,8 +939,8 @@ async function runHost(store) {
     const live = () => !!current && current.id === act.id && current.open, isDone = r => done.includes(String(r));
     const at = r => S.findIndex(x => x.r === r && (isDone(r) ? x.v : !x.v)); let k = start ? at(Math.min(start, G.rounds)) : 0;
     const pos = el("b", { style: "color:#fff" }), head = el("div", { class: "resq" }), body = el("div", { class: "res" });
-    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), other = el("button", { onclick: () => { const L = order.split(","); L.push(L.splice(S[k].r - 2, 1)[0]); order = L.join(); draw(); } }, "🎲 Something else"), next = el("button", { class: "go", onclick: () => on(true) });
-    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, other, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
+    const back = el("button", { onclick: () => go(k - 1) }, "◀ Back"), other = el("button", { onclick: () => { const L = order.split(","); L.push(L.splice(S[k].r - 2, 1)[0]); order = L.join(); draw(); } }, "🎲 Something else"), single = el("button", { onclick: () => one(0) }, "One by one"), next = el("button", { class: "go", onclick: () => on(true) });
+    const ov = el("div", { class: "overlay quiz" }, el("div", { class: "bar" }, pos, el("span", { class: "sp" }), el("span", {}, "Join code ", el("b", { style: "color:#fff;letter-spacing:.12em" }, code)), back, other, single, next, el("button", { onclick: () => close() }, "Close (Esc)")), head, body);
     const of = r => { const P = {}; all.forEach(x => { if (x.q === r) P[x.uid] = x; }); return Object.values(P); };
     const people = () => new Set(all.map(x => x.uid)).size, nm = x => x.name || "No name", plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
     const svg = x => { const d = el("div", { class: "psv", style: "flex:1;width:100%" }); d.innerHTML = x; return d; }, note = t => el("div", { class: "wnote" }, t || ""), none = t => body.append(el("div", { class: "resq" }, t));
@@ -1054,7 +1054,19 @@ async function runHost(store) {
       w.style.gridTemplateColumns = `repeat(${c}, ${Math.min(W / c - 8, (H - 8) / ratio)}px)`; w.append(...L.map(x => x.f ? el("button", { onclick: x.f }, x.n) : x.n));
     }
     function zoom(x) { unzoom(); big = el("div", { class: "pzm", onclick: () => unzoom() }, el("img", { src: x.img, alt: "" }), el("div", {}, el("b", {}, nm(x)), el("button", { onclick: e => { e.stopPropagation(); unzoom(); store.update(`sessions/${code}/responses/${act.id}/${x.id}`, { hidden: true }); } }, "Hide this one"))); ov.append(big); }
-    function unzoom() { if (!big) return false; big.remove(); big = null; return true; }
+    function unzoom() { if (!big) return false; big.remove(); big = null; if (seq) { seq = null; draw(); } return true; }
+    /* the drawings of this round one at a time, big; arrows move, Esc goes back to the wall */
+    let seq = null;
+    function one(step) {
+      const r = S[k].r, L = of(r).filter(x => x.img); if (!L.length) return; const was = seq ? L.findIndex(x => x.id === seq.id) : 0, i = Math.max(0, Math.min(L.length - 1, was < 0 ? seq.i : was + step)), x = L[i], F = fin[r] = fin[r] || [];
+      if (big) big.remove(); seq = { id: x.id, i };
+      const star = el("button", { onclick: () => { const j = F.indexOf(x.id); if (j >= 0) F.splice(j, 1); else if (F.length < 6) F.push(x.id); mark(); } }), mark = () => { star.textContent = F.includes(x.id) ? "⭐ Finalist" : F.length < 6 ? "☆ Make finalist" : "6 finalists already"; star.classList.toggle("on", F.includes(x.id)); }; mark();
+      const hide = async () => { const id = x.id; if (L.length < 2) unzoom(); try { await store.update(`sessions/${code}/responses/${act.id}/${id}`, { hidden: true }); if (seq && seq.id === id) one(0); } catch (e) { console.error(e); alert("Could not hide it. Check the internet."); } };
+      const nav = (t, l, off, d) => { const b = el("button", { class: "nav", "aria-label": l, onclick: () => one(d) }, t); b.disabled = off; return b; };
+      big = el("div", { class: "pzm seq" }, nav("◀", "Previous drawing", !i, -1), el("img", { src: x.img, alt: "" }),
+        el("div", {}, el("small", {}, `${i + 1} of ${L.length}`), el("b", {}, nm(x)), live() ? star : null, el("button", { onclick: hide }, "Hide this one"), el("button", { onclick: () => unzoom() }, "All drawings")),
+        nav("▶", "Next drawing", i === L.length - 1, 1)); ov.append(big);
+    }
     function ending() {
       if (T === "trolley") {
         const V1 = Object.fromEntries(of(1).map(x => [x.uid, x.text])), both = of(2).filter(x => V1[x.uid]), c = both.filter(x => V1[x.uid] === TROLLEY[0].o[0] && x.text === TROLLEY[1].o[1]).length; head.textContent = ""; if (!both.length) return none("No votes yet");
@@ -1085,7 +1097,7 @@ async function runHost(store) {
     }
     function draw() {
       unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
-      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? "Now a harder one ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
+      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? "Now a harder one ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(T === "cat" && x.v === "wall")); other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
       if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
       else if (x.ready) { head.textContent = `${CAT_S} seconds. Finger ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, "🐱") : null, el("b", { style: "font-size:min(8vw,15vh)" }, x.r === 1 ? "Draw a cat" : thing(x.r)))); }
       else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
@@ -1100,8 +1112,8 @@ async function runHost(store) {
     }
     function on(click) { if (unzoom()) return; if (running() && !click) return; if (k < S.length - 1) go(k + 1); else if (click) finish(); }
     async function finish() { if (live()) await store.update(`sessions/${code}/current`, { open: false }); close(); }
-    const key = e => { if (e.key === "Escape") { if (!unzoom()) close(); } else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); on(false); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (!unzoom()) go(k - 1); } };
-    const size = () => { if (["wall", "google"].includes(S[k].v)) draw(); }; let off = null, late = 0;
+    const key = e => { if (seq && ["ArrowRight", "PageDown", "ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); one(["ArrowRight", "PageDown"].includes(e.key) ? 1 : -1); return; } if (e.key === "Escape") { if (!unzoom()) close(); } else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); on(false); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (!unzoom()) go(k - 1); } };
+    const size = () => { if (!seq && ["wall", "google"].includes(S[k].v)) draw(); }; let off = null, late = 0;
     function close() { closed = true; clearInterval(tick); clearTimeout(late); off && off(); ov.remove(); document.removeEventListener("keydown", key); window.removeEventListener("resize", size); gameUp = null; }
     gameUp = close; document.addEventListener("keydown", key); window.addEventListener("resize", size); document.body.append(ov); draw();
     if (S[k].r && live() && (current.step !== S[k].r || current.stop !== isDone(S[k].r))) push();
