@@ -156,6 +156,7 @@ label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .3rem}
 .tpush{animation:tpush .3s .5s 2 alternate both}@keyframes tpush{to{transform:translateX(22px)}}.tfall{transform-origin:590px 120px;animation:tfall .9s .75s ease-in both}@keyframes tfall{to{transform:translateY(222px) rotate(90deg);opacity:.45}}
 .tend{animation:tend .5s 3.2s both}@keyframes tend{from{opacity:0}}
 .tsp{margin:auto;width:min(100%,1150px);display:grid;gap:min(7vh,3.5rem)}.tsp>div{display:grid;grid-template-columns:1fr auto auto;gap:.2em .8em;align-items:baseline;font-size:min(3.6vw,6.6vh);font-weight:700}.tsp>div>div{grid-column:1/-1;grid-row:2;height:min(9vh,4.5rem);background:#26262a;border-radius:12px;overflow:hidden}.tsp i{display:block;height:100%;background:#ffd27a;animation:tbar 1.2s ease-out both;transform-origin:left}.tsp>div+div i{background:#8fb4ff}.tsp small{color:#bbb;font-size:.7em}@keyframes tbar{from{transform:scaleX(0)}}
+.tpen b{font-size:min(5vw,9vh)!important}.tpen b+b{margin-top:.5em}
 .tph{background:#111;border-radius:14px;overflow:hidden}.tph svg{display:block;width:100%}
 .fcat{position:relative}.fcat>button:first-child{width:100%;display:block;border:5px solid transparent;border-radius:12px;background:#fff;padding:0;overflow:hidden}.fcat.on>button:first-child{border-color:#ffb700}.fcat.on:after{content:"⭐";position:absolute;left:4px;top:2px;font-size:1.5rem}.fcat img{width:100%;aspect-ratio:3/4;display:block}.pwl .mag{position:absolute;right:6px;bottom:6px;font-size:.85rem;background:#fffc;padding:.15rem .3rem;opacity:0}.fcat:hover .mag,.mag:focus{opacity:1}
 .fin{flex:1;min-height:0;width:100%;display:flex;gap:1.6vw;justify-content:center;align-items:center}.fin figure{margin:0;text-align:center;flex:0 1 min(24vw,42vh);min-width:0;font-size:min(2.4vw,5vh);font-weight:800;line-height:1.15}.fin button{padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;width:100%;display:block}.fin img{width:100%;aspect-ratio:3/4;display:block}.fin figcaption{margin-top:.3em;overflow-wrap:anywhere}.fin figcaption b{display:block;color:#bbb;font-weight:600}.fin .won{flex-basis:min(28vw,46vh)}.fin .won button{outline:8px solid #ffb700}.fin .won b{color:#ffd27a}.opts.vote button{font-size:2.6rem;padding:1.4rem}
@@ -257,11 +258,12 @@ const GAMES = {
   lonely: { h: "The lowest lonely number", tick: "🍫", p: "The lowest number that nobody else picks wins a chocolate.", name: true, rounds: 3, word: "numbers", start: "Round 1 ▶" },
   cat:    { h: "Draw a cat in 20 seconds", tick: "🐱", p: "The class picks the best one.", name: true, rounds: 6, word: "drawings", start: "Get ready ▶" },
   alone:  { h: "Last one standing", tick: "🧍", p: "Easy questions. No names.", name: false, rounds: 6, word: "answers", start: "Question 1 ▶" },
-  trolley: { h: "What would you do?", tick: "🚋", p: "Two choices. No names.", name: false, rounds: 2, word: "votes", start: "Start ▶" } };
+  trolley: { h: "What would you do?", tick: "🚋", p: "Three choices. No names.", name: false, rounds: 3, word: "votes", start: "Start ▶" } };
 /* the trolley problem: the first answer acts, the second does nothing */
 const TROLLEY = [
   { h: "The trolley cannot stop. Five people will die.", n: "Pull the lever, and it kills one person instead.", q: "Do you pull the lever?", o: ["Pull the lever", "Do nothing"], end: ["Five live. One dies, because you acted.", "One lives. Five die, and you did not touch anything."] },
-  { h: "Now you are on a bridge, next to a big stranger.", n: "Push the stranger, and the trolley stops. The five live.", q: "Do you push the stranger?", o: ["Push the stranger", "Do nothing"], end: ["Five live. One dies, because you pushed.", "The stranger lives. Five die."] }];
+  { h: "Now you are on a bridge, next to a big stranger.", n: "Push the stranger, and the trolley stops. The five live.", q: "Do you push the stranger?", o: ["Push the stranger", "Do nothing"], end: ["Five live. One dies, because you pushed.", "The stranger lives. Five die."] },
+  { h: "The same lever. But the one is someone you know.", n: "Pull, and that person dies. Do nothing, and five strangers die.", q: "Do you still pull the lever?", o: ["Pull the lever", "Do nothing"], end: ["Five strangers live. Someone you know dies.", "Someone you know lives. Five strangers die."] }];
 /* act: null = waiting for the votes, 0 = the class acts, 1 = the class does nothing */
 function trolleySvg(r, act) {
   const man = (x, y, c, cls = "", z = 1) => `<g transform="translate(${x} ${y}) scale(${z})"><g class="${cls}"><circle cx="0" cy="-78" r="14" fill="${c}"/><path d="M0 -62V-28M0 -28L-13 0M0 -28L13 0M-19 -40L0 -56L19 -40" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>`;
@@ -269,9 +271,9 @@ function trolleySvg(r, act) {
   const car = cls => `<g class="tcar ${cls}"><rect x="-92" y="-112" width="184" height="88" rx="14" fill="#e5484d"/><rect x="-92" y="-54" width="184" height="12" fill="#ffd27a"/><rect x="-76" y="-98" width="42" height="34" rx="5" fill="#dff0ff"/><rect x="-21" y="-98" width="42" height="34" rx="5" fill="#dff0ff"/><rect x="34" y="-98" width="42" height="34" rx="5" fill="#dff0ff"/><circle cx="-50" cy="-18" r="17" fill="#ddd"/><circle cx="50" cy="-18" r="17" fill="#ddd"/></g>`;
   const five = cls => [790, 850, 910, 970, 1030].map((x, i) => man(x, 392, "#8fb4ff", cls && cls + " d" + i)).join(""), hit = act === 1 ? "thit" : act === 0 ? "tjoy" : "";
   let g;
-  if (r === 1) {
+  if (r !== 2) {
     const side = "M430 400C540 400 540 190 660 190H1260";
-    g = rail("M-60 400H1260") + rail(side, act === 0 ? "#ffd27a" : "#8a8a90") + man(910, 182, "#ffb56b", act === 0 ? "thit d2" : act === 1 ? "tjoy" : "") + five(hit) +
+    g = rail("M-60 400H1260") + rail(side, act === 0 ? "#ffd27a" : "#8a8a90") + man(910, 182, r === 3 ? "#ff8fc7" : "#ffb56b", act === 0 ? "thit d2" : act === 1 ? "tjoy" : "") + (r === 3 ? `<text x="910" y="58" fill="#ff8fc7" font-size="34" font-weight="800" text-anchor="middle">Someone you know</text>` : "") + five(hit) +
       `<path d="M352 470h56" stroke="#aaa" stroke-width="16" stroke-linecap="round"/><g class="tlev${act === 0 ? " on" : ""}"><path d="M380 468L352 410" stroke="#ffd27a" stroke-width="10" stroke-linecap="round"/><circle cx="352" cy="408" r="11" fill="#ffd27a"/></g>` + man(300, 512, "#7be0a0") + `<text x="300" y="552" fill="#7be0a0" font-size="32" font-weight="800" text-anchor="middle">You</text>` + car(act === 0 ? "side" : act === 1 ? "main" : "wait");
   } else {
     g = rail("M-60 400H1260") + five(hit) + `<path d="M440 400V186M680 400V186" stroke="#77777d" stroke-width="22"/>` + car(act === 0 ? "stop" : act === 1 ? "main" : "wait") +
@@ -504,7 +506,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Trolley and one by one, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Trolley, 3 rounds, 31 Dec")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -1069,8 +1071,9 @@ async function runHost(store) {
     }
     function ending() {
       if (T === "trolley") {
-        const V1 = Object.fromEntries(of(1).map(x => [x.uid, x.text])), both = of(2).filter(x => V1[x.uid]), c = both.filter(x => V1[x.uid] === TROLLEY[0].o[0] && x.text === TROLLEY[1].o[1]).length; head.textContent = ""; if (!both.length) return none("No votes yet");
-        return body.append(el("div", { class: "pen" }, el("b", {}, `${c} of ${both.length} would pull the lever, but not push.`), el("span", {}, "One life for five, both times. So what changed?")));
+        const by = r => Object.fromEntries(of(r).map(x => [x.uid, x.text])), V1 = by(1), [pull, not] = TROLLEY[0].o; head.textContent = "";
+        const L = [[2, "would pull the lever, but not push."], [3, "would pull the lever, but not on someone they know."]].map(([r, t]) => { const R = by(r), both = Object.keys(R).filter(u => V1[u]); return both.length ? `${both.filter(u => V1[u] === pull && R[u] === not).length} of ${both.length} ${t}` : ""; }).filter(Boolean); if (!L.length) return none("No votes yet");
+        return body.append(el("div", { class: "pen tpen" }, ...L.map(t => el("b", {}, t)), el("span", {}, "One life for five, every time. So what changed?")));
       }
       if (T === "alone") {
         const { hist } = standing(G.rounds), [n, up] = hist.at(-1); head.textContent = "";
@@ -1097,7 +1100,7 @@ async function runHost(store) {
     }
     function draw() {
       unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
-      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? "Now a harder one ▶" : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(T === "cat" && x.v === "wall")); other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
+      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", best: T === "cat" ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? (x.r === 1 ? "Now a harder one ▶" : "Now it gets personal ▶") : T === "line" ? "Next chart ▶" : T === "alone" ? "Next question ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(T === "cat" && x.v === "wall")); other.classList.toggle("hide", !(x.ready && x.r > 1 && live()));
       if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
       else if (x.ready) { head.textContent = `${CAT_S} seconds. Finger ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, "🐱") : null, el("b", { style: "font-size:min(8vw,15vh)" }, x.r === 1 ? "Draw a cat" : thing(x.r)))); }
       else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
