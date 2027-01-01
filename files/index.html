@@ -34,8 +34,8 @@ a.d:focus-visible{outline:3px solid #ffb700;outline-offset:2px}
 const DAYS = [
   { t: "VDT, Sessions 3 and 4 · Monday 4 January", f: [
     { n: "Both files together", d: "One zip. Open it and drag the files out before you use Tableau.", p: "vdt/Tableau_files_4_Jan_Kochi.zip" },
-    { n: "Kochi food orders", d: "6,531 food delivery orders", p: "vdt/S03_kochi_food_orders.xlsx", s: "Practice data, made up for this class. The areas are real." },
-    { n: "Office supplies", d: "43 orders", p: "vdt/S04_OfficeSupplies.xlsx", s: "A small practice table." } ] } ];
+    { n: "Office supplies", d: "43 orders", p: "vdt/S04_OfficeSupplies.xlsx", s: "A small practice table." },
+    { n: "Kochi food orders", d: "6,531 food delivery orders", p: "vdt/S03_kochi_food_orders.xlsx", s: "Practice data, made up for this class. The areas are real." } ] } ];
 document.getElementById("list").innerHTML = DAYS.map(d => `<h2>${d.t}</h2>` + d.f.map(f => `<div class="f"><div><h3>${f.n}</h3><small>${f.d}</small></div><div class="b"><a class="d" download href="${f.p}" aria-label="Download ${f.n}">Download</a></div>${f.s ? `<small class="src">${f.s}</small>` : ""}</div>`).join("")).join("");
 </script>
 </body>
