@@ -270,17 +270,17 @@ const GAMES = {
   trolley: { h: "What would you do?", tick: "🚋", p: "Three choices. No names.", name: false, rounds: 3, word: "votes", start: "Start ▶" },
   kerala: { h: "Draw the map of Kerala from memory", tick: "🌴", p: "20 seconds. No phone maps. The class picks the best one.", name: true, rounds: 1, word: "drawings", start: "Get ready ▶", secs: 20 },
   caption: { h: "Caption the picture", tick: "💬", p: "One picture, one line. The class picks the funniest.", name: true, rounds: 1, word: "captions", start: "Get ready ▶", secs: 45 },
-  price: { h: "Guess the rent", tick: "🏠", p: "Three real rooms in San Francisco. The closest guess wins.", name: true, rounds: 3, word: "guesses", start: "Room 1 ▶" },
+  price: { h: "Guess the bill", tick: "🧾", p: "Three food orders in Kochi. The closest guess wins.", name: true, rounds: 3, word: "guesses", start: "Order 1 ▶" },
   race: { h: "Find it in Tableau", tick: "🔎", p: "Find the number in Tableau and type it. The first five win.", name: true, rounds: 4, word: "found it", start: "Question 1 ▶" } };
-/* real listings from the class file S03_san_francisco_airbnb.xlsx */
-const ROOMS = [
-  { h: "A whole flat near the beach", n: "Outer Richmond, San Francisco. 649 reviews.", v: 79, end: "Cheap, by the beach, and 649 people came to say so." },
-  { h: "A bed in a shared room", n: "Downtown, San Francisco. 317 reviews.", v: 119, end: "A bed in a shared room costs more than the whole flat." },
-  { h: "A private room", n: "Parkside, San Francisco. 87 reviews.", v: 8000, end: "One room like this moves the average of the whole city." }];
+/* orders from the class file S03_kochi_food_orders.xlsx: practice data, made up */
+const ORDERS = [
+  { h: "Two masala dosas", n: "Breakfast, delivered in Kaloor.", v: 151, end: "Two dosas, delivered, for ₹151." },
+  { h: "Two al fahams at midnight", n: "Delivered in Rajagiri Valley.", v: 607, end: "Hunger at midnight costs ₹607." },
+  { h: "One lunch order", n: "Delivered in Kakkanad.", v: 30043, end: "An office party: 160 biryanis. One order like this moves the average of the whole area." }];
 const FINDS = [
-  { f: "San Francisco file", h: "How many reviews does Bernal Heights have?", lo: 20635, hi: 20635, a: "20,635" },
-  { f: "San Francisco file", h: "What is the average price of a private room, to the nearest dollar?", lo: 132.9, hi: 133.1, a: "$133" },
-  { f: "New York file", h: "How many listings are hotel rooms?", lo: 100, hi: 100, a: "100" },
+  { f: "Kochi food orders file", h: "How many orders came from Rajagiri Valley?", lo: 430, hi: 430, a: "430" },
+  { f: "Kochi food orders file", h: "What is the average bill of a veg order, to the nearest rupee?", lo: 273.9, hi: 274.1, a: "₹274" },
+  { f: "Kochi food orders file", h: "How many orders were at midnight?", lo: 733, hi: 733, a: "733" },
   { f: "Office Supplies file", h: "How many pencils did the East sell?", lo: 130, hi: 130, a: "130" }];
 const CAPS = [{ src: "pics/ducreux.jpg", c: "Joseph Ducreux, self-portrait, 1793. Public domain." }, { src: "pics/surprise.jpg", c: "Joseph Ducreux, La Surprise. Nationalmuseum, Stockholm. Public domain." }];
 /* outline of Kerala, 55.3 wide and 100 high. From @svg-maps/india (mapsvg.com), CC BY 4.0, simplified. */
@@ -380,19 +380,19 @@ const TYPES = {
     { type: "form", kind: "opts", col: "Awake now", prompt: "How awake are you right now?", hint: "1 = asleep, 5 = wide awake", opts: ["1", "2", "3", "4", "5"], skip: true }] },
   kerala: { label: "Draw the map of Kerala in 20 seconds", prompt: "Draw the map of Kerala from memory", draw: false },
   shelf: { label: "Tableau quiz: Where do you drop it?", prompt: "", draw: false, title: "Where do you drop it?", quiz: [
-    { type: "pick", prompt: "Neighbourhood names down the left side", opts: ["Rows", "Colour", "Filters", "Pages"], a: "Rows" },
-    { type: "pick", prompt: "Only the rooms under $200", opts: ["Filters", "Rows", "Label", "Detail"], a: "Filters" },
-    { type: "pick", prompt: "Private rooms orange, entire homes blue", opts: ["Colour", "Label", "Filters", "Pages"], a: "Colour" },
+    { type: "pick", prompt: "Area names down the left side", opts: ["Rows", "Colour", "Filters", "Pages"], a: "Rows" },
+    { type: "pick", prompt: "Only the orders under ₹200", opts: ["Filters", "Rows", "Label", "Detail"], a: "Filters" },
+    { type: "pick", prompt: "Veg green, non-veg red", opts: ["Colour", "Label", "Filters", "Pages"], a: "Colour" },
     { type: "pick", prompt: "The number written on every bar", opts: ["Label", "Rows", "Colour", "Detail"], a: "Label" },
-    { type: "pick", prompt: "One screen for each room type, with a play button", opts: ["Pages", "Filters", "Rows", "Colour"], a: "Pages" },
-    { type: "pick", prompt: "One dot for each listing, no new colour", opts: ["Detail", "Colour", "Label", "Pages"], a: "Detail" }] },
-  price: { label: "Guess the rent: three real rooms", prompt: "Guess the rent", draw: false },
+    { type: "pick", prompt: "One screen for each food type, with a play button", opts: ["Pages", "Filters", "Rows", "Colour"], a: "Pages" },
+    { type: "pick", prompt: "One dot for each order, no new colour", opts: ["Detail", "Colour", "Label", "Pages"], a: "Detail" }] },
+  price: { label: "Guess the bill: three food orders", prompt: "Guess the bill", draw: false },
   bluegreen: { label: "Tableau quiz: Blue or green?", prompt: "", draw: false, title: "Blue or green?", quiz: [
-    { prompt: "Room Type", vals: "Private room, Shared room, Entire home", a: "Blue", say: "Names, not amounts." },
-    { prompt: "Price", vals: "170, 235, 65", a: "Green", say: "An amount. You can add it and average it." },
+    { prompt: "Food Type", vals: "Non-veg, Veg, Egg", a: "Blue", say: "Names, not amounts." },
+    { prompt: "Bill Amount", vals: "171, 1145, 185", a: "Green", say: "An amount. You can add it and average it." },
     { prompt: "Region", vals: "Central, East, West", a: "Blue", say: "Names, not amounts." },
     { prompt: "Units", vals: "62, 29, 55", a: "Green", say: "An amount. You can add it." },
-    { prompt: "Id", vals: "958, 5858, 7918", a: "Blue", say: "Would you ever add them up?" },
+    { prompt: "Order Id", vals: "20001, 20008, 20015", a: "Blue", say: "Would you ever add them up?" },
     { prompt: "Month as headers", vals: "January, February, March", a: "Blue", say: "Separate headers, one for each month." },
     { prompt: "Order Date as one long time line", vals: "Jul 2014 to Jun 2015", a: "Green", say: "One unbroken line of time." },
     { prompt: "Unit Price", vals: "4.99, 1.99, 12.49", a: "Green", say: "An amount. You can average it." }].map(x => ({ type: "pick", opts: ["Blue", "Green"], ...x })) },
@@ -601,7 +601,7 @@ async function runHost(store) {
     cls = next; localStorage.cp_class = cls; fillClasses(); relabel(); fillHistory(); status(); showLatest();
   }
   const side = el("aside", { class: "side" },
-    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "New activities and files, 31 Dec")),
+    el("div", { class: "brand" }, "Class", el("span", {}, "Pulse"), el("small", { class: "ver" }, "Kochi food orders, 1 Jan")),
     el("div", { class: "codebox" },
       el("div", { style: "font-size:.8rem;color:var(--mute)" }, "Join code"),
       el("div", { class: "code" }, code),
@@ -1210,16 +1210,16 @@ async function runHost(store) {
       guess(r) { V.dots(r, false); },
       real$(r) { V.dots(r, true); },
       dots(r, real) {
-        const Q = ROOMS[r - 1], A = of(r).map(x => +x.text).filter(x => x > 0).sort((a, b) => a - b), n = A.length, W = 1200, H = 430, $ = v => "$" + Math.round(v).toLocaleString("en-US"); head.textContent = real ? `The real price: ${$(Q.v)} a night` : Q.h; if (!n && !real) return none("No guesses yet");
+        const Q = ORDERS[r - 1], A = of(r).map(x => +x.text).filter(x => x > 0).sort((a, b) => a - b), n = A.length, W = 1200, H = 430, $ = v => "₹" + Math.round(v).toLocaleString("en-IN"); head.textContent = real ? `The bill: ${$(Q.v)}` : Q.h; if (!n && !real) return none("No guesses yet");
         const avg = n ? A.reduce((s, v) => s + v, 0) / n : 0, h = n >> 1, med = n ? n % 2 ? A[h] : (A[h - 1] + A[h]) / 2 : 0, cap = n ? Math.max(A[Math.floor((n - 1) * .95)], avg, 100) : 100, top0 = Math.max(cap, real ? Q.v : 0) * 1.05, st = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].find(x => top0 / x <= 8) || top0, hi = Math.ceil(top0 / st) * st, X = v => 50 + Math.min(v, hi) / hi * 1100;
         const N = 44, bins = {}; A.forEach(v => { const b = Math.min(N - 1, Math.floor(v / hi * N)); (bins[b] = bins[b] || []).push(v); }); const mx = Math.max(1, ...Object.values(bins).map(b => b.length)), R = Math.min(12, (H - 150) / mx / 2);
         let g = `<path d="M40 ${H - 50}H1160" stroke="#888" stroke-width="3"/>`; for (let v = 0; v <= hi; v += st) g += `<text x="${X(v)}" y="${H - 10}" fill="#ddd" font-size="28" text-anchor="middle">${$(v)}${v === hi && A[n - 1] > hi ? "+" : ""}</text>`;
         Object.entries(bins).forEach(([b, L]) => L.forEach((_, i) => { g += `<circle class="pop" style="animation-delay:${real ? 0 : b * 40 + i * 30}ms" cx="${50 + (+b + .5) / N * 1100}" cy="${H - 54 - R - i * R * 2}" r="${Math.max(1, R - .8)}" fill="#8fb4ff"/>`; }));
         const line = (v, c, y, d) => `<path d="M${X(v)} ${H - 50}V${y + 8}" stroke="${c}" stroke-width="5"${d ? ` stroke-dasharray="${d}"` : ""}/>`; if (n) g += line(avg, "#ffd27a", 60, "10 8") + line(med, "#ff9f9f", 60, "3 7"); if (real) g += line(Q.v, "#7be0a0", 48) + `<text x="${Math.max(110, Math.min(1090, X(Q.v)))}" y="40" fill="#7be0a0" font-size="36" font-weight="800" text-anchor="middle">${$(Q.v)}</text>`;
-        body.append(svg(`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${g}</svg>`), el("div", { class: "gkey" }, n ? el("span", { style: "color:#ffd27a" }, `Average guess ${$(avg)}`) : null, n ? el("span", { style: "color:#ff9f9f" }, `Median guess ${$(med)}`) : null, real ? el("span", { style: "color:#7be0a0" }, `Real price ${$(Q.v)}`) : null), note(real ? Q.end : Q.n));
+        body.append(svg(`<svg viewBox="0 0 ${W} ${H}" font-family="system-ui,sans-serif">${g}</svg>`), el("div", { class: "gkey" }, n ? el("span", { style: "color:#ffd27a" }, `Average guess ${$(avg)}`) : null, n ? el("span", { style: "color:#ff9f9f" }, `Median guess ${$(med)}`) : null, real ? el("span", { style: "color:#7be0a0" }, `The bill ${$(Q.v)}`) : null), note(real ? Q.end : Q.n));
       },
       near(r) {
-        const Q = ROOMS[r - 1], L = of(r).filter(x => +x.text > 0).map(x => ({ ...x, off: Math.abs(x.text - Q.v) })).sort((a, b) => a.off - b.off); head.textContent = `Closest to $${Q.v.toLocaleString("en-US")}`; if (!L.length) return none("No guesses yet"); body.append(podium(L.slice(0, 3), p => "$" + (+p.text).toLocaleString("en-US")), note(Q.end));
+        const Q = ORDERS[r - 1], L = of(r).filter(x => +x.text > 0).map(x => ({ ...x, off: Math.abs(x.text - Q.v) })).sort((a, b) => a.off - b.off); head.textContent = `Closest to ₹${Q.v.toLocaleString("en-IN")}`; if (!L.length) return none("No guesses yet"); body.append(podium(L.slice(0, 3), p => "₹" + (+p.text).toLocaleString("en-IN")), note(Q.end));
       },
       found(r) {
         const Q = FINDS[r - 1], L = first(r); head.textContent = Q.h; body.append(el("div", { class: "fnd" }, el("b", {}, Q.a), L.length ? podium(L, () => "") : el("div", { class: "resq" }, "Nobody found it this time")), note(`${L.length} of ${people()} found it`));
@@ -1282,7 +1282,7 @@ async function runHost(store) {
       const of_ = T === "alone" && x.r > 1 ? standing(x.r - 1).hist.at(-1)[1] : people(), b = body.querySelector(".gin"); if (b) b.textContent = `${c} of ${of_}`;
       const pl = body.querySelector(".plc"); if (pl) { const L = first(x.r).slice(0, 5); if (pl.childElementCount !== L.length) pl.replaceChildren(...L.map((p, i) => el("div", {}, el("em", {}, ["🥇", "🥈", "🥉", "4", "5"][i]), el("span", {}, nm(p))))); }
       const vt = body.querySelector(".gvt"); if (vt) vt.textContent = `${of(100 + x.r).length} of ${people()} voted`;
-      pos.textContent = !k ? (live() ? "Open" : "Closed") : x.end ? "" : x.ask ? `${c} of ${of_} ${T === "race" ? "found it" : T === "ten" ? "have stopped" : G.word + " in"}` : G.rounds > 1 ? `${T === "alone" || T === "race" ? "Question" : T === "price" ? "Room" : T === "line" ? "Chart" : "Round"} ${x.r} of ${G.rounds}` : "";
+      pos.textContent = !k ? (live() ? "Open" : "Closed") : x.end ? "" : x.ask ? `${c} of ${of_} ${T === "race" ? "found it" : T === "ten" ? "have stopped" : G.word + " in"}` : G.rounds > 1 ? `${T === "alone" || T === "race" ? "Question" : T === "price" ? "Order" : T === "line" ? "Chart" : "Round"} ${x.r} of ${G.rounds}` : "";
     }
     function asking(x) {
       const box = (...k) => body.append(el("div", { class: "gask" }, ...k)), n = el("strong", { class: "gin" }, ""), sub = t => el("span", {}, t);
@@ -1291,14 +1291,14 @@ async function runHost(store) {
       else if (T === "lonely") { head.textContent = "Pick a number from 1 to 100"; box(el("b", {}, "🍫"), sub("The lowest number that nobody else picks wins."), n); }
       else if (T === "alone") { const q = ALONE[x.r - 1]; head.textContent = x.r === 1 ? "Everybody, stand up" : "Still standing? Answer on your phone"; box(el("b", { style: "font-size:min(6vw,11vh)" }, q.h), n); }
       else if (T === "trolley") { const Q = TROLLEY[x.r - 1]; const pic = x.r === 3 ? trolleyPic() : null; head.textContent = Q.h; body.append(svg(trolleySvg(x.r, null, pic)), note((pic ? "Pull: it heads for them. Do nothing: it heads for five strangers." : Q.n) + " Vote on your phone."), el("div", { class: "gkey" }, el("strong", { class: "gin", style: "color:#8fb4ff" }, ""))); }
-      else if (T === "price") { const Q = ROOMS[x.r - 1]; head.textContent = "How much for one night?"; box(el("b", { style: "font-size:min(6vw,11vh)" }, Q.h), sub(Q.n), sub("Type your guess in dollars"), n); }
+      else if (T === "price") { const Q = ORDERS[x.r - 1]; head.textContent = "How much was the bill?"; box(el("b", { style: "font-size:min(6vw,11vh)" }, Q.h), sub(Q.n), sub("The whole order, in rupees"), n); }
       else if (T === "race") { const Q = FINDS[x.r - 1]; head.textContent = Q.h; body.append(el("div", { class: "rac" }, el("div", { class: "gask" }, sub(Q.f), sub("Find it in Tableau, then type it on your phone or computer."), n), el("div", { class: "plc" }))); }
       else if (T === "caption") { head.textContent = "Write a caption"; body.append(el("div", { class: "capq" }, el("img", { src: CAPS[x.r - 1].src, alt: "" }), el("div", { class: "gask" }, el("b", { class: "gclk" }, goAt ? left() : G.secs), n)), el("div", { class: "gsrc" }, CAPS[x.r - 1].c)); }
       else { head.textContent = "Draw: " + thing(x.r); box(el("b", { class: "gclk" }, goAt ? left() : G.secs), n); }
     }
     function draw() {
       unzoom(); job++; const x = S[k]; body.textContent = ""; back.disabled = !k; const last = k === S.length - 1, more = S[k + 1] || {};
-      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", kerala: "Show the maps ▶", caption: "Show the captions ▶", price: "Show the guesses ▶", race: "Show the answer ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", real$: "The real price ▶", near: "Who was closest? ▶", best: VT ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? (x.r === 1 ? "Now a harder one ▶" : "Now it gets personal ▶") : T === "line" ? "Next chart ▶" : T === "alone" || T === "race" ? "Next question ▶" : T === "price" ? "Next room ▶" : T === "caption" ? "Next picture ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(VT && x.v === "wall")); other.classList.toggle("hide", !(T === "cat" && x.ready && x.r > 1 && live()));
+      next.textContent = !k ? G.start : last ? (live() ? "Finish" : "Done") : x.ready ? "Start the clock ▶" : x.ask ? { line: "Show the lines ▶", ten: "Show the times ▶", lonely: "Show the numbers ▶", cat: "Show the drawings ▶", kerala: "Show the maps ▶", caption: "Show the captions ▶", price: "Show the guesses ▶", race: "Show the answer ▶", alone: "Who sits down? ▶", trolley: "Show the votes ▶" }[T] : more.v ? { real: "What really happened ▶", vote: "Vote ▶", real$: "Show the bill ▶", near: "Who was closest? ▶", best: VT ? "The winner ▶" : "Who was closest? ▶", win: "Who wins? ▶", google: "Other people's cats ▶", mean: "All in one ▶", twin: "The machine's favourite ▶", play: "Watch what happens ▶" }[more.v] : more.end ? (T === "trolley" ? "What changed? ▶" : "Result ▶") : T === "trolley" ? (x.r === 1 ? "Now a harder one ▶" : "Now it gets personal ▶") : T === "line" ? "Next chart ▶" : T === "alone" || T === "race" ? "Next question ▶" : T === "price" ? "Next order ▶" : T === "caption" ? "Next picture ▶" : T === "cat" ? "Something funnier ▶" : "Play again ▶"; single.classList.toggle("hide", !(VT && x.v === "wall")); other.classList.toggle("hide", !(T === "cat" && x.ready && x.r > 1 && live()));
       if (!k) { head.textContent = G.h; const qr = el("div", {}); body.append(el("div", { class: "qz", style: "width:100%" }, el("div", { class: "qzl" }, el("div", { class: "wj" }, el("b", {}, 0), el("span", {}, "joined"))), el("div", { class: "join" }, qr, el("b", {}, code), typeIn(code), el("div", {}, "Scan to play")))); makeQR(qr, joinUrl(code), 500); }
       else if (x.ready) { head.textContent = `${G.secs} seconds. ${D ? "Finger" : "Thumbs"} ready?`; body.append(el("div", { class: "gask" }, x.r === 1 ? el("b", {}, G.tick) : null, el("b", { style: "font-size:min(8vw,15vh)" }, T === "kerala" ? "The map of Kerala, from memory" : T === "caption" ? "A picture is coming" : x.r === 1 ? "Draw a cat" : thing(x.r)))); }
       else if (x.ask) asking(x); else if (x.v) V[x.v](x.r); else ending();
@@ -1562,23 +1562,23 @@ async function runStudent(store, code) {
         return shellAll(el("div", { class: "prompt" }, "Which one is the best?"), el("div", { class: "qof" }, "Look at the big screen"), box);
       }
       if (!mine) return face("👀", "Look at the big screen", T === "race" ? `The answer is ${FINDS[r - 1].a}` : "You did not play this round.");
-      if (T === "price" && act.view !== "guess") { const d = Math.abs(mine - ROOMS[r - 1].v); return face(d ? "🏠" : "🎯", `You said $${(+mine).toLocaleString("en-US")}`, d ? `$${Math.round(d).toLocaleString("en-US")} too ${mine < ROOMS[r - 1].v ? "low" : "high"}` : "Exactly right!"); }
+      if (T === "price" && act.view !== "guess") { const d = Math.abs(mine - ORDERS[r - 1].v); return face(d ? "🧾" : "🎯", `You said ₹${(+mine).toLocaleString("en-IN")}`, d ? `₹${Math.round(d).toLocaleString("en-IN")} too ${mine < ORDERS[r - 1].v ? "low" : "high"}` : "Exactly right!"); }
       if (T === "line") { if (act.view !== "real") return face("👀", "Look at the big screen", "Can you find your line?"); const L = LINES[r - 1], v = JSON.parse(mine), d = el("div", {}); d.innerHTML = lineSvg(L, 360, 380, 16, false, (X, Y) => [[v, "#2f5bea"], [L.v.slice(L.show), "#1f8a4c"]].map(([a, c]) => `<path d="M${X(L.show - 1)} ${Y(L.v[L.show - 1])}${a.map((y, i) => `L${X(L.show + i)} ${Y(y)}`).join("")}" fill="none" stroke="${c}" stroke-width="4"/>`).join("")).s; const m = lineMiss(L, v); return shellAll(el("div", { class: "prompt" }, L.h), d, el("p", { style: "text-align:center;font-size:1.15rem;font-weight:700" }, el("span", { style: "color:#2f5bea" }, "Your line"), " and ", el("span", { style: "color:#1f8a4c" }, "the real one")), el("p", { style: "text-align:center;font-size:1.15rem" }, `On average you were ${m.toFixed(1)} ${L.u} off.`)); }
       if (T === "ten") return face("⏱️", (mine / 1000).toFixed(2) + " s", Math.abs(mine - 10000) < 5 ? "Perfect!" : `${(Math.abs(mine - 10000) / 1000).toFixed(2)} seconds too ${mine < 10000 ? "early" : "late"}`);
       if (T === "lonely") { if (act.view !== "win") return face("🤞", mine, "Look at the big screen"); const c = (act.cnt && act.cnt["n" + mine]) || 1; return act.win === u ? face("🍫", "You win!", `Nobody else picked ${mine}, and it is the lowest.`) : c > 1 ? face("👯", `${c} of you picked ${mine}`, "Not lonely at all.") : face("🥲", `${mine} was lonely`, `But ${act.low} was lower.`); }
       return face("👀", "Look at the big screen", DRAWS.includes(T) ? "Find your drawing." : T === "caption" ? "Find your caption." : "");
     }
     if (act.ready) return face("✏️", T === "caption" ? "Get ready to write" : "Get ready to draw", "The clock starts for everybody together.");
-    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your drawing is in", kerala: "Your map is in", caption: "Your caption is in", price: `You guessed $${(+mine).toLocaleString("en-US")}`, race: "You found it! 🎉", alone: "Answer sent", trolley: "Your vote is in" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : T === "race" ? "Were you in the first five? Look at the big screen." : "Wait for the big screen.");
+    if (mine) return face("✅", { line: "Your line is in", ten: "You stopped!", lonely: `You picked ${mine}`, cat: "Your drawing is in", kerala: "Your map is in", caption: "Your caption is in", price: `You guessed ₹${(+mine).toLocaleString("en-IN")}`, race: "You found it! 🎉", alone: "Answer sent", trolley: "Your vote is in" }[T], T === "ten" ? "Did you get close? Wait for the big screen." : T === "lonely" ? "Keep it secret." : T === "race" ? "Were you in the first five? Look at the big screen." : "Wait for the big screen.");
     if (T === "alone" && out) return face("🪑", "You are sitting down", "Now watch who is left.");
     if (T === "trolley") { const q = TROLLEY[r - 1], box = el("div", { class: "opts" }), d = el("div", {}); d.innerHTML = trolleySvg(r, null); q.o.forEach(o => { const b = el("button", { onclick: async () => { b.classList.add("on"); if (!(await send({ text: o }, o, [...box.children]))) b.classList.remove("on"); } }, o); box.append(b); }); d.className = "tph"; return shellAll(d, el("div", { class: "qof" }, q.h + " " + q.n), el("div", { class: "prompt" }, q.q), box); }
     if (T === "alone") { const q = ALONE[r - 1], box = el("div", { class: "opts" + (q.o.length > 5 ? " two" : "") }); q.o.forEach(o => { const b = el("button", { onclick: async () => { b.classList.add("on"); if (!(await send({ text: o }, o, [...box.children]))) b.classList.remove("on"); } }, o); box.append(b); }); shellAll(el("div", { class: "qof" }, `Question ${r} of ${G.rounds}`), el("div", { class: "prompt" }, q.h), box); return scrollTo(0, 0); }
     if (T === "price" || T === "race") {
-      const Q = (T === "price" ? ROOMS : FINDS)[r - 1], say = el("div", { class: "agemsg", role: "alert", style: "text-align:center" }, ""), i = el("input", { inputmode: "decimal", maxlength: 12, placeholder: T === "price" ? "$ for one night" : "The number", "aria-label": "Your answer", class: "oneword", style: "font-size:2.4rem", autocomplete: "off" });
+      const Q = (T === "price" ? ORDERS : FINDS)[r - 1], say = el("div", { class: "agemsg", role: "alert", style: "text-align:center" }, ""), i = el("input", { inputmode: "decimal", maxlength: 12, placeholder: T === "price" ? "₹ for the order" : "The number", "aria-label": "Your answer", class: "oneword", style: "font-size:2.4rem", autocomplete: "off" });
       const go = () => { const v = numOf(i.value); if (!(v >= 0) || (T === "price" && !(v >= 1 && v <= 100000))) { say.textContent = T === "price" ? "A number from 1 to 100,000" : "Type a number first"; return; }
         if (T === "race" && !(v >= Q.lo && v <= Q.hi)) { say.textContent = `${i.value.trim()}? Not yet, look again.`; i.value = ""; i.focus(); return; } send({ text: String(v) }, String(v), [b, i]); };
       const b = el("button", { class: "primary big", style: "margin-top:1rem", onclick: go }, T === "price" ? "Send my guess" : "Check"); i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!b.disabled) go(); } });
-      return shellAll(el("div", { class: "qof" }, T === "race" ? Q.f : `Room ${r} of ${G.rounds}`), el("div", { class: "prompt" }, Q.h), T === "price" ? el("p", { style: "text-align:center;font-size:1.1rem" }, Q.n) : null, i, b, say);
+      return shellAll(el("div", { class: "qof" }, T === "race" ? Q.f : `Order ${r} of ${G.rounds}`), el("div", { class: "prompt" }, Q.h), T === "price" ? el("p", { style: "text-align:center;font-size:1.1rem" }, Q.n) : null, i, b, say);
     }
     if (T === "lonely") {
       const n = el("input", { inputmode: "numeric", maxlength: 3, placeholder: "1 to 100", "aria-label": "Your number", class: "oneword", style: "font-size:3rem", autocomplete: "off", oninput: () => { n.value = n.value.replace(/\D/g, ""); } });
